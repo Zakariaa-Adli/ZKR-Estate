@@ -3,6 +3,37 @@ import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { profileSchema } from "@/lib/validations";
 
+// Own profile, or any profile for an admin. Safe fields only.
+export async function GET(
+  _request: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const session = await auth();
+    const actor = session
+      ? {
+          id: (session.user as any).id as string,
+          role: (session.user as any).role as string
+        }
+      : null;
+    if (!actor || (actor.id !== params.id && actor.role !== "ADMIN")) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: params.id },
+      select: { id: true, name: true, email: true, avatar: true, phone: true, role: true }
+    });
+    if (!user) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+    return NextResponse.json(user);
+  } catch (error) {
+    console.error("Failed to load profile:", error);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
+  }
+}
+
 export async function PATCH(
   request: Request,
   { params }: { params: { id: string } }

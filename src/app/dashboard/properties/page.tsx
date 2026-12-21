@@ -18,10 +18,15 @@ import { propertySchema, PropertyInput } from "@/lib/validations";
 interface Property {
   id: string;
   title: string;
+  description: string;
   city: string;
+  type: string;
   price: number;
-  status: string;
+  status: PropertyInput["status"];
   bedrooms: number;
+  bathrooms: number;
+  area: number;
+  images: string[];
   createdAt: string;
 }
 
@@ -32,6 +37,17 @@ const statusOptions = [
   { value: "RENTED", label: "Rented" }
 ];
 
+const typeOptions = [
+  { value: "Apartment", label: "Apartment" },
+  { value: "House", label: "House" },
+  { value: "Condo", label: "Condo" },
+  { value: "Villa", label: "Villa" },
+  { value: "Penthouse", label: "Penthouse" },
+  { value: "Loft", label: "Loft" },
+  { value: "Studio", label: "Studio" },
+  { value: "Land", label: "Land" }
+];
+
 export default function MyPropertiesPage() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,6 +55,7 @@ export default function MyPropertiesPage() {
   const [editing, setEditing] = useState<Property | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const {
     register,
@@ -56,12 +73,29 @@ export default function MyPropertiesPage() {
     }
   });
 
+  // Only load listings owned by the signed-in user.
   const load = async () => {
     setLoading(true);
-    const res = await fetch("/api/properties");
-    const data = await res.json();
-    setProperties(data);
-    setLoading(false);
+    setLoadError(null);
+    try {
+      const sessionRes = await fetch("/api/auth/session");
+      const session = sessionRes.ok ? await sessionRes.json() : null;
+      const userId = session?.user?.id;
+      if (!userId) {
+        setProperties([]);
+        setLoadError("Could not load your account. Please sign in again.");
+        return;
+      }
+      const res = await fetch(`/api/properties?agentId=${encodeURIComponent(userId)}`);
+      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      setProperties(Array.isArray(data) ? data : []);
+    } catch {
+      setProperties([]);
+      setLoadError("Could not load your properties. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -70,6 +104,7 @@ export default function MyPropertiesPage() {
 
   const openCreate = () => {
     setEditing(null);
+    setError(null);
     reset({
       title: "",
       description: "",
@@ -87,17 +122,18 @@ export default function MyPropertiesPage() {
 
   const openEdit = (p: Property) => {
     setEditing(p);
+    setError(null);
     reset({
       title: p.title,
-      description: "",
+      description: p.description,
       price: p.price,
       city: p.city,
-      type: "Apartment",
+      type: p.type,
       bedrooms: p.bedrooms,
-      bathrooms: 1,
-      area: 80,
-      images: "",
-      status: p.status as any
+      bathrooms: p.bathrooms,
+      area: p.area,
+      images: p.images.join(", "),
+      status: p.status
     });
     setModalOpen(true);
   };
@@ -105,27 +141,40 @@ export default function MyPropertiesPage() {
   const onSubmit = async (data: PropertyInput) => {
     setSubmitting(true);
     setError(null);
-    const url = editing ? `/api/properties/${editing.id}` : "/api/properties";
-    const method = editing ? "PATCH" : "POST";
-    const res = await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data)
-    });
-    setSubmitting(false);
-    if (!res.ok) {
-      const json = await res.json();
-      setError(json.error || "Failed");
-      return;
+    try {
+      const url = editing ? `/api/properties/${editing.id}` : "/api/properties";
+      const method = editing ? "PATCH" : "POST";
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) {
+        const json = await res.json().catch(() => ({}));
+        setError(json.error || "Request failed");
+        return;
+      }
+      setModalOpen(false);
+      await load();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
-    setModalOpen(false);
-    load();
   };
 
   const onDelete = async (id: string) => {
     if (!confirm("Delete this property?")) return;
-    await fetch(`/api/properties/${id}`, { method: "DELETE" });
-    load();
+    try {
+      const res = await fetch(`/api/properties/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        setLoadError("Could not delete the property. Please try again.");
+        return;
+      }
+      await load();
+    } catch {
+      setLoadError("Network error. Please try again.");
+    }
   };
 
   const columns = [
@@ -189,6 +238,12 @@ export default function MyPropertiesPage() {
         </Button>
       </div>
 
+      {loadError && (
+        <div className="mb-4 rounded-lg bg-red-500/10 p-3 text-sm text-red-400">
+          {loadError}
+        </div>
+      )}
+
       {loading ? (
         <div className="py-12 text-center text-sm text-zinc-400">
           Loading...
@@ -229,22 +284,12 @@ export default function MyPropertiesPage() {
             <Input label="Area (m²)" type="number" error={errors.area?.message} {...register("area")} />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            <Select
-              label="Type"
-              options={[
-                { value: "Apartment", label: "Apartment" },
-                { value: "House", label: "House" },
-                { value: "Condo", label: "Condo" },
-                { value: "Villa", label: "Villa" },
-                { value: "Land", label: "Land" }
-              ]}
-              {...register("type")}
-            />
+            <Select label="Type" options={typeOptions} {...register("type")} />
             <Select label="Status" options={statusOptions} {...register("status")} />
           </div>
           <Input
             label="Images (comma-separated URLs)"
-            placeholder="https://..., https://..."
+            placeholder="/properties/property1.jpg, https://images.unsplash.com/..."
             error={errors.images?.message}
             {...register("images")}
           />

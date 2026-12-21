@@ -21,11 +21,11 @@ const faqs = [
 ];
 
 export default async function AdminHelpPage() {
-  const settings = await prisma.siteSettings.upsert({
-    where: { id: "singleton" },
-    update: {},
-    create: { id: "singleton" }
+  // Read only during render. The row is created when settings are saved.
+  const settings = await prisma.siteSettings.findUnique({
+    where: { id: "singleton" }
   });
+  const supportEmail = settings?.supportEmail ?? "support@zkrestate.com";
 
   return (
     <div className="space-y-8">
@@ -72,10 +72,10 @@ export default async function AdminHelpPage() {
               Reach the engineering/support contact configured for this platform.
             </p>
             <a
-              href={`mailto:${settings.supportEmail}`}
+              href={`mailto:${supportEmail}`}
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-600"
             >
-              {settings.supportEmail}
+              {supportEmail}
             </a>
           </div>
 

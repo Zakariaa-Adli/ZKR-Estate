@@ -6,6 +6,7 @@ const prisma = new PrismaClient();
 async function main() {
   console.log("🌱 Starting seed...");
 
+  // Demo accounts for local development only. Never run this seed in production.
   const hashedPassword = await bcrypt.hash("password123", 10);
 
   // =====================
@@ -199,15 +200,21 @@ async function main() {
 ];
 
 
-  for (const property of propertiesData) {
-    await prisma.property.create({
-      data: {
+  // Idempotent: each demo listing has a stable id, so re-running the seed does
+  // not create duplicates. Existing rows are left unchanged to keep local edits.
+  for (const [index, property] of propertiesData.entries()) {
+    const id = `seed-property-${index + 1}`;
+    await prisma.property.upsert({
+      where: { id },
+      update: {},
+      create: {
+        id,
         ...property,
         agentId: agent.id,
       },
     });
 
-    console.log(`✅ Property created: ${property.title}`);
+    console.log(`✅ Property ready: ${property.title}`);
   }
 
 

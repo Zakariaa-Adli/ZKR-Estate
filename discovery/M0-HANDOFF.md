@@ -65,3 +65,43 @@ See `discovery/DISCOVERY-REPORT.md` for the full audit and roadmap.
 ### Remaining from discovery (not M0.1)
 - Demo seed credentials remain documented for local demo use (see M0.2 notes).
 - Rate limiting, CSP, pagination, `as any` cleanup are later milestones (M7 / P0).
+
+---
+
+## M0.2 — Data integrity and existing CRUD bugs
+
+### Root causes
+- `dashboard/properties` loaded `GET /api/properties` with no `agentId`, so it
+  listed every agent's listings. `openEdit` filled the form with placeholder
+  values (empty description and images, `Apartment`, 1 bathroom, 80 m²),
+  so saving failed validation or overwrote real data. The type list also lacked
+  `Penthouse`, `Loft`, and `Studio`, which exist in the seed data.
+- The profile page read `phone` from the session, but the JWT never contained
+  `phone`, so the field always loaded empty.
+- `admin/help` performed a `siteSettings.upsert` (DB write) during render.
+- `prisma/seed.ts` used `property.create` for every listing on each run, so
+  repeated seeding created duplicates.
+
+### Changes
+- `src/app/dashboard/properties/page.tsx`: loads the session and only fetches
+  `/api/properties?agentId=<current user id>`; edit form prefills every field
+  from the selected property; type list matches existing data; load/create/
+  edit/delete errors are shown; network errors handled.
+- `src/app/api/users/[id]/route.ts`: added `GET` for the own profile (or any
+  profile for ADMIN) with safe fields only, so the profile page can load
+  `phone`.
+- `src/app/dashboard/profile/page.tsx`: loads profile fields from
+  `GET /api/users/[id]` after the session check.
+- `src/app/admin/help/page.tsx`: render is read-only (`findUnique` with a
+  default support email).
+- `prisma/seed.ts`: demo properties use stable ids `seed-property-1..9` and
+  `upsert` (existing rows are not overwritten); added a demo-only warning.
+
+### Verification
+- `npx tsc --noEmit` → exit 0.
+- Known limitation: demo accounts keep password `password123`; the seed is for
+  local development only. A production seed needs env-provided credentials (M8).
+- Known limitation: JWT name/avatar are not refreshed after profile save until
+  the next sign-in (planned in M4).
+- Not run against a live database in this environment (no local PostgreSQL
+  service was started).
