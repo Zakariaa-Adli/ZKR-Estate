@@ -151,3 +151,61 @@ See `discovery/DISCOVERY-REPORT.md` for the full audit and roadmap.
 - `npx tsc --noEmit` → exit 0.
 - Production build still cannot run on this machine (Windows Application Control
   blocks the SWC binary). CI added in M0.4 will run the build on Linux.
+
+---
+
+## M0.4 — Code quality, ESLint, automated tests, CI
+
+### Changes
+- `.eslintrc.json` with `next/core-web-vitals`; `eslint@8.57.1` and
+  `eslint-config-next@14.2.35` added as dev dependencies.
+- Fixed 5 existing `react/no-unescaped-entities` lint errors by using `&apos;`
+  in JSX text (login page, favorites page, dashboard hero, home hero). No
+  visual change.
+- `vitest@5.1.2` added; `vitest.config.mts` sets the `@` alias and runs
+  `tests/**/*.test.ts` in Node.
+- `tests/authorization.test.ts` (8 tests): `canCreateProperty`,
+  `canManageProperty`, `canUpdateAppointmentStatus` role and ownership matrix.
+- `tests/validations.test.ts` (11 tests): registration strips `role`, image URL
+  allowlist, property numeric/number rules, favorite and appointment schemas.
+- `package.json` scripts: `typecheck`, `test`, `test:watch`.
+- `.github/workflows/ci.yml`: on push to `main`/`m0/**` and on pull requests:
+  `npm ci`, `prisma generate`, `typecheck`, `lint`, `test`, `build` (Node 22,
+  placeholder build env vars).
+
+### Verification (local, Windows)
+| Check | Command | Result |
+|---|---|---|
+| TypeScript | `npm run typecheck` | Pass (exit 0) |
+| ESLint | `CI=1 npm run lint` | Pass: "No ESLint warnings or errors" |
+| Unit tests | `npm test` | 2 files, 19 tests passed |
+| Build | `npm run build` | Blocked by local Windows policy (SWC binary); CI runs it on Linux |
+| Audit (prod) | `npm audit --omit=dev` | 2 vulnerabilities (1 critical `next`, 1 high `postcss` bundled in `next`) |
+
+---
+
+## M0 consolidated status
+
+- Branch: `m0/stabilization`; `main` untouched at `0bbcb1f`.
+- Commits: `bd1e34d` (discovery docs), `8f9e4a0` (M0.1), `3df9ce3` (M0.2),
+  `7cd1fa2` (M0.3), plus the M0.4 commit.
+- Security fixes: hash leak closed, appointment IDOR closed, admin appointment
+  scope fixed, AGENT self-registration blocked, target existence checks added,
+  image hosts allowlisted, security headers added, error logging added.
+- Data fixes: My Properties scoped to owner, edit form fully prefilled, seed
+  idempotent, admin help read-only, profile phone loads.
+- Dependencies: Next 14.2.35, Auth.js v5 beta.32 (`@auth/core` 0.41.3),
+  Prisma adapter 2.11.3, Zod 4.6.7, resolvers 5.9.2, react-hook-form 7.94.0.
+- Known limitations / not done in M0:
+  - Next 14.2.35 and its bundled postcss still have advisories fixed only in
+    Next 16.5.3 (major upgrade, React 19). Needs an approved migration.
+  - No CSP yet (needs testing with Next inline scripts).
+  - No rate limiting on login/register/messages/appointments.
+  - JWT name/avatar not refreshed after profile save until next sign-in.
+  - Demo seed still uses `password123` for local demo only.
+  - Production build not verified locally; CI workflow will verify on Linux.
+  - No live database test run (no PostgreSQL started locally).
+- Recommended next step: merge `m0/stabilization` after CI passes, then start
+  the frontend process required by the user: GitHub skill discovery, Figma
+  mockups, approval, then M1 design-system foundation (no redesign before
+  approval).

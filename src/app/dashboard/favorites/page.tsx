@@ -28,7 +28,7 @@ export default function FavoritesPage() {
             Saved Properties
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
-            Properties you've saved for later viewing.
+            Properties you&apos;ve saved for later viewing.
           </p>
         </div>
         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
