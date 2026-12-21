@@ -9,7 +9,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
 import { registerSchema, RegisterInput } from "@/lib/validations";
 
 export default function RegisterPage() {
@@ -22,8 +21,7 @@ export default function RegisterPage() {
     handleSubmit,
     formState: { errors }
   } = useForm<RegisterInput>({
-    resolver: zodResolver(registerSchema),
-    defaultValues: { role: "USER" }
+    resolver: zodResolver(registerSchema)
   });
 
   const onSubmit = async (data: RegisterInput) => {
@@ -96,14 +94,6 @@ export default function RegisterPage() {
             placeholder="At least 6 characters"
             error={errors.password?.message}
             {...register("password")}
-          />
-          <Select
-            label="I want to"
-            options={[
-              { value: "USER", label: "Browse & save properties" },
-              { value: "AGENT", label: "List & manage properties" }
-            ]}
-            {...register("role")}
           />
           {error && (
             <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-400">

@@ -7,6 +7,7 @@ import { Bed, Bath, Maximize, MapPin, Home as HomeIcon } from "lucide-react";
 import { formatPrice, formatDate } from "@/lib/utils";
 import { auth } from "@/lib/auth";
 import type { PropertyWithAgent, SessionUser } from "@/types";
+import { publicAgentSelect } from "@/lib/selects";
 
 interface PageProps {
   params: { id: string };
@@ -27,7 +28,7 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
   try {
     property = (await prisma.property.findUnique({
       where: { id: params.id },
-      include: { agent: true }
+      include: { agent: { select: publicAgentSelect } }
     })) as unknown as PropertyWithAgent | null;
   } catch (error) {
     console.error("Failed to load property details:", error);

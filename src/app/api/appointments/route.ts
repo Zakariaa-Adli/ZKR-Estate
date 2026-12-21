@@ -1,40 +1,44 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
-import { appointmentSchema } from "@/lib/validations";
+import { appointmentSchema, appointmentUpdateSchema } from "@/lib/validations";
+import { canUpdateAppointmentStatus } from "@/lib/authorization";
 
-export async function GET(request: Request) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+export async function GET() {
+  try {
+    const session = await auth();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    const userId = (session.user as any).id;
+    const userRole = (session.user as any).role;
+
+    let where: any;
+    if (userRole === "ADMIN") {
+      where = {};
+    } else if (userRole === "AGENT") {
+      where = { property: { agentId: userId } };
+    } else {
+      where = { userId };
+    }
+
+    const appointments = await prisma.appointment.findMany({
+      where,
+      include: {
+        user: { select: { id: true, name: true, email: true, avatar: true } },
+        property: {
+          select: { id: true, title: true, city: true, images: true },
+          include: { agent: { select: { id: true, name: true } } }
+        }
+      },
+      orderBy: { date: "asc" }
+    });
+
+    return NextResponse.json(appointments);
+  } catch (error) {
+    console.error("Failed to load appointments:", error);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
-  const userId = (session.user as any).id;
-  const userRole = (session.user as any).role;
-  const { searchParams } = new URL(request.url);
-  const scope = searchParams.get("scope");
-
-  let where: any;
-  if (scope === "all" && userRole === "ADMIN") {
-    where = {};
-  } else if (userRole === "AGENT" || userRole === "ADMIN") {
-    where = { property: { agentId: userId } };
-  } else {
-    where = { userId };
-  }
-
-  const appointments = await prisma.appointment.findMany({
-    where,
-    include: {
-      user: { select: { id: true, name: true, email: true, avatar: true } },
-      property: {
-        select: { id: true, title: true, city: true, images: true },
-        include: { agent: { select: { id: true, name: true } } }
-      }
-    },
-    orderBy: { date: "asc" }
-  });
-
-  return NextResponse.json(appointments);
 }
 
 export async function POST(request: Request) {
@@ -47,9 +51,17 @@ export async function POST(request: Request) {
     const parsed = appointmentSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0].message },
+        { error: parsed.error.issues[0].message },
         { status: 400 }
       );
+    }
+
+    const property = await prisma.property.findUnique({
+      where: { id: parsed.data.propertyId },
+      select: { id: true }
+    });
+    if (!property) {
+      return NextResponse.json({ error: "Property not found" }, { status: 404 });
     }
 
     const appointment = await prisma.appointment.create({
@@ -66,7 +78,8 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(appointment, { status: 201 });
-  } catch {
+  } catch (error) {
+    console.error("Failed to create appointment:", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }
@@ -77,17 +90,50 @@ export async function PATCH(request: Request) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    const { id, status } = await request.json();
-    if (!id || !["PENDING", "CONFIRMED", "CANCELLED"].includes(status)) {
-      return NextResponse.json({ error: "Invalid data" }, { status: 400 });
+    const body = await request.json();
+    const parsed = appointmentUpdateSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0].message },
+        { status: 400 }
+      );
+    }
+    const { id, status } = parsed.data;
+
+    const appointment = await prisma.appointment.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        userId: true,
+        property: { select: { agentId: true } }
+      }
+    });
+    if (!appointment) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+
+    const actor = {
+      id: (session.user as any).id as string,
+      role: (session.user as any).role as string
+    };
+    if (!canUpdateAppointmentStatus(actor, appointment, status)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     const updated = await prisma.appointment.update({
       where: { id },
-      data: { status }
+      data: { status },
+      include: {
+        user: { select: { id: true, name: true, email: true, avatar: true } },
+        property: {
+          select: { id: true, title: true, city: true, images: true },
+          include: { agent: { select: { id: true, name: true } } }
+        }
+      }
     });
     return NextResponse.json(updated);
-  } catch {
+  } catch (error) {
+    console.error("Failed to update appointment:", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

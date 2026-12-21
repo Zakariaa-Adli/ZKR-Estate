@@ -4,6 +4,7 @@ import { Empty } from "@/components/ui/empty";
 import { Search as SearchIcon } from "lucide-react";
 import type { PropertyWithAgent } from "@/types";
 import { SearchSection } from "@/components/search/search-section";
+import { publicAgentSelect } from "@/lib/selects";
 
 interface PageProps {
   searchParams: { [key: string]: string | string[] | undefined };
@@ -45,7 +46,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
   try {
     properties = (await prisma.property.findMany({
       where,
-      include: { agent: true },
+      include: { agent: { select: publicAgentSelect } },
       orderBy: { createdAt: "desc" }
     })) as unknown as PropertyWithAgent[];
   } catch (error) {

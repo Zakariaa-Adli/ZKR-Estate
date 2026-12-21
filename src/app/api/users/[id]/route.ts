@@ -17,7 +17,7 @@ export async function PATCH(
     const parsed = profileSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0].message },
+        { error: parsed.error.issues[0].message },
         { status: 400 }
       );
     }
@@ -29,7 +29,8 @@ export async function PATCH(
     });
 
     return NextResponse.json(user);
-  } catch {
+  } catch (error) {
+    console.error("Failed to update profile:", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

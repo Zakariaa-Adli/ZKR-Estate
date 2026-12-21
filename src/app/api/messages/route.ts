@@ -4,30 +4,35 @@ import { auth } from "@/lib/auth";
 import { messageSchema } from "@/lib/validations";
 
 export async function GET(request: Request) {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  try {
+    const session = await auth();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    const userId = (session.user as any).id;
+    const userRole = (session.user as any).role;
+    const { searchParams } = new URL(request.url);
+    const scope = searchParams.get("scope");
+
+    const where =
+      scope === "all" && userRole === "ADMIN"
+        ? {}
+        : { OR: [{ senderId: userId }, { receiverId: userId }] };
+
+    const messages = await prisma.message.findMany({
+      where,
+      include: {
+        sender: { select: { id: true, name: true, avatar: true } },
+        receiver: { select: { id: true, name: true, avatar: true } }
+      },
+      orderBy: { createdAt: "desc" }
+    });
+
+    return NextResponse.json(messages);
+  } catch (error) {
+    console.error("Failed to load messages:", error);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
-  const userId = (session.user as any).id;
-  const userRole = (session.user as any).role;
-  const { searchParams } = new URL(request.url);
-  const scope = searchParams.get("scope");
-
-  const where =
-    scope === "all" && userRole === "ADMIN"
-      ? {}
-      : { OR: [{ senderId: userId }, { receiverId: userId }] };
-
-  const messages = await prisma.message.findMany({
-    where,
-    include: {
-      sender: { select: { id: true, name: true, avatar: true } },
-      receiver: { select: { id: true, name: true, avatar: true } }
-    },
-    orderBy: { createdAt: "desc" }
-  });
-
-  return NextResponse.json(messages);
 }
 
 export async function POST(request: Request) {
@@ -40,9 +45,17 @@ export async function POST(request: Request) {
     const parsed = messageSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0].message },
+        { error: parsed.error.issues[0].message },
         { status: 400 }
       );
+    }
+
+    const receiver = await prisma.user.findUnique({
+      where: { id: parsed.data.receiverId },
+      select: { id: true }
+    });
+    if (!receiver) {
+      return NextResponse.json({ error: "Recipient not found" }, { status: 404 });
     }
 
     const message = await prisma.message.create({
@@ -58,7 +71,8 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(message, { status: 201 });
-  } catch {
+  } catch (error) {
+    console.error("Failed to send message:", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }
