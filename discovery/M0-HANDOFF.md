@@ -179,8 +179,13 @@ See `discovery/DISCOVERY-REPORT.md` for the full audit and roadmap.
 | TypeScript | `npm run typecheck` | Pass (exit 0) |
 | ESLint | `CI=1 npm run lint` | Pass: "No ESLint warnings or errors" |
 | Unit tests | `npm test` | 2 files, 19 tests passed |
-| Build | `npm run build` | Blocked by local Windows policy (SWC binary); CI runs it on Linux |
+| Build (local) | `npm run build` | Blocked by local Windows policy (SWC binary) |
+| Build (CI, Linux) | GitHub Actions run `50763042764` | **Pass** (`npm ci`, `prisma generate`, typecheck, lint, test, build all green, 1m15s) |
 | Audit (prod) | `npm audit --omit=dev` | 2 vulnerabilities (1 critical `next`, 1 high `postcss` bundled in `next`) |
+
+Note: GitHub Actions reported a deprecation notice that `actions/checkout@v4` and
+`actions/setup-node@v4` run on Node 24. Not a failure; update action versions
+in a later maintenance pass.
 
 ---
 
@@ -203,7 +208,8 @@ See `discovery/DISCOVERY-REPORT.md` for the full audit and roadmap.
   - No rate limiting on login/register/messages/appointments.
   - JWT name/avatar not refreshed after profile save until next sign-in.
   - Demo seed still uses `password123` for local demo only.
-  - Production build not verified locally; CI workflow will verify on Linux.
+  - Production build is verified in CI (Linux) but not on the local Windows
+    machine (SWC blocked by policy).
   - No live database test run (no PostgreSQL started locally).
 - Recommended next step: merge `m0/stabilization` after CI passes, then start
   the frontend process required by the user: GitHub skill discovery, Figma
