@@ -278,10 +278,10 @@ export default function MyPropertiesPage() {
             {...register("description")}
           />
           <div className="grid gap-3 sm:grid-cols-4">
-            <Input label="Price" type="number" error={errors.price?.message} {...register("price")} />
-            <Input label="Bedrooms" type="number" error={errors.bedrooms?.message} {...register("bedrooms")} />
-            <Input label="Bathrooms" type="number" error={errors.bathrooms?.message} {...register("bathrooms")} />
-            <Input label="Area (m²)" type="number" error={errors.area?.message} {...register("area")} />
+            <Input label="Price" type="number" error={errors.price?.message} {...register("price", { valueAsNumber: true })} />
+            <Input label="Bedrooms" type="number" error={errors.bedrooms?.message} {...register("bedrooms", { valueAsNumber: true })} />
+            <Input label="Bathrooms" type="number" error={errors.bathrooms?.message} {...register("bathrooms", { valueAsNumber: true })} />
+            <Input label="Area (m²)" type="number" error={errors.area?.message} {...register("area", { valueAsNumber: true })} />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <Select label="Type" options={typeOptions} {...register("type")} />

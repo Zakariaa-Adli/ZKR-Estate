@@ -105,3 +105,49 @@ See `discovery/DISCOVERY-REPORT.md` for the full audit and roadmap.
   the next sign-in (planned in M4).
 - Not run against a live database in this environment (no local PostgreSQL
   service was started).
+
+---
+
+## M0.3 — Dependency security upgrades
+
+### Compatibility check before upgrading
+- `next-auth@5.0.0-beta.32` peer range is `next ^14 || ^15 || ^16`, so it stays
+  on Next 14. It depends on `@auth/core@0.41.3` (patched).
+- `@auth/prisma-adapter@2.11.3` supports `@prisma/client >=5`.
+- `@hookform/resolvers@5.9.2` peer `react-hook-form ^7.55.0` and supports
+  `zod ^3.25 || ^4`; `react-hook-form` upgraded to `7.94.0` (minor).
+- `zod@4.6.7` is a major upgrade (only fixed line for GHSA-mrhx-c7xc-m3w5).
+  Two code changes were needed: routes read `error.issues`, and numeric
+  property fields are `z.number()` instead of `z.coerce.number()` (zod 4 types
+  coerced input as `unknown` with react-hook-form). The property form now
+  registers numeric inputs with `valueAsNumber: true`.
+
+### Versions
+| Package | Before | After |
+|---|---|---|
+| next | 14.2.9 | 14.2.35 |
+| next-auth | 5.0.0-beta.20 | 5.0.0-beta.32 |
+| @auth/prisma-adapter | 2.4.2 | 2.11.3 |
+| @auth/core | 0.34.x | 0.41.3 (transitive) |
+| zod | 3.23.8 | 4.6.7 |
+| @hookform/resolvers | 3.9.0 | 5.9.2 |
+| react-hook-form | 7.53.0 | 7.94.0 |
+| source-map-js | 1.2.1 | 1.3.0 (npm audit fix) |
+| postcss (dev) | 8.4.45 range | 8.5.35 |
+
+### Audit result
+- Before: `npm audit --omit=dev` → 8 vulnerabilities (4 critical, 4 high).
+- After: `npm audit --omit=dev` → **2 vulnerabilities (1 critical, 1 high)**.
+  - `next@14.2.35` (critical): multiple advisories; the only fix is
+    `next@16.5.3` (breaking major, React 19). Not done in M0 without approval.
+  - `postcss@8.4.31` bundled inside `next` (high): fixed only by that same
+    Next upgrade.
+- Mitigations already in place: image hosts are allowlisted (`images.remotePatterns
+  = images.unsplash.com`), SVG optimization is not enabled.
+- Recommendation: separate approved milestone for Next 16 + React 19 migration
+  with full build and manual verification.
+
+### Verification
+- `npx tsc --noEmit` → exit 0.
+- Production build still cannot run on this machine (Windows Application Control
+  blocks the SWC binary). CI added in M0.4 will run the build on Linux.

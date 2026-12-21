@@ -27,12 +27,12 @@ export const profileSchema = z.object({
 export const propertySchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters"),
   description: z.string().min(20, "Description must be at least 20 characters"),
-  price: z.coerce.number().positive("Price must be positive"),
+  price: z.number().positive("Price must be positive"),
   city: z.string().min(2),
   type: z.string().min(2),
-  bedrooms: z.coerce.number().int().min(0),
-  bathrooms: z.coerce.number().int().min(0),
-  area: z.coerce.number().int().min(0),
+  bedrooms: z.number().int().min(0),
+  bathrooms: z.number().int().min(0),
+  area: z.number().int().min(0),
   images: z
     .string()
     .min(1, "At least one image URL is required")
