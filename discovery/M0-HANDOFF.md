@@ -189,29 +189,262 @@ in a later maintenance pass.
 
 ---
 
+## M0.5 — Security hardening (rate limiting and report-only CSP)
+
+### Rate-limiting architecture
+
+- New PostgreSQL-backed fixed-window limiter: `src/lib/rate-limit.ts` and a
+  new Prisma model `RateLimit` (`key` primary key, `count`, `resetAt`
+  `timestamptz(3)`, index on `resetAt`).
+- Counters live in the existing PostgreSQL database, so limits are shared by
+  all serverless instances and cold starts. No in-memory limiter is used, and
+  no new external service or credentials are needed.
+- Each check runs one atomic SQL statement:
+  `INSERT ... ON CONFLICT ("key") DO UPDATE` which increments the counter or
+  resets it when the window has expired.
+- If the database check fails, the request is allowed (fail open) and the
+  error is logged. Authentication and data access require the same database,
+  so the limiter does not add a new way to take the site down.
+- Expired counters are pruned opportunistically (about 1% of checks).
+- Deployment step: run `npm run db:push` (or a migration) in each environment
+  to create the `RateLimit` table before relying on the limits.
+
+| Action | Key | Limit |
+|---|---|---|
+| Login (broad) | client IP | 30 attempts / 15 min |
+| Login (per account) | client IP + email | 10 attempts / 15 min |
+| Registration | client IP | 5 accounts / hour |
+| Send message | authenticated user id | 30 messages / 5 min |
+| Create appointment | authenticated user id | 10 requests / hour |
+
+- Login: `src/app/api/auth/[...nextauth]/route.ts` checks POST
+  `/api/auth/callback/credentials` before handing off to Auth.js. The email is
+  read from a clone of the request body. A blocked request returns HTTP 429
+  with `Retry-After` and an Auth.js-compatible JSON body
+  (`url` with `?error=rate_limited`). `src/app/(auth)/login/page.tsx` shows a
+  rate-limit message, handles `signIn` exceptions, and only accepts relative
+  `callbackUrl` values (blocks open redirects).
+- Registration: `POST /api/users` checks the IP before validation/hashing and
+  returns 429 with `Retry-After`.
+- Messages and appointments (assessment): creation endpoints are limited per
+  authenticated user. Read endpoints and appointment status `PATCH` are not
+  limited because they are already auth-gated and low abuse value; status
+  changes are restricted by `canUpdateAppointmentStatus`.
+- Client IP comes from the first `X-Forwarded-For` entry, then `X-Real-IP`,
+  then `unknown`. This relies on a trusted proxy (Vercel or a reverse proxy)
+  that overwrites those headers.
+- Unit tests in `tests/rate-limit.test.ts` cover IP parsing, key namespacing,
+  and the presence of positive policies. The SQL path itself was not run
+  against a live PostgreSQL in this environment (see M0.7 blocker).
+
+### Content Security Policy
+
+- `next.config.mjs` adds `Content-Security-Policy-Report-Only` on all paths.
+  It is report-only and does not block requests yet.
+- Policy: `default-src 'self'`; `script-src 'self' 'unsafe-inline'`
+  (`'unsafe-eval'` added in development only);
+  `style-src 'self' 'unsafe-inline'`;
+  `img-src 'self' data: blob: https://images.unsplash.com`;
+  `font-src 'self' data:`; `connect-src 'self'` (`ws:` in development only);
+  `frame-src 'self'`; `frame-ancestors 'none'`; `form-action 'self'`;
+  `base-uri 'self'`; `object-src 'none'`.
+- `'unsafe-inline'` in `script-src` is required for Next.js hydration inline
+  scripts and the inline theme script in `ThemeScript`. Auth.js callbacks and
+  CSRF requests are same-origin, so `connect-src 'self'` and
+  `form-action 'self'` cover them.
+- There is no report collection endpoint yet; violations only appear in the
+  browser console. Enforcing the policy requires a nonce-based script policy
+  or an equivalent change and is deferred until it is tested.
+- The header was confirmed on the local production server response.
+
+### Remaining security limitations
+
+- Limiter fails open if PostgreSQL is unreachable.
+- IP-based limits depend on a trusted proxy setting `X-Forwarded-For`.
+- Login limit counts successful and failed attempts in the same window.
+- No rate limit on appointment `PATCH`, favorites, or read APIs.
+- No account lockout, CAPTCHA, email verification, or password reset.
+- CSP is report-only, still allows inline scripts/styles, and has no collector.
+- Demo seed still uses `password123` for local development only.
+- JWT name/avatar still refresh only on the next sign-in (planned M4).
+
+---
+
+## M0.6 — Next.js 16 migration
+
+### Compatibility check
+
+| Item | Result |
+|---|---|
+| `next@16.5.3` peers | `react`/`react-dom` `^18.2.0 \|\| ^19.0.0`; Node `>=20.9.0` |
+| `next-auth@5.0.0-beta.32` peers | `next` `^14 \|\| ^15 \|\| ^16`; `react` `^18.2.0 \|\| ^19.0.0` |
+| `@auth/core` | `0.41.3` (unchanged) |
+| `@auth/prisma-adapter@2.11.3` | supports Prisma `>=2.26` |
+| `prisma` / `@prisma/client@5.22.0` | kept; Node engine `>=16.13` |
+| `tailwindcss@3.4.19` | kept; no peer conflict with Next 16; PostCSS 8.5.35 |
+| `eslint@9.39.5` + `eslint-config-next@16.5.3` | config requires ESLint `>=9.0.0` and TypeScript `>=4.8.4 <6.1.0` |
+| `typescript@5.9.3` | kept; meets Next 16 minimum 5.1 |
+| Node.js | local 24.21.0, CI 22; meets `>=20.9.0` |
+| React 18.3.1 | supported by Next 16, but deprecated; Next 17 will require React 19 |
+
+Other kept dependencies: `zod@4.6.7`, `@hookform/resolvers@5.9.2`,
+`react-hook-form@7.94.0`, `zustand@4.5.5`, `lucide-react@0.441.0`,
+`vitest@5.1.2`.
+
+### Migration changes
+
+- Dependencies: `next` `^14.2.35` → `^16.5.3`; `eslint` `^8.57.1` →
+  `^9.39.5`; `eslint-config-next` `^14.2.35` → `^16.5.3`. React stays
+  `18.3.1`. Tailwind and Prisma were not upgraded.
+- `npm audit --omit=dev`: **0 vulnerabilities** (was 2: critical `next`, high
+  bundled `postcss`). The bundled postcss in Next 16.5.3 is patched.
+- Async request APIs: `params` and `searchParams` converted to Promises and
+  awaited in the property details page, properties listing page, property API
+  `PATCH`/`DELETE`, and user API `GET`/`PATCH`. No `cookies()`, `headers()`, or
+  `draftMode()` calls exist; no parallel routes exist.
+- `src/middleware.ts` renamed to `src/proxy.ts`; exports named `proxy` wrapped
+  with Auth.js `auth()`. Next 16 proxy runs on Node.js runtime. Matcher is
+  unchanged: `/dashboard/:path*`, `/admin/:path*`, `/login`, `/register`.
+- ESLint 9 flat config: removed `.eslintrc.json`; added `eslint.config.mjs`
+  using `eslint-config-next/core-web-vitals` and `defineConfig`/`globalIgnores`.
+  `npm run lint` now runs `eslint .` because Next 16 removed `next lint`.
+- New React Hooks v7 rules from `eslint-config-next@16`:
+  - Fixed `react-hooks/static-components` in `src/components/dashboard/sidebar.tsx`
+    by calling the nav markup as a render function instead of defining a
+    component inside render.
+  - Fixed `@next/next/no-html-link-for-pages` on the home page by using
+    `next/link` for `/properties`.
+  - Temporarily lowered `react-hooks/set-state-in-effect` to `warn` in
+    `eslint.config.mjs`. Existing client pages load data in mount effects, and
+    the theme/sidebar/navbar effects set state on mount or navigation. The Next
+    16 guide recommends this temporary downgrade when migration is deferred;
+    these screens are planned for replacement in the frontend milestone.
+    Lint now passes with 0 errors and 13 warnings (8 `set-state-in-effect`,
+    5 `no-location-assign-relative-destination` from existing
+    `window.location.href` navigation).
+- Next updated `tsconfig.json` (`jsx: react-jsx`, adds
+  `.next/dev/types/**/*.ts`) and `next-env.d.ts` for route types. A clean
+  checkout without `.next` still passes `npm run typecheck`.
+- Images reviewed for Next 16 changes:
+  - All images use the default quality `75`, which matches the new
+    `images.qualities` default `[75]`; no `quality` prop needs adding.
+  - Local images (`/logo/zkr.jpg`, `/properties/property*.jpg`) have no query
+    strings, so `images.localPatterns` is not needed.
+  - Remote allowlist remains `images.unsplash.com` via `remotePatterns`; no
+    deprecated `images.domains`.
+  - The new 4-hour `minimumCacheTTL` default was observed as
+    `Cache-Control: public, max-age=14400, must-revalidate`.
+  - No dependency on the removed 16px `imageSizes` entry; no
+    `dangerouslyAllowLocalIP` needed.
+- `experimental.serverActions.bodySizeLimit` remains valid in 16.5.3.
+- Turbopack is the default builder; no custom webpack configuration exists.
+- Production build now succeeds on this Windows machine as well as CI.
+
+---
+
+## M0.7 — Verification
+
+| Check | Command / run | Result |
+|---|---|---|
+| TypeScript | `npm run typecheck` | Pass (exit 0), including with `.next` absent |
+| ESLint | `npm run lint` | Pass (exit 0): 0 errors, 13 warnings (listed above) |
+| Unit tests | `npm test` | Pass: 3 files, 23 tests (added `tests/rate-limit.test.ts`, 4 tests) |
+| Production build (local) | `npm run build` | Pass (exit 0), Next.js 16.5.3 Turbopack; Prisma pages log DB errors because `DATABASE_URL` is unset, and handle them |
+| Audit | `npm audit --omit=dev` | **0 vulnerabilities** |
+| CI — M0.5 | GitHub Actions run `51012900121` | **Success** |
+| CI — M0.6 | GitHub Actions run `51014277135` | **Success** (40s; npm ci, prisma generate, typecheck, lint, test, build) |
+
+### Local production smoke test (`next start` on 127.0.0.1)
+
+Run with placeholder env (no database), then stopped:
+
+- `/` → 200 with `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
+  `Permissions-Policy`, `Strict-Transport-Security`, and
+  `Content-Security-Policy-Report-Only`.
+- `/dashboard` and `/admin` without session → 307 to `/login?callbackUrl=...`
+  (proxy works).
+- `/login`, `/register`, `/properties` → 200.
+- `/api/auth/csrf` → 200 JSON token (Auth.js works).
+- `/api/users` without session → 401.
+- `/api/properties` with database down → 500 JSON `Server error` (expected
+  error handling; no leaked details).
+- `/_next/image?url=%2Flogo%2Fzkr.jpg&w=64&q=75` → 200 `image/jpeg` with
+  `Cache-Control: public, max-age=14400, must-revalidate`.
+
+### Blocker: live database end-to-end tests
+
+These were **not executed** in this environment:
+
+- Authentication flows: registration, login, logout, protected user routes,
+  agent authorization, admin authorization, session handling, CSRF and
+  callbacks.
+- Prisma queries and transactions.
+- Dynamic page reloads with data, property CRUD, favorites, messages,
+  appointments, and the rate-limiter 429 path against a real `RateLimit`
+  table.
+
+Cause: this Windows machine has no local PostgreSQL installation, no Docker,
+no `.env` with `DATABASE_URL`, and the current CI workflow has no database
+service. Per the constraint to report blockers instead of inventing an
+infrastructure solution, live database verification needs either a test
+`DATABASE_URL` or an approved CI PostgreSQL service container.
+
+Before any environment uses the new limiter, run `npm run db:push` there to
+create the `RateLimit` table. `npm run db:seed` is still local-demo-only.
+
+---
+
 ## M0 consolidated status
 
 - Branch: `m0/stabilization`; `main` untouched at `0bbcb1f`.
-- Commits: `bd1e34d` (discovery docs), `8f9e4a0` (M0.1), `3df9ce3` (M0.2),
-  `7cd1fa2` (M0.3), plus the M0.4 commit.
-- Security fixes: hash leak closed, appointment IDOR closed, admin appointment
+- Commits:
+  - `bd1e34d` — discovery report and roadmap
+  - `8f9e4a0` — M0.1 critical security fixes
+  - `3df9ce3` — M0.2 data integrity and CRUD fixes
+  - `7cd1fa2` — M0.3 dependency security upgrades
+  - `3742361` — M0.4 ESLint, Vitest, CI
+  - `9fa4c37` — M0 handoff and CI verification note
+  - `5fb0465` — M0.5 database rate limiting and report-only CSP
+  - `6ed2fa3` — M0.6 Next.js 16.5.3, ESLint 9, proxy migration
+  - plus the final handoff documentation commit on the branch tip
+- Exact dependency versions: Next 16.5.3, React/React DOM 18.3.1, Auth.js
+  `5.0.0-beta.32` (`@auth/core` 0.41.3), `@auth/prisma-adapter` 2.11.3,
+  Prisma/`@prisma/client` 5.22.0, Zod 4.6.7, `@hookform/resolvers` 5.9.2,
+  `react-hook-form` 7.94.0, Tailwind CSS 3.4.19, PostCSS 8.5.35, TypeScript
+  5.9.3, ESLint 9.39.5, `eslint-config-next` 16.5.3, Vitest 5.1.2,
+  `lucide-react` 0.441.0, `zustand` 4.5.5.
+- Security changes: hash leak closed, appointment IDOR closed, admin appointment
   scope fixed, AGENT self-registration blocked, target existence checks added,
-  image hosts allowlisted, security headers added, error logging added.
+  image hosts allowlisted, security headers added, error logging added,
+  PostgreSQL rate limiting added for login/registration/messages/appointments,
+  report-only CSP added.
 - Data fixes: My Properties scoped to owner, edit form fully prefilled, seed
   idempotent, admin help read-only, profile phone loads.
-- Dependencies: Next 14.2.35, Auth.js v5 beta.32 (`@auth/core` 0.41.3),
-  Prisma adapter 2.11.3, Zod 4.6.7, resolvers 5.9.2, react-hook-form 7.94.0.
-- Known limitations / not done in M0:
-  - Next 14.2.35 and its bundled postcss still have advisories fixed only in
-    Next 16.5.3 (major upgrade, React 19). Needs an approved migration.
-  - No CSP yet (needs testing with Next inline scripts).
-  - No rate limiting on login/register/messages/appointments.
-  - JWT name/avatar not refreshed after profile save until next sign-in.
+- Framework: Next 16.5.3 with async `params`/`searchParams`, `proxy.ts`,
+  ESLint 9 flat config, React 18.3.1 retained.
+- Verification: typecheck, lint (0 errors), 23 tests, production build,
+  audit (0 vulnerabilities), M0.5 CI and M0.6 CI all pass; local production
+  smoke test passed; live database E2E tests blocked (no PostgreSQL/Docker).
+- Remaining limitations:
+  - Live database E2E tests and rate-limiter 429 path not executed (blocker
+    above).
+  - `RateLimit` table must be created with `npm run db:push` in each deployed
+    environment.
+  - Rate limiter fails open on DB errors; IP trust depends on proxy headers;
+    only login, registration, message creation, and appointment creation are
+    limited.
+  - CSP is report-only with `'unsafe-inline'` and no report collector;
+    enforcing it is a later step.
+  - React 18 is deprecated in Next 16 and will be removed in Next 17; plan a
+    separate React 19 upgrade.
+  - 13 ESLint warnings remain (`set-state-in-effect` temporarily downgraded
+    to warn; existing `window.location.href` internal navigation).
+  - GitHub Actions reports a Node 20 deprecation notice for
+    `actions/checkout@v4` and `actions/setup-node@v4`; not a failure. Update
+    action versions in a later maintenance pass.
   - Demo seed still uses `password123` for local demo only.
-  - Production build is verified in CI (Linux) but not on the local Windows
-    machine (SWC blocked by policy).
-  - No live database test run (no PostgreSQL started locally).
-- Recommended next step: merge `m0/stabilization` after CI passes, then start
-  the frontend process required by the user: GitHub skill discovery, Figma
-  mockups, approval, then M1 design-system foundation (no redesign before
-  approval).
+  - JWT name/avatar refresh after profile save is planned for M4.
+- Next step: review this handoff and provide a test database/CI PostgreSQL
+  approval for live E2E verification if required, then approve merging
+  `m0/stabilization` and the start of the frontend discovery/M1 phase. No M1
+  work has started.
