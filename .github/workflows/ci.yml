@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "m0/**"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/zkr_estate?schema=public"
+      AUTH_SECRET: "ci-placeholder-secret-value-000000"
+      AUTH_TRUST_HOST: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: zkr_estate_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d zkr_estate_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      postgres-legacy:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: zkr_estate_legacy
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d zkr_estate_legacy"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/zkr_estate_test?schema=public"
+      AUTH_SECRET: "ci-e2e-test-secret-value-0000000000"
+      AUTH_TRUST_HOST: "true"
+      NEXT_PUBLIC_APP_URL: "http://127.0.0.1:3000"
+      E2E_BASE_URL: "http://127.0.0.1:3000"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Apply committed migrations
+        run: npx prisma migrate deploy
+      - name: Verify migrations match Prisma schema
+        run: npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+      - name: Verify legacy baseline upgrade path
+        env:
+          LEGACY_DATABASE_URL: "postgresql://postgres:postgres@localhost:5433/zkr_estate_legacy?schema=public"
+        run: |
+          npx prisma db execute --url "$LEGACY_DATABASE_URL" --file prisma/migrations/20261222120000_init/migration.sql
+          DATABASE_URL="$LEGACY_DATABASE_URL" node -e "const {PrismaClient}=require('@prisma/client');const p=new PrismaClient();p.user.create({data:{id:'legacy-user-1',name:'Legacy User',email:'legacy@example.test',password:'not-a-real-hash',role:'USER'}}).then(()=>console.log('legacy user created')).catch(e=>{console.error(e);process.exit(1)}).finally(()=>p.\$disconnect())"
+          DATABASE_URL="$LEGACY_DATABASE_URL" npx prisma migrate resolve --applied 20261222120000_init
+          DATABASE_URL="$LEGACY_DATABASE_URL" npx prisma migrate deploy
+          DATABASE_URL="$LEGACY_DATABASE_URL" npx prisma migrate diff --from-url "$LEGACY_DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+          DATABASE_URL="$LEGACY_DATABASE_URL" node -e "const {PrismaClient}=require('@prisma/client');const p=new PrismaClient();Promise.all([p.user.count({where:{id:'legacy-user-1'}}),p.rateLimit.count()]).then(([users,limits])=>{console.log('legacy users:',users,'rate limit rows:',limits);if(users!==1||limits!==0)process.exit(1)}).catch(e=>{console.error(e);process.exit(1)}).finally(()=>p.\$disconnect())"
+      - name: Seed test data
+        run: npm run db:seed
+      - name: Build production application
+        run: npm run build
+      - name: Start production server
+        run: |
+          mkdir -p e2e-logs
+          nohup npx next start -H 127.0.0.1 -p 3000 > e2e-logs/server.log 2>&1 < /dev/null &
+          echo $! > e2e-logs/server.pid
+      - name: Wait for health endpoint
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/api/health; then
+              echo
+              echo "Server is healthy"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Server did not become healthy in time"
+          cat e2e-logs/server.log
+          exit 1
+      - name: Run PostgreSQL E2E tests
+        run: npm run test:e2e
+      - name: Stop server
+        if: always()
+        run: |
+          if [ -f e2e-logs/server.pid ]; then
+            kill "$(cat e2e-logs/server.pid)" 2>/dev/null || true
+          fi
+      - name: Upload E2E logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-logs
+          path: e2e-logs/

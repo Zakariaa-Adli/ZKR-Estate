@@ -58,7 +58,7 @@ export function Sidebar({ user }: SidebarProps) {
     window.location.href = "/login";
   };
 
-  const NavContent = () => (
+  const renderNav = () => (
     <>
       <nav className="flex-1 overflow-y-auto p-3 space-y-6">
         <div>
@@ -169,7 +169,7 @@ export function Sidebar({ user }: SidebarProps) {
           </div>
           <ChevronDown className="h-4 w-4 text-zinc-500" />
         </div>
-        <NavContent />
+        {renderNav()}
       </aside>
 
       {/* Mobile drawer + backdrop */}
@@ -209,7 +209,7 @@ export function Sidebar({ user }: SidebarProps) {
               <X className="h-4 w-4" />
             </button>
           </div>
-          <NavContent />
+          {renderNav()}
         </aside>
       </div>
     </>

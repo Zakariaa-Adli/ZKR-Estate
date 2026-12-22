@@ -4,20 +4,22 @@ import { Empty } from "@/components/ui/empty";
 import { Search as SearchIcon } from "lucide-react";
 import type { PropertyWithAgent } from "@/types";
 import { SearchSection } from "@/components/search/search-section";
+import { publicAgentSelect } from "@/lib/selects";
 
 interface PageProps {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 export default async function PropertiesPage({ searchParams }: PageProps) {
-  const city = typeof searchParams.city === "string" ? searchParams.city : "";
-  const status = typeof searchParams.status === "string" ? searchParams.status : "";
-  const type = typeof searchParams.type === "string" ? searchParams.type : "";
-  const bedrooms = typeof searchParams.bedrooms === "string" ? searchParams.bedrooms : "";
-  const bathrooms = typeof searchParams.bathrooms === "string" ? searchParams.bathrooms : "";
-  const minPrice = typeof searchParams.minPrice === "string" ? searchParams.minPrice : "";
-  const maxPrice = typeof searchParams.maxPrice === "string" ? searchParams.maxPrice : "";
-  const q = typeof searchParams.q === "string" ? searchParams.q.trim() : "";
+  const resolvedSearchParams = await searchParams;
+  const city = typeof resolvedSearchParams.city === "string" ? resolvedSearchParams.city : "";
+  const status = typeof resolvedSearchParams.status === "string" ? resolvedSearchParams.status : "";
+  const type = typeof resolvedSearchParams.type === "string" ? resolvedSearchParams.type : "";
+  const bedrooms = typeof resolvedSearchParams.bedrooms === "string" ? resolvedSearchParams.bedrooms : "";
+  const bathrooms = typeof resolvedSearchParams.bathrooms === "string" ? resolvedSearchParams.bathrooms : "";
+  const minPrice = typeof resolvedSearchParams.minPrice === "string" ? resolvedSearchParams.minPrice : "";
+  const maxPrice = typeof resolvedSearchParams.maxPrice === "string" ? resolvedSearchParams.maxPrice : "";
+  const q = typeof resolvedSearchParams.q === "string" ? resolvedSearchParams.q.trim() : "";
 
   const where: any = {};
   if (city) where.city = { contains: city, mode: "insensitive" };
@@ -45,7 +47,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
   try {
     properties = (await prisma.property.findMany({
       where,
-      include: { agent: true },
+      include: { agent: { select: publicAgentSelect } },
       orderBy: { createdAt: "desc" }
     })) as unknown as PropertyWithAgent[];
   } catch (error) {

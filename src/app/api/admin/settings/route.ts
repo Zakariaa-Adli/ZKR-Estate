@@ -6,18 +6,28 @@ import { siteSettingsSchema } from "@/lib/validations";
 const SETTINGS_ID = "singleton";
 
 export async function GET() {
-  const session = await auth();
-  if (!session || (session.user as any).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  try {
+    const session = await auth();
+    if (!session || (session.user as any).role !== "ADMIN") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const settings = await prisma.siteSettings.findUnique({
+      where: { id: SETTINGS_ID }
+    });
+
+    return NextResponse.json(
+      settings ?? {
+        id: SETTINGS_ID,
+        siteName: "ZKR Estate",
+        supportEmail: "support@zkrestate.com",
+        maintenanceMode: false
+      }
+    );
+  } catch (error) {
+    console.error("Failed to load settings:", error);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
-
-  const settings = await prisma.siteSettings.upsert({
-    where: { id: SETTINGS_ID },
-    update: {},
-    create: { id: SETTINGS_ID }
-  });
-
-  return NextResponse.json(settings);
 }
 
 export async function PATCH(request: Request) {
@@ -31,7 +41,7 @@ export async function PATCH(request: Request) {
     const parsed = siteSettingsSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0].message },
+        { error: parsed.error.issues[0].message },
         { status: 400 }
       );
     }
@@ -43,7 +53,8 @@ export async function PATCH(request: Request) {
     });
 
     return NextResponse.json(settings);
-  } catch {
+  } catch (error) {
+    console.error("Failed to update settings:", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

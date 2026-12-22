@@ -26,7 +26,7 @@ export function HeroSection({ user, appointmentsCount, messagesCount }: HeroSect
             Good {new Date().getHours() < 12 ? "morning" : new Date().getHours() < 18 ? "afternoon" : "evening"}, {user.name.split(" ")[0]} 👋
           </h1>
           <p className="text-base text-zinc-400">
-            {currentDate} • Here's what's happening with your account today.
+            {currentDate} • Here&apos;s what&apos;s happening with your account today.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-300 backdrop-blur-sm">

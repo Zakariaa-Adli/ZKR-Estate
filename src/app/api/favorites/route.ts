@@ -1,23 +1,32 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import { favoriteSchema } from "@/lib/validations";
+import { publicAgentSelect } from "@/lib/selects";
 
 export async function GET() {
-  const session = await auth();
-  if (!session) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  try {
+    const session = await auth();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    const userId = (session.user as any).id;
+
+    const favorites = await prisma.favorite.findMany({
+      where: { userId },
+      include: {
+        property: {
+          include: { agent: { select: publicAgentSelect } }
+        }
+      },
+      orderBy: { createdAt: "desc" }
+    });
+
+    return NextResponse.json(favorites.map((f) => f.property));
+  } catch (error) {
+    console.error("Failed to load favorites:", error);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
-  const userId = (session.user as any).id;
-
-  const favorites = await prisma.favorite.findMany({
-    where: { userId },
-    include: {
-      property: { include: { agent: true } }
-    },
-    orderBy: { createdAt: "desc" }
-  });
-
-  return NextResponse.json(favorites.map((f) => f.property));
 }
 
 export async function POST(request: Request) {
@@ -27,9 +36,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const userId = (session.user as any).id;
-    const { propertyId } = await request.json();
-    if (!propertyId) {
-      return NextResponse.json({ error: "propertyId required" }, { status: 400 });
+    const body = await request.json();
+    const parsed = favoriteSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0].message },
+        { status: 400 }
+      );
+    }
+    const { propertyId } = parsed.data;
+
+    const property = await prisma.property.findUnique({
+      where: { id: propertyId },
+      select: { id: true }
+    });
+    if (!property) {
+      return NextResponse.json({ error: "Property not found" }, { status: 404 });
     }
 
     const existing = await prisma.favorite.findUnique({
@@ -45,7 +67,8 @@ export async function POST(request: Request) {
       data: { userId, propertyId }
     });
     return NextResponse.json({ favorited: true });
-  } catch {
+  } catch (error) {
+    console.error("Failed to update favorite:", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

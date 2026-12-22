@@ -27,16 +27,19 @@ export default function ProfilePage() {
   useEffect(() => {
     fetch("/api/auth/session")
       .then((r) => r.json())
-      .then((s) => {
-        if (s?.user) {
-          setUser(s.user as SessionUser);
-          reset({
-            name: s.user.name,
-            phone: (s.user as any).phone || "",
-            avatar: (s.user as any).avatar || ""
-          });
-        }
-      });
+      .then(async (s) => {
+        if (!s?.user) return;
+        setUser(s.user as SessionUser);
+        // Load the full profile (phone is not stored in the JWT).
+        const profileRes = await fetch(`/api/users/${s.user.id}`);
+        const profile = profileRes.ok ? await profileRes.json() : s.user;
+        reset({
+          name: profile.name || s.user.name,
+          phone: profile.phone || "",
+          avatar: profile.avatar || ""
+        });
+      })
+      .catch(() => undefined);
   }, [reset]);
 
   const onSubmit = async (data: ProfileInput) => {

@@ -3,19 +3,42 @@ import bcrypt from "bcryptjs";
 import prisma from "@/lib/prisma";
 import { registerSchema } from "@/lib/validations";
 import { auth } from "@/lib/auth";
+import {
+  buildRateLimitKey,
+  checkRateLimit,
+  getClientIp,
+  RATE_LIMITS
+} from "@/lib/rate-limit";
 
+// Public registration always creates a USER. Elevated roles are assigned by
+// an administrator, never by the registrant.
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request.headers);
+    const limit = await checkRateLimit(
+      buildRateLimitKey("register:ip", ip),
+      RATE_LIMITS.registerIp
+    );
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Too many registration attempts. Please try again later." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(limit.retryAfterSeconds) }
+        }
+      );
+    }
+
     const body = await request.json();
     const parsed = registerSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0].message },
+        { error: parsed.error.issues[0].message },
         { status: 400 }
       );
     }
 
-    const { name, email, password, role } = parsed.data;
+    const { name, email, password } = parsed.data;
     const existing = await prisma.user.findUnique({
       where: { email: email.toLowerCase() }
     });
@@ -32,7 +55,7 @@ export async function POST(request: Request) {
         name,
         email: email.toLowerCase(),
         password: hashed,
-        role
+        role: "USER"
       }
     });
 
@@ -40,32 +63,41 @@ export async function POST(request: Request) {
       { id: user.id, name: user.name, email: user.email, role: user.role },
       { status: 201 }
     );
-  } catch {
+  } catch (error) {
+    console.error("Failed to register user:", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }
 
 export async function GET(request: Request) {
-  const session = await auth();
-  if (!session || (session.user as any).role !== "ADMIN") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-  const { searchParams } = new URL(request.url);
-  const role = searchParams.get("role");
-  const where = role ? { role: role as any } : {};
-
-  const users = await prisma.user.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      role: true,
-      avatar: true,
-      createdAt: true,
-      _count: { select: { properties: true } }
+  try {
+    const session = await auth();
+    if (!session || (session.user as any).role !== "ADMIN") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-  });
-  return NextResponse.json(users);
+    const { searchParams } = new URL(request.url);
+    const role = searchParams.get("role");
+    if (role && !["VISITOR", "USER", "AGENT", "ADMIN"].includes(role)) {
+      return NextResponse.json({ error: "Invalid role" }, { status: 400 });
+    }
+    const where = role ? { role: role as any } : {};
+
+    const users = await prisma.user.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        avatar: true,
+        createdAt: true,
+        _count: { select: { properties: true } }
+      }
+    });
+    return NextResponse.json(users);
+  } catch (error) {
+    console.error("Failed to load users:", error);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
+  }
 }

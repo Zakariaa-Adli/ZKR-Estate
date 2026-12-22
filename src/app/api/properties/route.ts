@@ -2,25 +2,38 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { propertySchema } from "@/lib/validations";
+import { canCreateProperty } from "@/lib/authorization";
+import { parseImageList } from "@/lib/images";
 
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const agentId = searchParams.get("agentId");
-  const where: any = {};
-  if (agentId) where.agentId = agentId;
+  try {
+    const { searchParams } = new URL(request.url);
+    const agentId = searchParams.get("agentId");
+    const where: any = {};
+    if (agentId) where.agentId = agentId;
 
-  const properties = await prisma.property.findMany({
-    where,
-    include: { agent: { select: { id: true, name: true, email: true } } },
-    orderBy: { createdAt: "desc" }
-  });
-  return NextResponse.json(properties);
+    const properties = await prisma.property.findMany({
+      where,
+      include: { agent: { select: { id: true, name: true, email: true } } },
+      orderBy: { createdAt: "desc" }
+    });
+    return NextResponse.json(properties);
+  } catch (error) {
+    console.error("Failed to load properties:", error);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
+  }
 }
 
 export async function POST(request: Request) {
   try {
     const session = await auth();
-    if (!session || (session.user as any).role !== "AGENT") {
+    const actor = session
+      ? {
+          id: (session.user as any).id as string,
+          role: (session.user as any).role as string
+        }
+      : null;
+    if (!canCreateProperty(actor)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -28,26 +41,23 @@ export async function POST(request: Request) {
     const parsed = propertySchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0].message },
+        { error: parsed.error.issues[0].message },
         { status: 400 }
       );
     }
 
-    const images = parsed.data.images
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
-
+    const { images: imagesInput, ...data } = parsed.data;
     const property = await prisma.property.create({
       data: {
-        ...parsed.data,
-        images,
-        agentId: (session.user as any).id
+        ...data,
+        images: parseImageList(imagesInput),
+        agentId: actor!.id
       }
     });
 
     return NextResponse.json(property, { status: 201 });
-  } catch {
+  } catch (error) {
+    console.error("Failed to create property:", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

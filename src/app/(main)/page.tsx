@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Hero } from "@/components/home/hero";
 import { FeaturedProperties } from "@/components/property/featured-properties";
 import { Shield, Users, Home as HomeIcon, TrendingUp } from "lucide-react";
@@ -51,12 +52,12 @@ export default async function HomePage() {
               <p className="mb-8 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
                 Explore thousands of properties and connect with verified agents.
               </p>
-              <a
+              <Link
                 href="/properties"
                 className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/20 transition-all duration-300 hover:scale-105 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/40 dark:bg-brand-500 dark:hover:bg-brand-600"
               >
                 Browse properties
-              </a>
+              </Link>
             </div>
           </div>
         </section>
