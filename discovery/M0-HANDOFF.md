@@ -698,7 +698,8 @@ CI run history for this batch:
   - `eec6373` — M0.8 Prisma migrations, PostgreSQL E2E job, safe limiter logging, health endpoint
   - `8262e06` — fix appointment Prisma property select and E2E logout assertion
   - `69f8052` — verify legacy baseline migration upgrade path in CI
-  - final handoff documentation commit on the branch tip
+  - `afa29ac` — final M0 handoff before merge
+  - `4d1107f` — merge `m0/stabilization` into `main` (normal merge commit)
 - Exact dependency versions: Next 16.5.3, React/React DOM 18.3.1, Auth.js
   `5.0.0-beta.32` (`@auth/core` 0.41.3), `@auth/prisma-adapter` 2.11.3,
   Prisma/`@prisma/client` 5.22.0, Zod 4.6.7, `@hookform/resolvers` 5.9.2,
@@ -717,13 +718,66 @@ CI run history for this batch:
   ESLint 9 flat config, React 18.3.1 retained.
 - Database: versioned baseline + RateLimit migrations; fresh and legacy
   baseline paths verified on PostgreSQL 16 in CI; health endpoint added.
-- Verification: npm ci, prisma generate, typecheck, lint (0 errors), 25 unit
-  tests, 25 PostgreSQL E2E tests, production build, audit (0 vulnerabilities),
-  and CI runs `51018656500`/`51019147485` all pass; final handoff docs commit
-  CI run is verified on push.
+- Verification: npm ci, prisma generate, prisma validate, typecheck, lint
+  (0 errors), 25 unit tests, 25 PostgreSQL E2E tests, production build, audit
+  (0 vulnerabilities), and CI runs `51020163872` (stabilization head),
+  `51021498569` (merged main), and the post-merge documentation CI run all
+  pass.
 - Remaining limitations: production baseline resolve requires backup and
   verification; limiter fails open and needs monitoring alerts; CSP is
   report-only with no collector; no scheduled RateLimit cleanup; React 18
   deprecated in Next 16; 13 ESLint warnings; Node 20 action deprecation
   notice; demo seed password local only; JWT name/avatar refresh planned M4.
-- Next step: final M0 review and merge decision. No M1 work has started.
+- Next step: M0 is complete and merged. M1 has not started.
+
+---
+
+## M0.9 — Independent review and controlled merge
+
+- Review date: 2026-12-22 (UTC).
+- Previous `main`: `0bbcb1f48686ad893eb50b123ab417e2bf3f8f41`.
+- Reviewed stabilization HEAD: `afa29ac3584a6c59ff20faeb65e363919f390bdf`.
+- Merge commit on `main`: `4d1107f2d07b0a7b7688471f53640a15e3c227f0`.
+- Merge method: normal merge commit (`git merge --no-ff m0/stabilization`,
+  `ort` strategy). No squash and no history rewrite. Pushed to `origin/main`.
+- `m0/stabilization` remains intact at `afa29ac`.
+- Pre-merge inspection: clean working tree; local/remote branch hashes
+  matched; 13 commits all authored by `zkr <zr7791474@gmail.com>`; no agent
+  or co-author attribution; `public/`, README, logo, and property images
+  unchanged. UI file edits were limited to security/lint fixes already
+  documented in M0.1–M0.6.
+- Security review result: no blocking security issue found. Sensitive selects
+  use safe fields only; registration always creates `USER`; admin/agent and
+  ownership checks are enforced in routes; appointment IDOR and property
+  permissions are tested; rate-limit SQL is atomic and tested against
+  PostgreSQL; migrations are versioned and verified on fresh and legacy
+  databases; security headers and report-only CSP are present; `.env` is
+  ignored and no real secrets are committed. Only demo/test credentials and
+  CI-only PostgreSQL service credentials appear in the diff.
+- Final verification on reviewed stabilization HEAD and merged `main`:
+  `npm ci`, Prisma validate/generate, fresh migration deploy + schema diff,
+  legacy baseline upgrade with data preservation, typecheck, ESLint
+  (0 errors, 13 existing warnings), 25 unit tests, 25 PostgreSQL E2E tests,
+  production build, `npm audit --omit=dev` (0 vulnerabilities), and CI
+  green on both the stabilization HEAD and the merge commit.
+- Final CI evidence:
+  - Stabilization `afa29ac`: run `51020163872` success (verify + e2e) —
+    https://github.com/Zakariaa-Adli/ZKR-Estate/actions/runs/51020163872
+  - Merged `main` `4d1107f`: run `51021498569` success (verify + e2e) —
+    https://github.com/Zakariaa-Adli/ZKR-Estate/actions/runs/51021498569
+  - This post-merge handoff documentation commit is verified by its CI run on
+    `main` (see GitHub Actions history for the current `main` HEAD).
+- Remaining risks after merge:
+  - Blocking: none.
+  - Non-blocking, documented: rate limiter fails open and needs monitoring
+    alerts; IP limits depend on a trusted proxy that overwrites
+    `X-Forwarded-For`; production `RateLimit` table needs the documented
+    migration/baseline deployment; CSP remains report-only with
+    `'unsafe-inline'`; legacy production baseline requires backup and diff
+    verification.
+  - Future improvements: scheduled `RateLimit` cleanup; CSP nonce/hash policy
+    and report collector; rate limits for appointment `PATCH`, favorites, and
+    read APIs; React 19 upgrade; 13 existing ESLint warnings; GitHub Action
+    version updates for the Node 20 notice; JWT profile refresh (M4);
+    production seed credentials (M8).
+- M0 is complete and merged into `main`. M1 has not started.
