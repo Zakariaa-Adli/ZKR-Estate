@@ -2,13 +2,13 @@
 
 Date: 2026-12-22
 Status: M1 design-only phase. No frontend implementation, dependency change, schema change, API change or asset replacement has been made.
-Approval gate: M2 must not start until the owner reviews the **actual Figma mockups** (M1.1) and explicitly approves the design direction, design system, mockups and this roadmap. M1.1 is currently blocked because the Figma connector exists but is not connected; no Figma file exists yet.
+Approval gate: M2 must not start until the owner reviews the **actual Figma mockups** (M1.1) and explicitly approves the design direction, design system, mockups and this roadmap. M1.1 is currently blocked because the connected Figma integration exposes no file-creation or canvas-write tools; no Figma file exists yet.
 
 ---
 
 ## 1. Current state and objective
 
-M0 security/data/CI baseline is merged and verified (`main` at `c589c1c`). M1 establishes a single token-based design system, a Moroccan/French-first and Arabic RTL-ready direction, full screen/interaction/responsive/accessibility specifications, and a Figma creation plan. M1.1 adds the 1440/768/390/320 frame build spec, RTL coverage matrix, canonical Moroccan mock content and token source; the Figma connector exists but is not connected, so no Figma mockups exist yet.
+M0 security/data/CI baseline is merged and verified (`main` at `c589c1c`). M1 establishes a single token-based design system, a Moroccan/French-first and Arabic RTL-ready direction, full screen/interaction/responsive/accessibility specifications, and a Figma creation plan. M1.1 adds the 1440/768/390/320 frame build spec, RTL coverage matrix, canonical Moroccan mock content and token source; the Figma connector is connected but cannot create a file or write canvas nodes, so no Figma mockups exist yet.
 
 The implementation goal (after approval) is a coherent, accessible, fast, Moroccan real-estate product that preserves all existing M0 capabilities while replacing the split public/dark-SaaS UI and adding missing market table stakes (MAD, French, filters UI, gallery, accessible feedback, central workspace).
 

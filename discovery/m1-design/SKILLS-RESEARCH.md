@@ -31,7 +31,7 @@ Why no installation: M1 is a design-only phase; project rules forbid dependency/
 - Limitations:
   - Beta feature; requires Figma MCP server connection, Figma account, and an existing file (`fileKey`).
   - Rate limits apply to read tools; Starter/View/Collab seats are limited to 6 calls/month; write-to-canvas is free during beta but planned as a paid feature.
-  - Not used in this phase: no Figma account/MCP connection or file key is available in this environment. M1.1 verified that the Figma connector exists but is not connected (`connected: false`). The workflow is documented as the future Figma creation path.
+  - Not used in this phase: no Figma canvas-write MCP or file key is available. M1.1 verified that the Figma connector is connected and authenticated, but it exposes no file-creation or canvas-write tools. The workflow is documented as the future Figma creation path.
 
 ### 1.2 Professional UI/UX direction — `frontend-design` (Anthropic Skills)
 
@@ -156,7 +156,7 @@ Why no installation: M1 is a design-only phase; project rules forbid dependency/
 
 ## 5. Application in this M1 deliverable
 
-- **Figma workflow**: `FIGMA-MOCKUPS.md` defines pages, variable modes, component sets, frame naming, auto-layout intent, annotations, prototype flows and a step-by-step creation plan aligned with official Figma practices. No Figma file was created: the Figma connector exists but is not connected and no Figma file/MCP tools are exposed in this environment (M1.1; see `M1.1-ACCESS-AND-COMPLETION-STATUS.md`).
+- **Figma workflow**: `FIGMA-MOCKUPS.md` defines pages, variable modes, component sets, frame naming, auto-layout intent, annotations, prototype flows and a step-by-step creation plan aligned with official Figma practices. No Figma file was created: the Figma connector is connected, but the available tools cannot create a Design file or write canvas nodes (M1.1; see `M1.1-ACCESS-AND-COMPLETION-STATUS.md` section 2.2).
 - **UI/UX**: `DESIGN-DIRECTION.md` applies the "ground in subject, avoid AI defaults, one bold move, quiet supporting UI, plain copy" guidance. The palette moved away from warm-cream + terracotta toward cool chalk, deep Atlantique ink and zellige teal, using terracotta as a signal.
 - **Responsive**: `RESPONSIVE-SPECIFICATIONS.md` defines breakpoints, 320px reflow, container behavior, responsive tables, 44px touch targets and mobile sheets/navigation.
 - **Accessibility**: `ACCESSIBILITY-RTL.md` uses WCAG 2.2 AA as primary, with computed contrast ratios, focus/keyboard/target-size rules and RTL/bidi handling; `DESIGN-REVIEW-CHECKLIST.md` turns these into page-by-page checks.

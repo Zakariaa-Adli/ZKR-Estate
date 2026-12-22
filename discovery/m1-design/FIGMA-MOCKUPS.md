@@ -1,21 +1,22 @@
 # ZKR Estate — M1 Figma Mockup Specification
 
 Date: 2026-12-22
-Status: Design specification and Figma creation plan. **No Figma file was created.** M1.1 access check (2026-12-22): a Figma connector exists in this environment but is not connected (`connected: false`); no Figma MCP/file tools are exposed. See `M1.1-ACCESS-AND-COMPLETION-STATUS.md` and `M1.1-MOCKUP-BUILD-SPEC.md`.
+Status: Design specification and Figma creation plan. **No Figma file was created.** M1.1 update (2026-12-22): the Figma connector is now connected, but it exposes only file/node read tools, comments/webhooks/dev resources and variable management. It has no tool to create or duplicate a Design file or create/edit canvas nodes. See `M1.1-ACCESS-AND-COMPLETION-STATUS.md` section 2.2 and `M1.1-MOCKUP-BUILD-SPEC.md`.
 
 ---
 
 ## 1. Figma availability limitation (exact statement)
 
-Verified 2026-12-22 (M1.1; full evidence in `M1.1-ACCESS-AND-COMPLETION-STATUS.md`):
+Verified 2026-12-22 (M1.1; full evidence in `M1.1-ACCESS-AND-COMPLETION-STATUS.md` section 2):
 
-- The Figma app connector exists in this environment, but it is **not connected** (`connected: false`). No Figma account is authorized and no `fileKey` is available.
-- No Figma MCP server or Figma file tool is exposed in this session. Environment checks found no Figma/MCP variables and no MCP config in the repository.
-- The service lookup returned no Figma connector recommendation. The official Figma `figma-generate-design` skill and `southleft/skills-for-figma` checks require a connected Figma MCP server/account and an existing Figma file; they could not be executed.
+- **Connection works:** the owner connected Figma; the connected app is authenticated (`figma_busket-props`).
+- **Capability limit:** the connector exposes file/node read, render/download, comments, webhooks, dev resources, token extraction and variable management only. It exposes **no tool to create or duplicate a Design file** and **no tool to create or edit frames, components, text, image fills or other canvas nodes**. Schema probes for `FIGMA_CREATE_FILE`, `FIGMA_CREATE_NODES`, `FIGMA_EXECUTE_CODE`, `FIGMA_USE_FIGMA`, `FIGMA_UPDATE_FILE`, `FIGMA_CREATE_FRAME` and `FIGMA_CREATE_COMPONENT` returned unavailable.
+- Because no Design file can be created, there is no `fileKey`; the variable tool cannot be used either. File discovery without a URL/team/project ID returns no files, and Figma team/project IDs are not exposed.
+- The official Figma `figma-generate-design` skill and `southleft/skills-for-figma` checks require a canvas-write Figma MCP/file; they could not be executed.
 - Therefore **no Figma file, frame or URL exists**, and this document does not pretend a file was created. Do not use a placeholder URL as if it were real.
-- To respect the design-only phase and the rule against unapproved frontend code or substitutes, no HTML/React mockups, screenshots or SVG drawings were built as a substitute. The complete design specification is provided in this folder with a practical plan to assemble the file once the Figma connector is authorized.
+- To respect the design-only phase and the rule against unapproved frontend code or substitutes, no HTML/React mockups, screenshots or SVG drawings were built as a substitute.
 
-To unblock: connect the Figma connector, verify that a real Figma design file can be created and edited, then build the file with `M1.1-MOCKUP-BUILD-SPEC.md`, `MOCKUP-CONTENT-DECK.md` and `tokens/zkr-estate.tokens.json`. Replace `[FIGMA_FILE_URL]` only with the real URL after the file exists, and add real frame links.
+To unblock: connect a Figma integration that can create or duplicate a Design file and write canvas nodes (for example official Figma MCP with `use_figma`), or provide an existing editable file plus canvas-write tools. Then verify create/edit, build the file with `M1.1-MOCKUP-BUILD-SPEC.md`, `MOCKUP-CONTENT-DECK.md` and `tokens/zkr-estate.tokens.json`, and add real frame links. Replace `[FIGMA_FILE_URL]` only with a real URL after the file exists.
 
 ---
 
@@ -302,4 +303,4 @@ Interaction behavior, validation, keyboard and copy details are authoritative in
 - Responsive: 1440/768/390/320 planned for all required screens; priority Home/Search/Details/Contact/Appointment/Dashboard navigation fully specified. 320px frame rules are in `M1.1-MOCKUP-BUILD-SPEC.md` section 5 and reflow rules for 320–1440 in `RESPONSIVE-SPECIFICATIONS.md`.
 - Interaction: navigation, search/filter, gallery, favorites, forms validation, appointment flow, dashboard navigation, loading/empty/error states — specified in `INTERACTION-SPECIFICATIONS.md` and mapped to prototype wiring.
 - Accessibility/RTL: WCAG 2.2 AA with computed contrast, keyboard/focus/target rules, FR/AR bidi and RTL frames — specified in `ACCESSIBILITY-RTL.md` and RTL frame list above.
-- Honest Figma status (updated M1.1): the Figma connector exists but is not connected; no file/URL exists yet. This document plus `M1.1-MOCKUP-BUILD-SPEC.md`, `MOCKUP-CONTENT-DECK.md` and `tokens/zkr-estate.tokens.json` are the complete build specification and creation plan. M1.1 is not complete until real Figma frames exist and are approved.
+- Honest Figma status (updated M1.1): the Figma connector is connected, but it has no tool to create a file or write canvas nodes; no file/URL exists yet. This document plus `M1.1-MOCKUP-BUILD-SPEC.md`, `MOCKUP-CONTENT-DECK.md` and `tokens/zkr-estate.tokens.json` are the complete build specification and creation plan. M1.1 is not complete until real Figma frames exist and are approved.

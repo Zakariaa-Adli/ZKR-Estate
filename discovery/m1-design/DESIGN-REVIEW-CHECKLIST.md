@@ -19,14 +19,14 @@ Status legend: `[E]` existing capability, `[U]` UI enhancement using existing AP
 | No fake data/trust claims | Fake `10K+/8K+/500+/98%`, `+12%/+24%`, `Verified Agent`, USD/New York copy removed from design; real counts only. |
 | Token completeness | Colors/numerals/semantic aliases light+dark, typography FR/AR, spacing, grid, radii, borders, shadows, motion, icons, image ratios, breakpoints, z-index, data formatting. |
 | Component completeness | Header, footer, button, input/textarea/select, search, filters, property card, badges, price, agent card, profile components, gallery, pagination [P], breadcrumbs, tabs, modal/confirm, toast, empty/loading/error, data table, appointment card, messages/composer, favorites, language/theme switches. |
-| Figma honesty | M1.1 verified that the Figma connector exists but is not connected (`connected: false`); no file/URL exists. Exact missing access is recorded in `M1.1-ACCESS-AND-COMPLETION-STATUS.md`; build spec, content deck and token source are ready; no fake URL or HTML substitute. |
+| Figma honesty | M1.1 verified that the Figma connector is connected and authenticated but exposes no file-creation or canvas-write tools; no file/URL exists. Exact missing access is recorded in `M1.1-ACCESS-AND-COMPLETION-STATUS.md`; build spec, content deck and token source are ready; no fake URL or HTML substitute. |
 | Scope compliance (M1) | Only `discovery/m1-design/` docs created on branch `m1/design-foundation`; no app/schema/API/dependency/asset changes; main untouched. |
 
 ---
 
 ## 2. Page-by-page review checklist
 
-Use each row when reviewing the Figma frame/implementation. `☐` = to verify in Figma/M2; notes indicate design intent and known gaps. **M1.1 status:** mockup frames do not exist yet (Figma connector not connected); these checks remain open until the Figma build.
+Use each row when reviewing the Figma frame/implementation. `☐` = to verify in Figma/M2; notes indicate design intent and known gaps. **M1.1 status:** mockup frames do not exist yet (the connected Figma integration has no canvas-write tool); these checks remain open until the Figma build.
 
 ### 2.1 Public experience
 
@@ -201,7 +201,7 @@ Use each row when reviewing the Figma frame/implementation. `☐` = to verify in
 
 ## 4. Open items / limitations to track after M1
 
-1. **Figma file not created (M1.1 blocked)** — the Figma connector exists but is not connected and no Figma file tools are exposed. Connect and authorize Figma, verify create/edit, then build from `M1.1-MOCKUP-BUILD-SPEC.md`, `MOCKUP-CONTENT-DECK.md` and `tokens/zkr-estate.tokens.json`. Do not invent a URL or create a substitute.
+1. **Figma file not created (M1.1 blocked)** — the Figma connector is connected, but the available tools cannot create a Design file or write frames/components to the canvas. Connect a canvas-write Figma MCP/integration (or an approved alternative path), verify create/edit, then build from `M1.1-MOCKUP-BUILD-SPEC.md`, `MOCKUP-CONTENT-DECK.md` and `tokens/zkr-estate.tokens.json`. Do not invent a URL or create a substitute.
 2. **No frontend implementation or visual browser verification** — M1 is design-only; no screenshots of a rebuilt UI exist yet.
 3. **Arabic copy requires native review** — frames use illustrative MSA copy; final translation/review in M3/M6.
 4. **Proposed features require separate approval and schema work** — neighborhood, amenities/condition, agency/owner, verification, sort/pagination API, unread state, uploads, WhatsApp, map, role management, editable help, notifications, password reset/email verification.
