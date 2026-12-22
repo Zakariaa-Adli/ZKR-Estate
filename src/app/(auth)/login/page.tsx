@@ -14,7 +14,11 @@ import { loginSchema, LoginInput } from "@/lib/validations";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
+  const rawCallbackUrl = searchParams.get("callbackUrl") || "/dashboard";
+  const callbackUrl =
+    rawCallbackUrl.startsWith("/") && !rawCallbackUrl.startsWith("//")
+      ? rawCallbackUrl
+      : "/dashboard";
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -29,17 +33,26 @@ function LoginForm() {
   const onSubmit = async (data: LoginInput) => {
     setLoading(true);
     setError(null);
-    const res = await signIn("credentials", {
-      ...data,
-      redirect: false
-    });
-    setLoading(false);
-    if (res?.error) {
-      setError("Invalid email or password");
-      return;
+    try {
+      const res = await signIn("credentials", {
+        ...data,
+        redirect: false
+      });
+      if (res?.error === "rate_limited") {
+        setError("Too many sign-in attempts. Please try again later.");
+        return;
+      }
+      if (res?.error) {
+        setError("Invalid email or password");
+        return;
+      }
+      router.push(callbackUrl);
+      router.refresh();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
     }
-    router.push(callbackUrl);
-    router.refresh();
   };
 
   return (

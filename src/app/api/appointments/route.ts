@@ -3,6 +3,11 @@ import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { appointmentSchema, appointmentUpdateSchema } from "@/lib/validations";
 import { canUpdateAppointmentStatus } from "@/lib/authorization";
+import {
+  buildRateLimitKey,
+  checkRateLimit,
+  RATE_LIMITS
+} from "@/lib/rate-limit";
 
 export async function GET() {
   try {
@@ -47,6 +52,21 @@ export async function POST(request: Request) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    const userId = (session.user as any).id as string;
+    const limit = await checkRateLimit(
+      buildRateLimitKey("appointment:user", userId),
+      RATE_LIMITS.appointmentUser
+    );
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Too many appointment requests. Please try again later." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(limit.retryAfterSeconds) }
+        }
+      );
+    }
+
     const body = await request.json();
     const parsed = appointmentSchema.safeParse(body);
     if (!parsed.success) {
@@ -68,7 +88,7 @@ export async function POST(request: Request) {
       data: {
         date: new Date(parsed.data.date),
         notes: parsed.data.notes,
-        userId: (session.user as any).id,
+        userId,
         propertyId: parsed.data.propertyId
       },
       include: {

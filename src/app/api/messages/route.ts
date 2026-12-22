@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { messageSchema } from "@/lib/validations";
+import {
+  buildRateLimitKey,
+  checkRateLimit,
+  RATE_LIMITS
+} from "@/lib/rate-limit";
 
 export async function GET(request: Request) {
   try {
@@ -41,6 +46,21 @@ export async function POST(request: Request) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    const userId = (session.user as any).id as string;
+    const limit = await checkRateLimit(
+      buildRateLimitKey("message:user", userId),
+      RATE_LIMITS.messageUser
+    );
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Too many messages. Please wait before sending more." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(limit.retryAfterSeconds) }
+        }
+      );
+    }
+
     const body = await request.json();
     const parsed = messageSchema.safeParse(body);
     if (!parsed.success) {
@@ -61,7 +81,7 @@ export async function POST(request: Request) {
     const message = await prisma.message.create({
       data: {
         content: parsed.data.content,
-        senderId: (session.user as any).id,
+        senderId: userId,
         receiverId: parsed.data.receiverId
       },
       include: {
