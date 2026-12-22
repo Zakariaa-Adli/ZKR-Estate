@@ -42,6 +42,19 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+      postgres-legacy:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: zkr_estate_legacy
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d zkr_estate_legacy"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
       DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/zkr_estate_test?schema=public"
       AUTH_SECRET: "ci-e2e-test-secret-value-0000000000"
@@ -61,6 +74,16 @@ jobs:
         run: npx prisma migrate deploy
       - name: Verify migrations match Prisma schema
         run: npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+      - name: Verify legacy baseline upgrade path
+        env:
+          LEGACY_DATABASE_URL: "postgresql://postgres:postgres@localhost:5433/zkr_estate_legacy?schema=public"
+        run: |
+          npx prisma db execute --url "$LEGACY_DATABASE_URL" --file prisma/migrations/20261222120000_init/migration.sql
+          DATABASE_URL="$LEGACY_DATABASE_URL" node -e "const {PrismaClient}=require('@prisma/client');const p=new PrismaClient();p.user.create({data:{id:'legacy-user-1',name:'Legacy User',email:'legacy@example.test',password:'not-a-real-hash',role:'USER'}}).then(()=>console.log('legacy user created')).catch(e=>{console.error(e);process.exit(1)}).finally(()=>p.\$disconnect())"
+          DATABASE_URL="$LEGACY_DATABASE_URL" npx prisma migrate resolve --applied 20261222120000_init
+          DATABASE_URL="$LEGACY_DATABASE_URL" npx prisma migrate deploy
+          DATABASE_URL="$LEGACY_DATABASE_URL" npx prisma migrate diff --from-url "$LEGACY_DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+          DATABASE_URL="$LEGACY_DATABASE_URL" node -e "const {PrismaClient}=require('@prisma/client');const p=new PrismaClient();Promise.all([p.user.count({where:{id:'legacy-user-1'}}),p.rateLimit.count()]).then(([users,limits])=>{console.log('legacy users:',users,'rate limit rows:',limits);if(users!==1||limits!==0)process.exit(1)}).catch(e=>{console.error(e);process.exit(1)}).finally(()=>p.\$disconnect())"
       - name: Seed test data
         run: npm run db:seed
       - name: Build production application
