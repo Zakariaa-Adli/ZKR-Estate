@@ -394,10 +394,298 @@ create the `RateLimit` table. `npm run db:seed` is still local-demo-only.
 
 ---
 
+## M0.8 — Final verification batch (migration + PostgreSQL E2E)
+
+Initial HEAD for this batch: `420373b`. Final code HEAD before this handoff
+update: `69f8052`. Work stayed on `m0/stabilization`; `main` remained at
+`0bbcb1f`.
+
+### Prisma migration strategy
+
+- Existing schema had no migration history (it was created with `db push`).
+- Two versioned PostgreSQL migrations were added under `prisma/migrations`,
+  with `migration_lock.toml` (`provider = "postgresql"`):
+  - `20261222120000_init` — baseline for every pre-existing table, enum,
+    index, unique index, and foreign key. Generated from the current schema
+    without the `RateLimit` model.
+  - `20261222120100_add_rate_limit` — adds `"RateLimit"` with text primary
+    key `key`, `count INTEGER NOT NULL DEFAULT 0`, `resetAt TIMESTAMPTZ(3)`,
+    and index `RateLimit_resetAt_idx`. Additive only; no existing table is
+    changed.
+- Fresh database: `prisma migrate deploy` applies both migrations. CI then
+  runs `prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel
+  prisma/schema.prisma --exit-code` and requires exit code 0, confirming the
+  applied schema matches `schema.prisma` exactly.
+- Existing database without migration history (safe baseline path, never use
+  `migrate reset`):
+
+```bash
+# 1. Back up first
+pg_dump -Fc "$DATABASE_URL" -f backup-before-rate-limit.dump
+
+# 2. Confirm the only difference is the missing RateLimit table/index.
+#    Stop if any other difference appears.
+npx prisma migrate diff --from-url "$DATABASE_URL" \
+  --to-schema-datamodel prisma/schema.prisma
+
+# 3. Mark the baseline as already applied (does not change schema or data)
+npx prisma migrate resolve --applied 20261222120000_init
+
+# 4. Apply only the new RateLimit migration
+npx prisma migrate deploy
+
+# 5. Verify
+npx prisma migrate status
+npx prisma migrate diff --from-url "$DATABASE_URL" \
+  --to-schema-datamodel prisma/schema.prisma --exit-code
+```
+
+- If an environment previously ran `db push` and already has a matching
+  `RateLimit` table, the diff is empty. In that case only, record both
+  migrations as applied with `prisma migrate resolve --applied` for
+  `20261222120000_init` and `20261222120100_add_rate_limit`, then confirm
+  `migrate status` is up to date.
+- Legacy upgrade path was tested in CI against a second disposable PostgreSQL
+  16 database: apply baseline SQL, insert one user row, resolve baseline,
+  `migrate deploy`, schema diff exit 0, and verify the legacy row still exists
+  with an empty `RateLimit` table.
+
+### Production deployment and rollback
+
+Fresh deployment order:
+
+```bash
+npx prisma migrate deploy
+npx prisma generate
+npm run build
+npm run start
+```
+
+Deployment requirements:
+
+- Database role needs permission to create tables, indexes, and
+  `_prisma_migrations`, or a DBA runs the SQL beforehand.
+- Do not run `db push`, `migrate reset`, or `migrate dev` against production.
+- `npm run db:migrate` is an alias for `prisma migrate deploy`;
+  `npm run db:migrate:status` shows migration state.
+- `/api/health` checks the app and PostgreSQL; use it for readiness.
+
+Rollback:
+
+- Application rollback needs no schema rollback: the previous app ignores the
+  additive `"RateLimit"` table.
+- To remove the table after a backup (Prisma migrations are forward-only):
+
+```sql
+DROP TABLE IF EXISTS "RateLimit";
+DELETE FROM "_prisma_migrations"
+WHERE migration_name = '20261222120100_add_rate_limit';
+```
+
+- For unrelated failures, restore the `pg_dump` backup. Never reset a real
+  database.
+
+### PostgreSQL GitHub Actions E2E
+
+- Existing `verify` job is unchanged (npm ci, prisma generate, typecheck,
+  lint, unit tests, build).
+- New `e2e` job uses disposable `postgres:16-alpine` service containers:
+  `zkr_estate_test` on port 5432 and `zkr_estate_legacy` on port 5433, with
+  test-only credentials and test-only `AUTH_SECRET`.
+- E2E job steps: npm ci, prisma generate, `prisma migrate deploy`, schema diff
+  check, legacy baseline upgrade check, `npm run db:seed`, `npm run build`,
+  start production server on `127.0.0.1:3000`, wait for `/api/health`, run
+  `npm run test:e2e`, stop server, and upload `e2e-logs/` on failure.
+- `/api/health` was added as a readiness endpoint (`SELECT 1`), returning 200
+  `{ "status": "ok" }` or 503 on database failure.
+- Local equivalent:
+
+```bash
+docker compose up -d postgres
+docker compose exec postgres createdb -U postgres zkr_estate_test
+export DATABASE_URL="postgresql://postgres:postgres@localhost:5432/zkr_estate_test?schema=public"
+export AUTH_SECRET="local-test-secret-value-000000000000"
+export AUTH_TRUST_HOST=true
+export NEXT_PUBLIC_APP_URL="http://127.0.0.1:3000"
+export E2E_BASE_URL="http://127.0.0.1:3000"
+npm ci
+npx prisma generate
+npm run db:migrate
+npm run db:seed
+npm run build
+npm run start -- -H 127.0.0.1 -p 3000
+# In a second terminal:
+curl -fsS http://127.0.0.1:3000/api/health
+npm run test:e2e
+```
+
+### E2E coverage (25 tests in `e2e/m0.e2e.test.ts`)
+
+- Health: database readiness.
+- Authentication (5): registration, duplicate email, invalid input, role
+  escalation blocked, login and safe session, bad credentials, CSRF rejection
+  for credentials and sign-out, logout/cookie clearing, protected pages and
+  APIs, tampered session cookie.
+- Authorization (2): USER/AGENT/ADMIN user APIs and admin pages, password hash
+  absence, property create roles, ownership restrictions for update/delete,
+  admin override, 400/403/404 behavior.
+- Core functionality (6): property create/read/update/delete, dynamic page
+  reloads, Prisma query + rolled-back transaction, no password hash leakage,
+  profile GET/PATCH isolation, favorites toggle, messages validation/
+  isolation/admin scope.
+- Appointments (3): creation/validation, role and ownership visibility,
+  status transition authorization, invalid/missing inputs, dashboard/admin
+  pages.
+- Rate limiting against real PostgreSQL (7): login per-account and per-IP
+  limits, registration per-IP limit, window reset after `resetAt` expires,
+  messages per-user limit, appointments per-user limit, concurrent login
+  requests counted atomically. All blocked requests assert HTTP 429, a
+  `Retry-After` header, and independent users/IPs stay unblocked.
+- Dashboard/admin pages render for authenticated roles.
+- E2E discovered and fixed a real Prisma bug in `src/app/api/appointments/route.ts`:
+  `property` used both `select` and `include`, causing GET/PATCH 500 errors.
+  The query now uses a single `select` with nested `agent`.
+
+### Rate limiter reliability and monitoring
+
+- Fail-open behavior is unchanged. When the rate-limit query fails, the
+  request is allowed and a single safe log line is written:
+
+```
+[rate-limit] Rate limit check failed; request allowed (fail-open).
+scope=login:account error=PrismaClientKnownRequestError code=P2010
+message=Raw query failed. ...
+```
+
+- Logs include only action scope (`login:ip`, `login:account`, `register:ip`,
+  `message:user`, `appointment:user`), error name, Prisma/PostgreSQL code, and
+  a truncated message. Full keys, IP addresses, emails, user ids, passwords,
+  and tokens are never logged. Prune failures log the same safe format.
+- Missing-table/column scenario: Prisma reports codes such as `P2010`/
+  `P2021`/`P2022` with a message like `relation "RateLimit" does not exist`
+  (PostgreSQL `42P01`); typically means migrations were not applied.
+- Permission scenario: PostgreSQL `42501` / `permission denied for table
+  RateLimit` wrapped in a Prisma error (`P2010`); the app role lacks
+  SELECT/INSERT/UPDATE/DELETE on the table.
+- Connectivity scenario: Prisma `P1001`/`P1002`/`P1017`; database down,
+  unreachable, or connection pool exhausted.
+- Monitoring actions:
+  - Alert on any `[rate-limit]` line with `request allowed (fail-open)`; a
+    sustained rate or any spike means protection is disabled.
+  - Separate alert for `relation "RateLimit" does not exist`, `permission
+    denied`, or `P2021`/`P2022` to catch deployment/permission mistakes.
+  - Runbook: check `npm run db:migrate:status`, apply `prisma migrate deploy`,
+    check table privileges, check database health/connection limits. Fail-open
+    keeps login availability, but leaves brute-force/spam limits off. Do not
+    switch to fail-closed without evaluating total login outage risk.
+  - Add scheduled cleanup of expired `RateLimit` rows before public exposure;
+    existing opportunistic cleanup runs on about 1% of checks.
+- Remaining limiter risks: IP limit depends on trusted proxy overwriting
+  `X-Forwarded-For`; missing headers share an `unknown` bucket; shared IPs can
+  hit limits; fixed windows allow boundary bursts; appointment PATCH,
+  favorites, and read APIs are not limited.
+
+### CSP verification procedure (report-only, unchanged)
+
+The policy in `next.config.mjs` remains report-only and was not weakened or
+enforced in this batch. Reproducible browser check:
+
+1. Start PostgreSQL, apply migrations, seed, build, and start the production
+   app locally (commands above).
+2. Open the app in Chrome or Edge with DevTools:
+   - Network tab: confirm responses include
+     `Content-Security-Policy-Report-Only: default-src 'self'; script-src
+     'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'
+     data: blob: https://images.unsplash.com; font-src 'self' data:;
+     connect-src 'self'; frame-src 'self'; frame-ancestors 'none';
+     form-action 'self'; base-uri 'self'; object-src 'none'`.
+   - Console tab: enable Preserve log and run:
+
+```js
+window.addEventListener("securitypolicyviolation", (event) => {
+  console.log("[CSP]", {
+    directive: event.violatedDirective,
+    blockedURI: event.blockedURI,
+    sourceFile: event.sourceFile,
+    lineNumber: event.lineNumber
+  });
+});
+```
+
+3. Exercise each area and reload each page: `/login` (valid, invalid, and
+   rate-limited attempts), `/register`, `/properties`, a property detail page
+   (favorite, contact message, book appointment), `/dashboard`,
+   `/dashboard/profile`, `/dashboard/properties` as AGENT,
+   `/dashboard/favorites`, `/dashboard/messages`, `/dashboard/appointments`,
+   and `/admin` pages as ADMIN.
+4. Record every `[CSP]` event. Expected with the current policy: no violations
+   because inline hydration/theme scripts and inline styles are allowed, the
+   inline SVG backgrounds use `data:` in `img-src`, fonts are self-hosted, and
+   all API calls are same-origin. `frame-ancestors` is ignored in report-only
+   policies (X-Frame-Options: DENY is active).
+5. Static scan in this batch found no `eval`, `new Function`, iframes, or
+   `javascript:` URLs and no external stylesheet/API origins. A live browser
+   capture was not run in this batch (no Playwright or local database); the
+   procedure above is the reproducible manual check. Before enforcing:
+   replace `'unsafe-inline'` with a nonce/hash policy, add a report collector,
+   and retest these routes in staging.
+
+### Quality gate results
+
+| Check | Result |
+|---|---|
+| `npm ci` (local) | Pass (exit 0; npm install-scripts warnings only) |
+| Fresh PostgreSQL migration validation (CI) | Pass: both migrations applied; `migrate diff --exit-code` exit 0 |
+| Legacy baseline upgrade validation (CI) | Pass: baseline resolved, RateLimit applied, schema diff 0, legacy user preserved (`legacy users: 1`, `rate limit rows: 0`) |
+| `npx prisma generate` | Pass |
+| `npm run typecheck` | Pass (exit 0) |
+| `npm run lint` | Pass (exit 0; 0 errors, 13 existing warnings) |
+| `npm test` | Pass: 3 files, 25 unit tests |
+| `npm run test:e2e` (CI PostgreSQL) | Pass: 1 file, 25 E2E tests (4.78s in CI) |
+| `npm run build` (local) | Pass (exit 0) |
+| `npm audit --omit=dev` | 0 vulnerabilities |
+| GitHub Actions CI (final code head `69f8052`) | Run `51019147485` success: verify + e2e (1m2s) |
+
+CI run history for this batch:
+
+- `51018213025` — first E2E run: migrations, diff, seed, build, health passed;
+  E2E 22/25 passed, 3 failed, exposing the appointment mixed
+  `select`/`include` bug and an over-strict logout redirect assertion. Fixed
+  in `8262e06`.
+- `51018656500` — green after fix: verify + e2e, 25/25 E2E passed.
+- `51019147485` — green with legacy baseline upgrade check: verify + e2e
+  (1m2s), E2E 25/25 passed, legacy data preserved.
+- Links: https://github.com/Zakariaa-Adli/ZKR-Estate/actions/runs/51018213025,
+  https://github.com/Zakariaa-Adli/ZKR-Estate/actions/runs/51018656500,
+  https://github.com/Zakariaa-Adli/ZKR-Estate/actions/runs/51019147485
+
+### Known limitations and unresolved risks
+
+- Migrations are now versioned, but the production database must follow the
+  baseline resolve path above; the legacy path was proven only on a
+  disposable PostgreSQL 16 database in CI, not on production data.
+- Rate limiter still fails open; monitoring/alerting must be configured in the
+  hosting environment (no alerting service is wired in this repository).
+- CSP remains report-only with `'unsafe-inline'`; no central report collector
+  and no automated browser capture yet. Enforcing CSP is a later task.
+- No scheduled `RateLimit` cleanup job; opportunistic pruning only.
+- Appointment status `PATCH`, favorites, and read APIs remain unlimited.
+- React 18 is supported but deprecated in Next 16; plan React 19 before next
+  major upgrade.
+- 13 existing ESLint warnings remain (8 `set-state-in-effect` temporarily at
+  warn, 5 internal `window.location.href` navigation warnings).
+- Actions `checkout@v4`/`setup-node@v4` still show the Node 20 deprecation
+  notice; not a failure.
+- Demo seed password `password123` is for local demo only.
+- JWT name/avatar refresh after profile save is planned for M4.
+
+---
+
 ## M0 consolidated status
 
 - Branch: `m0/stabilization`; `main` untouched at `0bbcb1f`.
-- Commits:
+- Commits (complete list through current branch tip before this handoff
+  commit):
   - `bd1e34d` — discovery report and roadmap
   - `8f9e4a0` — M0.1 critical security fixes
   - `3df9ce3` — M0.2 data integrity and CRUD fixes
@@ -406,7 +694,11 @@ create the `RateLimit` table. `npm run db:seed` is still local-demo-only.
   - `9fa4c37` — M0 handoff and CI verification note
   - `5fb0465` — M0.5 database rate limiting and report-only CSP
   - `6ed2fa3` — M0.6 Next.js 16.5.3, ESLint 9, proxy migration
-  - plus the final handoff documentation commit on the branch tip
+  - `420373b` — M0.5–M0.7 handoff update
+  - `eec6373` — M0.8 Prisma migrations, PostgreSQL E2E job, safe limiter logging, health endpoint
+  - `8262e06` — fix appointment Prisma property select and E2E logout assertion
+  - `69f8052` — verify legacy baseline migration upgrade path in CI
+  - final handoff documentation commit on the branch tip
 - Exact dependency versions: Next 16.5.3, React/React DOM 18.3.1, Auth.js
   `5.0.0-beta.32` (`@auth/core` 0.41.3), `@auth/prisma-adapter` 2.11.3,
   Prisma/`@prisma/client` 5.22.0, Zod 4.6.7, `@hookform/resolvers` 5.9.2,
@@ -419,32 +711,19 @@ create the `RateLimit` table. `npm run db:seed` is still local-demo-only.
   PostgreSQL rate limiting added for login/registration/messages/appointments,
   report-only CSP added.
 - Data fixes: My Properties scoped to owner, edit form fully prefilled, seed
-  idempotent, admin help read-only, profile phone loads.
+  idempotent, admin help read-only, profile phone loads. Appointment API
+  Prisma query fixed in M0.8.
 - Framework: Next 16.5.3 with async `params`/`searchParams`, `proxy.ts`,
   ESLint 9 flat config, React 18.3.1 retained.
-- Verification: typecheck, lint (0 errors), 23 tests, production build,
-  audit (0 vulnerabilities), M0.5 CI and M0.6 CI all pass; local production
-  smoke test passed; live database E2E tests blocked (no PostgreSQL/Docker).
-- Remaining limitations:
-  - Live database E2E tests and rate-limiter 429 path not executed (blocker
-    above).
-  - `RateLimit` table must be created with `npm run db:push` in each deployed
-    environment.
-  - Rate limiter fails open on DB errors; IP trust depends on proxy headers;
-    only login, registration, message creation, and appointment creation are
-    limited.
-  - CSP is report-only with `'unsafe-inline'` and no report collector;
-    enforcing it is a later step.
-  - React 18 is deprecated in Next 16 and will be removed in Next 17; plan a
-    separate React 19 upgrade.
-  - 13 ESLint warnings remain (`set-state-in-effect` temporarily downgraded
-    to warn; existing `window.location.href` internal navigation).
-  - GitHub Actions reports a Node 20 deprecation notice for
-    `actions/checkout@v4` and `actions/setup-node@v4`; not a failure. Update
-    action versions in a later maintenance pass.
-  - Demo seed still uses `password123` for local demo only.
-  - JWT name/avatar refresh after profile save is planned for M4.
-- Next step: review this handoff and provide a test database/CI PostgreSQL
-  approval for live E2E verification if required, then approve merging
-  `m0/stabilization` and the start of the frontend discovery/M1 phase. No M1
-  work has started.
+- Database: versioned baseline + RateLimit migrations; fresh and legacy
+  baseline paths verified on PostgreSQL 16 in CI; health endpoint added.
+- Verification: npm ci, prisma generate, typecheck, lint (0 errors), 25 unit
+  tests, 25 PostgreSQL E2E tests, production build, audit (0 vulnerabilities),
+  and CI runs `51018656500`/`51019147485` all pass; final handoff docs commit
+  CI run is verified on push.
+- Remaining limitations: production baseline resolve requires backup and
+  verification; limiter fails open and needs monitoring alerts; CSP is
+  report-only with no collector; no scheduled RateLimit cleanup; React 18
+  deprecated in Next 16; 13 ESLint warnings; Node 20 action deprecation
+  notice; demo seed password local only; JWT name/avatar refresh planned M4.
+- Next step: final M0 review and merge decision. No M1 work has started.
