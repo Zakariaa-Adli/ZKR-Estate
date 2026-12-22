@@ -47,6 +47,55 @@ export function buildRateLimitKey(scope: string, identifier: string): string {
   return `${scope}:${identifier}`;
 }
 
+/**
+ * Return only the action scope of a rate-limit key (for example
+ * `login:account`). Keys can contain IP addresses, emails, or user ids, so
+ * never log the full key.
+ */
+export function getRateLimitScope(key: string): string {
+  const [action, subject] = key.split(":");
+  return subject ? `${action}:${subject}` : action || "unknown";
+}
+
+function getErrorDetails(error: unknown) {
+  if (error && typeof error === "object") {
+    const value = error as {
+      name?: unknown;
+      code?: unknown;
+      message?: unknown;
+    };
+    return {
+      name: typeof value.name === "string" ? value.name : "Error",
+      code: typeof value.code === "string" ? value.code : undefined,
+      message:
+        typeof value.message === "string"
+          ? value.message.replace(/\s+/g, " ").slice(0, 300)
+          : "unknown"
+    };
+  }
+  return { name: "Error", code: undefined, message: "unknown" };
+}
+
+/**
+ * Log a limiter failure with safe context only: action scope, error name,
+ * Prisma/PostgreSQL code, and a short message. Passwords, tokens, full keys,
+ * IP addresses, emails, and user ids are never logged.
+ */
+export function logRateLimitFailure(
+  context: string,
+  key: string,
+  error: unknown
+): void {
+  const details = getErrorDetails(error);
+  console.error(
+    `[rate-limit] ${context}; request allowed (fail-open). scope=${getRateLimitScope(
+      key
+    )} error=${details.name}${
+      details.code ? ` code=${details.code}` : ""
+    } message=${details.message}`
+  );
+}
+
 type RateLimitRow = { count: number | bigint; resetAt: Date | string };
 
 /**
@@ -84,7 +133,9 @@ export async function checkRateLimit(
     if (Math.random() < 0.01) {
       void prisma.rateLimit
         .deleteMany({ where: { resetAt: { lt: now } } })
-        .catch((error) => console.error("Failed to prune rate limits:", error));
+        .catch((error) =>
+          logRateLimitFailure("Failed to prune expired rate limits", key, error)
+        );
     }
 
     const count = Number(row.count);
@@ -103,7 +154,7 @@ export async function checkRateLimit(
       retryAfterSeconds: allowed ? 0 : retryAfterSeconds
     };
   } catch (error) {
-    console.error("Rate limit check failed; request allowed:", error);
+    logRateLimitFailure("Rate limit check failed", key, error);
     return {
       allowed: true,
       limit: policy.limit,

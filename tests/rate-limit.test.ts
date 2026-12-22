@@ -1,7 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   buildRateLimitKey,
   getClientIp,
+  getRateLimitScope,
+  logRateLimitFailure,
   RATE_LIMITS
 } from "@/lib/rate-limit";
 
@@ -27,6 +29,42 @@ describe("buildRateLimitKey", () => {
     expect(buildRateLimitKey("login:ip", "203.0.113.7")).toBe(
       "login:ip:203.0.113.7"
     );
+  });
+});
+
+describe("getRateLimitScope", () => {
+  it("drops identifiers such as IP addresses, emails and user ids", () => {
+    expect(
+      getRateLimitScope("login:account:203.0.113.9:user@example.com")
+    ).toBe("login:account");
+    expect(getRateLimitScope("register:ip:203.0.113.9")).toBe("register:ip");
+    expect(getRateLimitScope("message:user:user-123")).toBe("message:user");
+    expect(getRateLimitScope("appointment:user:user-123")).toBe(
+      "appointment:user"
+    );
+  });
+});
+
+describe("logRateLimitFailure", () => {
+  it("logs scope and error details without sensitive key values", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const error = Object.assign(
+      new Error('relation "RateLimit" does not exist'),
+      { code: "P2010" }
+    );
+    logRateLimitFailure(
+      "Rate limit check failed",
+      "login:account:203.0.113.9:user@example.com",
+      error
+    );
+    const line = String(spy.mock.calls[0]?.[0]);
+    expect(line).toContain("[rate-limit] Rate limit check failed");
+    expect(line).toContain("request allowed (fail-open)");
+    expect(line).toContain("scope=login:account");
+    expect(line).toContain("code=P2010");
+    expect(line).not.toContain("203.0.113.9");
+    expect(line).not.toContain("user@example.com");
+    spy.mockRestore();
   });
 });
 
