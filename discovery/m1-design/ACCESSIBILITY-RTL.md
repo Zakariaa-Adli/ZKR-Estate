@@ -174,6 +174,8 @@ Rules:
 
 ### 4.4 RTL mockup coverage required in Figma
 
+M1.1 coverage standard (`M1.1-MOCKUP-BUILD-SPEC.md` section 3.5): Arabic RTL base frames are required at 1440 and 390 for every required screen; 768 and 320 RTL frames are required for the priority flows marked `RTL+` (Home, Search, Details, Login/Register, Contact/Appointment, Workspace Overviews, Agent My Properties/PropertyForm, Admin Users/Properties).
+
 Create Arabic (`Lang=AR`, RTL) variants for at least:
 
 - Public Home (header mirrored, hero text right-aligned, search fields right-to-left, featured cards, footer).

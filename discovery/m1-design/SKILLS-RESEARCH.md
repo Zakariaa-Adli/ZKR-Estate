@@ -31,7 +31,7 @@ Why no installation: M1 is a design-only phase; project rules forbid dependency/
 - Limitations:
   - Beta feature; requires Figma MCP server connection, Figma account, and an existing file (`fileKey`).
   - Rate limits apply to read tools; Starter/View/Collab seats are limited to 6 calls/month; write-to-canvas is free during beta but planned as a paid feature.
-  - Not used in this phase: no Figma account/MCP connection or file key is available in this environment. The workflow is documented as the future Figma creation path.
+  - Not used in this phase: no Figma account/MCP connection or file key is available in this environment. M1.1 verified that the Figma connector exists but is not connected (`connected: false`). The workflow is documented as the future Figma creation path.
 
 ### 1.2 Professional UI/UX direction — `frontend-design` (Anthropic Skills)
 
@@ -86,7 +86,7 @@ Why no installation: M1 is a design-only phase; project rules forbid dependency/
 - Limitations:
   - Tooling targets implementation/code agents, with some optional anonymous telemetry; documentation-only phase so not installed.
   - Browser-support/Baseline advice must be reconciled with Next.js 16.5.3 and the project browser matrix; not a visual design system.
-  - The provided guide is a technical reference; the project's explicit 1440/768/390 mockup sizes and RTL rules are defined in the project docs.
+  - The provided guide is a technical reference; the project's explicit 1440/768/390/320 mockup sizes and RTL rules are defined in the project docs.
 
 ### 1.5 Accessibility — `skills-for-figma` quality/accessibility skills (southleft)
 
@@ -156,7 +156,7 @@ Why no installation: M1 is a design-only phase; project rules forbid dependency/
 
 ## 5. Application in this M1 deliverable
 
-- **Figma workflow**: `FIGMA-MOCKUPS.md` defines pages, variable modes, component sets, frame naming, auto-layout intent, annotations, prototype flows and a step-by-step creation plan aligned with official Figma practices. No Figma file was created because no Figma account/MCP connection exists in this environment.
+- **Figma workflow**: `FIGMA-MOCKUPS.md` defines pages, variable modes, component sets, frame naming, auto-layout intent, annotations, prototype flows and a step-by-step creation plan aligned with official Figma practices. No Figma file was created: the Figma connector exists but is not connected and no Figma file/MCP tools are exposed in this environment (M1.1; see `M1.1-ACCESS-AND-COMPLETION-STATUS.md`).
 - **UI/UX**: `DESIGN-DIRECTION.md` applies the "ground in subject, avoid AI defaults, one bold move, quiet supporting UI, plain copy" guidance. The palette moved away from warm-cream + terracotta toward cool chalk, deep Atlantique ink and zellige teal, using terracotta as a signal.
 - **Responsive**: `RESPONSIVE-SPECIFICATIONS.md` defines breakpoints, 320px reflow, container behavior, responsive tables, 44px touch targets and mobile sheets/navigation.
 - **Accessibility**: `ACCESSIBILITY-RTL.md` uses WCAG 2.2 AA as primary, with computed contrast ratios, focus/keyboard/target-size rules and RTL/bidi handling; `DESIGN-REVIEW-CHECKLIST.md` turns these into page-by-page checks.

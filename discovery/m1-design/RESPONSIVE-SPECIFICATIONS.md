@@ -1,7 +1,7 @@
 # ZKR Estate — M1 Responsive Specifications
 
 Date: 2026-12-22
-Design sizes required: Desktop 1440px, Tablet 768px, Mobile 390px. Verify minimum 320px reflow, 768–1023 intermediate, 1280–1440 wide, and 200% browser zoom at 1280px (WCAG 1.4.10 / 1.4.4).
+Design sizes required (M1.1): Desktop 1440px, Tablet 768px, Mobile 390px, Small mobile 320px. 320px is a required Figma frame width for every screen, not only a reflow check. Also verify 768–1023 intermediate, 1280–1440 wide, and 200% browser zoom at 1280px (WCAG 1.4.10 / 1.4.4). Exact 320px rules are in `M1.1-MOCKUP-BUILD-SPEC.md` section 5.
 
 ---
 
@@ -16,7 +16,7 @@ Design sizes required: Desktop 1440px, Tablet 768px, Mobile 390px. Verify minimu
 | `xl` | 1280–1439 | 12 | 24px | 32px | max 1240px |
 | `2xl` | ≥1440 | 12 | 24px | auto | max 1240px |
 
-Figma frame widths: 1440×design height (desktop), 768×design height (tablet), 390×design height (mobile). Auto layout for all sections; use "fill container" for fluid rows, "hug contents" for buttons/badges, fixed sizes only for avatars/icons/media ratios. Component-level responsive behavior should use container queries where a card/table sits in different columns (for example property card in a 3-col grid vs favorites list).
+Figma frame widths: 1440×design height (desktop), 768×design height (tablet), 390×design height (mobile), 320×design height (small mobile; content width 288px, 16px margins). Auto layout for all sections; use "fill container" for fluid rows, "hug contents" for buttons/badges, fixed sizes only for avatars/icons/media ratios. Component-level responsive behavior should use container queries where a card/table sits in different columns (for example property card in a 3-col grid vs favorites list).
 
 Global rules:
 
@@ -25,7 +25,7 @@ Global rules:
 - Inputs: font-size ≥16px on mobile to prevent iOS zoom; min-height 48px on mobile (44px absolute minimum).
 - Touch targets: 44×44px project target on mobile/tablet (WCAG 2.2 AA floor is 24×24px; spacing at least 8px between adjacent targets). Desktop icon buttons 40–44px.
 - Safe areas: mobile sticky CTA and sheets use `env(safe-area-inset-bottom)`; header respects top safe area in standalone/PWA later.
-- No horizontal page scroll at 320px; long words/emails wrap with `overflow-wrap: anywhere` where needed; tables switch to cards at <768.
+- No horizontal page scroll at 320px; long words/emails wrap with `overflow-wrap: anywhere` where needed; tables switch to cards at <768. At 320px dashboard stat cards use one column, cards/forms use one column, and all modals use full-screen sheets (see `M1.1-MOCKUP-BUILD-SPEC.md` section 5).
 - Headings scale with the type tokens in `DESIGN-SYSTEM.md`; no `clamp` below the specified minimums.
 
 ---
@@ -281,7 +281,7 @@ Settings (`/admin/settings`: site name, support email, maintenance mode feature 
 
 ## 5. QA viewport checklist (to execute in Figma/M2)
 
-- [ ] 1440, 768, 390 frames exist for all required screens; 320/1024/1280 spot-checked.
+- [ ] 1440, 768, 390 and 320 frames exist for all required screens; 1024 and 1280 spot-checked.
 - [ ] 200% zoom at 1280px shows no clipped content or horizontal scroll (WCAG 1.4.4, 1.4.10).
 - [ ] Long French text (20+ char title, "Salles de bain", "Demander une visite") and Arabic RTL equivalents do not overflow or collide.
 - [ ] Price `1 250 000 MAD` and surface `420 m²` remain on one line/token in card, detail and tables.

@@ -2,13 +2,13 @@
 
 Date: 2026-12-22
 Status: M1 design-only phase. No frontend implementation, dependency change, schema change, API change or asset replacement has been made.
-Approval gate: M2 must not start until the design direction, design system, Figma plan (or Figma file if access is granted) and this roadmap are explicitly approved.
+Approval gate: M2 must not start until the owner reviews the **actual Figma mockups** (M1.1) and explicitly approves the design direction, design system, mockups and this roadmap. M1.1 is currently blocked because the Figma connector exists but is not connected; no Figma file exists yet.
 
 ---
 
 ## 1. Current state and objective
 
-M0 security/data/CI baseline is merged and verified (`main` at `c589c1c`). M1 establishes a single token-based design system, a Moroccan/French-first and Arabic RTL-ready direction, full screen/interaction/responsive/accessibility specifications, and a Figma creation plan because Figma access is unavailable.
+M0 security/data/CI baseline is merged and verified (`main` at `c589c1c`). M1 establishes a single token-based design system, a Moroccan/French-first and Arabic RTL-ready direction, full screen/interaction/responsive/accessibility specifications, and a Figma creation plan. M1.1 adds the 1440/768/390/320 frame build spec, RTL coverage matrix, canonical Moroccan mock content and token source; the Figma connector exists but is not connected, so no Figma mockups exist yet.
 
 The implementation goal (after approval) is a coherent, accessible, fast, Moroccan real-estate product that preserves all existing M0 capabilities while replacing the split public/dark-SaaS UI and adding missing market table stakes (MAD, French, filters UI, gallery, accessible feedback, central workspace).
 
@@ -152,11 +152,11 @@ API compatibility: M2–M4 use existing endpoints; planned API changes are addit
 
 ## 4. Design → code handoff process
 
-1. **Approval of M1:** reviewer signs off `DESIGN-DIRECTION.md`, `DESIGN-SYSTEM.md`, `RESPONSIVE-SPECIFICATIONS.md`, `ACCESSIBILITY-RTL.md`, `INTERACTION-SPECIFICATIONS.md`, `FIGMA-MOCKUPS.md`, this roadmap, and the Figma file plan.
-2. **Figma access:** if provided, create the file using the plan in `FIGMA-MOCKUPS.md` (or connect official Figma MCP with `figma-generate-design` + `figma-use`); run component/accessibility lint; record real URL/frame links; get design review sign-off.
+1. **Approval of M1 direction/specs:** reviewer signs off `DESIGN-DIRECTION.md`, `DESIGN-SYSTEM.md`, `RESPONSIVE-SPECIFICATIONS.md`, `ACCESSIBILITY-RTL.md`, `INTERACTION-SPECIFICATIONS.md`, `FIGMA-MOCKUPS.md`, `M1.1-MOCKUP-BUILD-SPEC.md`, `MOCKUP-CONTENT-DECK.md`, this roadmap and the token source.
+2. **Figma access and M1.1 build:** connect and authorize the Figma connector; verify create/edit; build the real file using `M1.1-MOCKUP-BUILD-SPEC.md` (or official Figma MCP with `figma-generate-design` + `figma-use`); run component/accessibility checks; record the real URL and frame links; get owner visual sign-off on the actual Figma mockups.
 3. **M2 kick-off:** implement tokens/primitives/shell/auth first; no business-logic changes; add tests; update docs/handoff each batch.
 4. **Figma MCP / Code Connect (optional, for M3+):** connect components to code via Code Connect to improve design-code fidelity, following official Figma guidance. Do not use MCP output blindly; adapt to project tokens/components/architecture.
-5. **Definition of Done per screen:** all states (default/loading/empty/error/validation/success), FR + AR RTL, 1440/768/390 + 320 reflow, keyboard/focus/contrast/touch checks, no fake data, component reuse, tests/CI green.
+5. **Definition of Done per screen:** all states (default/loading/empty/error/validation/success), FR + AR RTL, 1440/768/390/320 frames, 200% zoom, keyboard/focus/contrast/touch checks, no fake data, component reuse, tests/CI green.
 
 ---
 
@@ -164,7 +164,7 @@ API compatibility: M2–M4 use existing endpoints; planned API changes are addit
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| No Figma access | No native Figma mockups yet; review is document-based | Complete specs here + creation plan; request Figma access before or alongside M2; don't fake links. |
+| Figma connection not authorized | No native Figma mockups yet; M1.1 cannot complete | Specs, 320/RTL matrix, content deck and tokens are ready; authorize the Figma connector and verify file create/edit; do not fake links or build substitutes. |
 | Scope creep into proposed features | Delays, half-built schema/UI | Strict `[E]`/`[U]`/`[P]` boundary; M5 requires separate approval; V1 frames contain only real capabilities. |
 | Arabic RTL layout bugs | Broken navigation/forms/tables | Logical properties, RTL frames per screen, native review, E2E RTL smoke, bidi isolation for numbers. |
 | Font/image performance | Slow LCP/CLS regression | Limited font weights/subsets, `next/font`, `next/image`, responsive sizes, optimized hero/cards in M2/M6. |
@@ -178,4 +178,4 @@ API compatibility: M2–M4 use existing endpoints; planned API changes are addit
 
 ## 6. Immediate next step
 
-**Stop at the M1 approval gate.** No M2 code, dependency, route, schema, API or asset changes are allowed until the owner reviews and explicitly approves the design direction, system, mockup plan and roadmap, and confirms how Figma access will be provided.
+**M1.1 is blocked at the Figma access gate.** Connect and authorize the Figma connector, then create and verify the real design file from `M1.1-MOCKUP-BUILD-SPEC.md`. No M2 code, dependency, route, schema, API or asset changes are allowed until the owner reviews and explicitly approves the actual Figma mockups, the design direction/system and this roadmap.

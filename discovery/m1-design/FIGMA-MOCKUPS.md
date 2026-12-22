@@ -1,20 +1,21 @@
 # ZKR Estate — M1 Figma Mockup Specification
 
 Date: 2026-12-22
-Status: Design specification and Figma creation plan. **No Figma file was created.**
+Status: Design specification and Figma creation plan. **No Figma file was created.** M1.1 access check (2026-12-22): a Figma connector exists in this environment but is not connected (`connected: false`); no Figma MCP/file tools are exposed. See `M1.1-ACCESS-AND-COMPLETION-STATUS.md` and `M1.1-MOCKUP-BUILD-SPEC.md`.
 
 ---
 
 ## 1. Figma availability limitation (exact statement)
 
-- No Figma account or Figma session is available in this environment.
-- No Figma MCP server is connected; there is no `fileKey`, no Figma file link and no write access to Figma.
-- A service lookup for a Figma integration returned no available connector for this workspace.
-- The official Figma `figma-generate-design` skill and `southleft/skills-for-figma` checks require a connected Figma MCP server and an existing Figma file; they could not be executed.
-- Therefore **no Figma file URL exists**, and this document does not pretend a file was created. Do not use a placeholder URL as if it were real.
-- To respect the design-only phase and the rule against unapproved frontend code, no HTML/React mockups were built as a substitute. The complete design specification for every frame is provided below and in the companion documents, with a practical plan to assemble the Figma file once access is granted.
+Verified 2026-12-22 (M1.1; full evidence in `M1.1-ACCESS-AND-COMPLETION-STATUS.md`):
 
-When the Figma file exists, replace the placeholder `[FIGMA_FILE_URL]` in this document and in `discovery/m1-design/` with the real URL, and add frame links per the frame names in section 4. Suggested Figma setup is in section 6.
+- The Figma app connector exists in this environment, but it is **not connected** (`connected: false`). No Figma account is authorized and no `fileKey` is available.
+- No Figma MCP server or Figma file tool is exposed in this session. Environment checks found no Figma/MCP variables and no MCP config in the repository.
+- The service lookup returned no Figma connector recommendation. The official Figma `figma-generate-design` skill and `southleft/skills-for-figma` checks require a connected Figma MCP server/account and an existing Figma file; they could not be executed.
+- Therefore **no Figma file, frame or URL exists**, and this document does not pretend a file was created. Do not use a placeholder URL as if it were real.
+- To respect the design-only phase and the rule against unapproved frontend code or substitutes, no HTML/React mockups, screenshots or SVG drawings were built as a substitute. The complete design specification is provided in this folder with a practical plan to assemble the file once the Figma connector is authorized.
+
+To unblock: connect the Figma connector, verify that a real Figma design file can be created and edited, then build the file with `M1.1-MOCKUP-BUILD-SPEC.md`, `MOCKUP-CONTENT-DECK.md` and `tokens/zkr-estate.tokens.json`. Replace `[FIGMA_FILE_URL]` only with the real URL after the file exists, and add real frame links.
 
 ---
 
@@ -28,16 +29,17 @@ When the Figma file exists, replace the placeholder `[FIGMA_FILE_URL]` in this d
 | Page | Name | Contents |
 |---|---|---|
 | 00 | `00 — Cover & Handoff` | Title, M1 status, design direction summary, links to this repo folder, legend (Existing `[E]` / Proposed `[P]` / state tags), asset reference board (logo, hero background, property photos — original assets shown, not modified), Figma setup notes. |
-| 01 | `01 — Foundations` | Color variables light/dark, typography specimens Latin + Arabic, spacing, radii, borders, shadows, grids (1440/768/390), icons, image ratios, motion notes, data formatting examples (MAD, m², dates). |
+| 01 | `01 — Foundations` | Color variables light/dark, typography specimens Latin + Arabic, spacing, radii, borders, shadows, grids (1440/768/390/320), icons, image ratios, motion notes, data formatting examples (MAD, m², dates). |
 | 02 | `02 — Components` | Component library sets with variants/states and documentation frames; see section 3. |
 | 03 | `03 — Public Desktop 1440` | All public/auth screens at 1440px + flows/states (section 4.1). |
-| 04 | `04 — Public Tablet 768 & Mobile 390` | Responsive public/auth screens at 768px and 390px (section 4.1). |
+| 04 | `04 — Public Responsive (768 / 390 / 320)` | Responsive public/auth screens at 768px, 390px and 320px (section 4.1; M1.1 rules in `M1.1-MOCKUP-BUILD-SPEC.md`). |
 | 05 | `05 — User Workspace` | User dashboard desktop + tablet + mobile frames (section 4.2). |
 | 06 | `06 — Agent Workspace` | Agent dashboard desktop + tablet + mobile frames (section 4.3). |
 | 07 | `07 — Admin Workspace` | Admin dashboard desktop + tablet + mobile frames + retained admin screens (section 4.4). |
 | 08 | `08 — Arabic RTL` | RTL variants of key screens and components, bidi/icon/typography annotation board (section 4.5). |
 | 09 | `09 — Flows & Prototype` | Prototype wiring and annotated interaction flows (section 5). |
 | 10 | `10 — Accessibility & QA` | Contrast matrix, focus states, target sizes, icon mirroring do/don't, form states, review checklist snapshot (section 6). |
+| 11 | `11 — Small Mobile 320 (optional index)` | Overflow index for 320px frames if they are not kept beside the 390 frames; every screen still needs `Small-320` frames per `M1.1-MOCKUP-BUILD-SPEC.md` section 3. |
 
 ### 2.2 Variables, styles and modes
 
@@ -81,7 +83,7 @@ For each component, add a small documentation frame with: purpose, anatomy label
 
 ## 4. Frame inventory and screen specifications
 
-The tables below are the authoritative list of frames to create. `D` = full desktop 1440px frame set including listed states; `T`/`M` = tablet 768px / mobile 390px frames. Priority responsive screens (Home, Search, Details, Contact/Appointment, dashboards) are marked with full T/M coverage; all other screens still have complete responsive rules in `RESPONSIVE-SPECIFICATIONS.md` and should get T/M frames in the same Figma pass or immediately after.
+The tables below list the core frame sets. **M1.1 extends this inventory:** every required screen also needs `Small-320` FR frames and Arabic RTL frames, and every screen gets 1440/768/390/320 base layouts with the state coverage defined in `M1.1-MOCKUP-BUILD-SPEC.md` sections 3–5. Use `MOCKUP-CONTENT-DECK.md` for the canonical sample listings, users, messages, cities and prices. `D` = full desktop 1440px frame set including listed states; `T`/`M`/`S` = tablet 768px / mobile 390px / small mobile 320px frames.
 
 ### 4.1 Public experience (page 03–04)
 
@@ -110,17 +112,17 @@ The tables below are the authoritative list of frames to create. `D` = full desk
 - Header type already: H1 `Biens au Maroc`; subtitle result count dynamic (`9 biens trouvés` / `1 bien trouvé`; q: `Résultats pour « {q} »`), breadcrumb `Accueil / Biens`.
 - Desktop filter rail sections: `Transaction` (Acheter/Louer), `Type de bien`, `Ville`, `Budget (MAD)` min/max, `Chambres` (Toutes, 1+, 2+, 3+, 4+), `Salles de bain` (Toutes, 1+, 2+, 3+), `Réinitialiser`. Collapsed `Plus de filtres` with `Quartier`, `Surface min`, `État`, `Aménités`, `Type de vendeur` marked `[P]` and visually disabled/future in V1 or shown only in a separate "future-ready" annotation frame.
 - Toolbar: result count; `Trier par` select [P] (`Plus récents`, `Prix croissant`, `Prix décroissant`); active chips; card grid 3-col.
-- Card example content: `Villa avec piscine — Marrakech` `2 950 000 MAD`, `4 ch. · 4 sdb · 420 m²`, agent `Yasmine Benali`, badge `À vendre`, favorite off; rent example `Studio meublé — Tanger` `8 500 MAD/mois`. Use Moroccan city names and realistic MAD prices (mock values only, not real listings; label as example). Avoid USD/New York.
+- Card example content (canonical p8/p9 in `MOCKUP-CONTENT-DECK.md`): `Villa avec piscine — Casablanca` `5 900 000 MAD`, `5 ch. · 4 sdb · 420 m²`, agent `Yasmine Benali`, badge `À vendre`, favorite off; rent example `Studio meublé — Tanger` `8 500 MAD/mois`. Use Moroccan city names and realistic MAD prices (mock values only, not real listings; label as example). Avoid USD/New York.
 - Empty: `Aucun bien ne correspond à votre recherche.` + `Réinitialiser les filtres`; Error: `Impossible de charger les biens.` + `Réessayer`. Loading: 6 skeleton cards + busy status. Mobile sheet: filters stacked, sticky footer `Réinitialiser` / `Appliquer (2)`; sort lives in results toolbar.
 
 **A3 Details content and annotations**
 
-- Breadcrumb `Accueil / Biens / Casablanca / Villa avec piscine`; badges `À vendre`, optional `Coup de cœur` only when `featured=true`; title H1; location `Casablanca` (quartier [P]); published date real `createdAt` optional ("Publié le 12 décembre 2026").
+- Breadcrumb `Accueil / Biens / Casablanca / Villa avec piscine — Casablanca`; badges `À vendre`, optional `Coup de cœur` only when `featured=true`; title H1; location `Casablanca` (quartier [P]); published date real `createdAt` optional ("Publié le 12 décembre 2026").
 - Gallery: existing `images` array; 1 large + 4 thumbs + "+N" overlay; lightbox; fallback when empty.
-- Key facts: `420 m²`, `4 chambres`, `3 salles de bain`, `Villa` (use actual values in any Figma data; show data example only).
+- Key facts: `420 m²`, `5 chambres`, `4 salles de bain`, `Villa` (canonical p8 data in `MOCKUP-CONTENT-DECK.md`; show fixture values only).
 - Description: real DB text; section heading; preserve paragraphs.
 - `Équipements` and `Localisation` blocks: `[P]` future-ready sections, not shown with fake items in V1 frames (annotation only).
-- Sidebar: `1 250 000 MAD` (Price/Detail; rental suffix `/mois` when status FOR_RENT), status badge; AgentCard: avatar, name, role `Agent`, email and phone when present, **no "Verified Agent"**; primary `Demander une visite`, secondary `Contacter`, outline `Ajouter aux favoris`; trust microcopy optional (future copy) `Ne versez jamais d'argent avant d'avoir visité le bien.` tagged `[UI-COPY]` if included.
+- Sidebar: `5 900 000 MAD` (Price/Detail; rental suffix `/mois` when status FOR_RENT), status badge; AgentCard: avatar, name, role `Agent`, email and phone when present, **no "Verified Agent"**; primary `Demander une visite`, secondary `Contacter`, outline `Ajouter aux favoris`; trust microcopy optional (future copy) `Ne versez jamais d'argent avant d'avoir visité le bien.` tagged `[UI-COPY]` if included.
 - Gallery/lightbox annotations: counter `1 / 6`, keyboard arrows/Escape, focus return, swipe + buttons mobile; no auto-play.
 - Contact/appointment modal states as in `INTERACTION-SPECIFICATIONS.md`; property summary row in modal; success state with confirmation details.
 - Mobile sticky bar: compact price + primary `Demander une visite` + favorite icon 44px; safe area; gallery 4:3 carousel; facts 2×2; agent card inline; contact sheet.
@@ -158,7 +160,7 @@ All frames use the WorkspaceShell for USER role: light chalk content, ink sideba
 | B4 | Messages | `/dashboard/messages` | `User/Messages/Desktop-1440/Thread`, `No-Thread-Selected`, `Empty`, `Sending-Error`; `Tablet-768/Thread`; `Mobile-390/ConversationList`, `Thread`. | [E] API; accessible composer/error/empty [U]; unread state [P]. |
 | B5 | Profile settings | `/dashboard/profile` | `User/Profile/Desktop-1440/Default`, `Saved`, `Error`; `Tablet-768/Default`; `Mobile-390/Default`. | [E] GET/PATCH; fields name/phone/avatar URL; email read-only; password change/upload [P]. |
 
-**B1 content/details:** header `Bonjour, {prénom}` + subtitle date (`lundi 22 décembre 2026`); stat cards real values (Favoris, Messages, Rendez-vous — only values backed by API; do not show fake `+x%`); main grid: `Activité récente` (real latest messages/appointments/favorites with icons/dates; empty copy if none) and right column `Actions rapides` (Explorer les biens, Voir mes favoris, Gérer mes rendez-vous) + AccountCard (avatar, name, role `Utilisateur`, `Voir mon profil`, `Se déconnecter`). Existing 30-day charts may be shown only if meaningful for USER (existing dashboard has them; keep as compact real chart cards with accessible summary or omit for user to avoid noise; if retained, no fake percentages).
+**B1 content/details:** header `Bonjour, {prénom}` + subtitle date (`mardi 22 décembre 2026`); stat cards real values (Favoris, Messages, Rendez-vous — only values backed by API; do not show fake `+x%`); main grid: `Activité récente` (real latest messages/appointments/favorites with icons/dates; empty copy if none) and right column `Actions rapides` (Explorer les biens, Voir mes favoris, Gérer mes rendez-vous) + AccountCard (avatar, name, role `Utilisateur`, `Voir mon profil`, `Se déconnecter`). Existing 30-day charts may be shown only if meaningful for USER (existing dashboard has them; keep as compact real chart cards with accessible summary or omit for user to avoid noise; if retained, no fake percentages).
 
 **B2 content/details:** H1 `Mes favoris` + count `4 biens enregistrés`; grid 3/2/1; PropertyCard favorite state active; clicking heart removes after success (toast with optional `Annuler` [P], or simple success toast in baseline); empty state `Aucun favori pour le moment.` + `Explorer les biens`.
 
@@ -219,7 +221,7 @@ Shell role ADMIN: personal group + `Administration` group with Vue d'ensemble, B
 |---|---|
 | `RTL/Public/Home/Desktop-1440/Default` | Mirrored header/hero/sections/footer, right-aligned Arabic copy, Arabic fonts, search fields RTL, isolated LTR prices. |
 | `RTL/Public/Search/Desktop-1440/Default` + `Mobile-390/Filters-Open` | Sidebar on inline-end (right in RTL), chips, cards, filters sheet, result count. |
-| `RTL/Public/Property/Desktop-1440/Default` + `Mobile-390/Carousel` | Mirrored grid (contact rail on left), gallery arrows mirrored, facts strip, Arabic labels, `1 250 000 MAD` isolated LTR. |
+| `RTL/Public/Property/Desktop-1440/Default` + `Mobile-390/Carousel` | Mirrored grid (contact rail on left), gallery arrows mirrored, facts strip, Arabic labels, `5 900 000 MAD` isolated LTR. |
 | `RTL/Public/Login/Desktop-1440/Default` + `RTL/Public/Register/Mobile-390/Default` | Right-aligned labels/inputs/buttons, links, error banners. |
 | `RTL/Public/ContactFlow/Mobile-390/Appointment-Sheet` + `Appointment-Success` | Arabic sheet labels, date/time helper, success copy, buttons. |
 | `RTL/Workspace/Overview/Desktop-1440/Default` + `Mobile-390/Drawer-Open` | Sidebar on right, drawer from right, Arabic nav labels, stat cards/tables mirrored. |
@@ -262,7 +264,7 @@ Interaction behavior, validation, keyboard and copy details are authoritative in
 
 **Phase 0 — Setup (30 min):** create Figma Design file with name above; create pages 00–10; enable team library publishing; confirm fonts available: Fraunces, Inter, Noto Naskh Arabic, IBM Plex Sans Arabic (install locally or enable Google Fonts in Figma); import original assets (`logo/zkr.jpg`, `hero/background.jpg`, property images) as a reference page only — do not replace assets.
 
-**Phase 1 — Variables & styles (1–2 h):** create `ZKR / Color` Light/Dark modes with primitives + aliases, `ZKR / Spacing`, `ZKR / Radius`, optional `ZKR / Dimensions`; create text styles and effect styles; create grid styles; create documentation frames in `01 — Foundations` showing tokens with names/hex/contrast. Optional: export DTCG tokens from these tables and use `import-tokens-figma` (southleft skill) if Figma MCP is connected, or create manually; no untrusted scripts.
+**Phase 1 — Variables & styles (1–2 h):** import or create variables from `tokens/zkr-estate.tokens.json`; create `ZKR / Color` Light/Dark modes with primitives + aliases, `ZKR / Spacing`, `ZKR / Radius`, optional `ZKR / Dimensions`; create text styles and effect styles; create grid styles; create documentation frames in `01 — Foundations` showing tokens with names/hex/contrast. Optional: export DTCG tokens from these tables and use `import-tokens-figma` (southleft skill) if Figma MCP is connected, or create manually; no untrusted scripts.
 
 **Phase 2 — Components (1–2 days):** build Priority 1 primitives with auto layout and variants (variant properties per section 3); add `Lang=FR|AR` text considerations; build Priority 2 navigation/shell (auto layout, drawer/mobile variants); Priority 3 property/search/gallery; Priority 4 dialogs/feedback/data/messages. Bind all fills/strokes/padding/gap/radius to variables; add component descriptions with a11y/responsive/proposed notes; run a contrast/focus/target-size review (Figma plugins or `lint-design-figma`/`audit-accessibility-figma` if MCP connected).
 
@@ -272,7 +274,7 @@ Interaction behavior, validation, keyboard and copy details are authoritative in
 
 **Phase 5 — Workspace frames (2–3 days):** build page 05–07 in order: shell (desktop/tablet/mobile), user pages, agent pages (table/list/form/confirm), admin pages (overview/users/properties/appointments/help + retained screens). Use DataTable component desktop/card-rows; AppointmentCard variants; ProfileForm; MessageThread. Confirm every existing feature in section 4 has a frame/state.
 
-**Phase 6 — Responsive frames (1–2 days):** build page 04 public 768/390 variants for priority screens (Home, Search/filter sheet, Details/gallery/contact/appointment sheet, Login/Register, Agent profile [P]); workspace 768/390 variants (shell/nav, overview, favorites, appointments, messages, profile, properties/form, admin users/properties/appointments/help). Check 320px reflow mentally/with frames and document behavior for any untested narrow case.
+**Phase 6 — Responsive frames (2–3 days):** build 768/390/320 FR base variants for all 27 required screens and the mobile/tablet state frames listed in `M1.1-MOCKUP-BUILD-SPEC.md` section 3. Build 320px frames for every screen (not a mental check); follow section 5 of that spec for 320px rules. Include filter sheets, mobile sheets, drawer, card rows, form errors and sticky bars.
 
 **Phase 7 — Arabic RTL frames (1–2 days):** duplicate key frames as RTL; switch auto-layout direction, text alignment and font styles; mirror directional icons; apply bidi isolation examples; check Arabic copy lengths; add RTL/bidi board. Keep FR source frames unchanged.
 
@@ -297,7 +299,7 @@ Interaction behavior, validation, keyboard and copy details are authoritative in
 - User: Overview, Favorites, Appointments, Messages, Profile settings — covered.
 - Agent: Overview, My Properties, Create/Edit property, Appointments management, Messages, Profile settings — covered.
 - Admin: Overview, User management, Property management, Appointment management, Help/Support management + retained existing Agents, Messages, Analytics, Settings — covered.
-- Responsive: 1440/768/390 planned for all required screens; priority Home/Search/Details/Contact/Appointment/Dashboard navigation fully specified. Reflow rules for 320–1440 in `RESPONSIVE-SPECIFICATIONS.md`.
+- Responsive: 1440/768/390/320 planned for all required screens; priority Home/Search/Details/Contact/Appointment/Dashboard navigation fully specified. 320px frame rules are in `M1.1-MOCKUP-BUILD-SPEC.md` section 5 and reflow rules for 320–1440 in `RESPONSIVE-SPECIFICATIONS.md`.
 - Interaction: navigation, search/filter, gallery, favorites, forms validation, appointment flow, dashboard navigation, loading/empty/error states — specified in `INTERACTION-SPECIFICATIONS.md` and mapped to prototype wiring.
 - Accessibility/RTL: WCAG 2.2 AA with computed contrast, keyboard/focus/target rules, FR/AR bidi and RTL frames — specified in `ACCESSIBILITY-RTL.md` and RTL frame list above.
-- Honest Figma status: no file/URL exists yet; this document is the complete build specification and creation plan.
+- Honest Figma status (updated M1.1): the Figma connector exists but is not connected; no file/URL exists yet. This document plus `M1.1-MOCKUP-BUILD-SPEC.md`, `MOCKUP-CONTENT-DECK.md` and `tokens/zkr-estate.tokens.json` are the complete build specification and creation plan. M1.1 is not complete until real Figma frames exist and are approved.
