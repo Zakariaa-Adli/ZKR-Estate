@@ -7,15 +7,16 @@ import { parseImageList } from "@/lib/images";
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await auth();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const property = await prisma.property.findUnique({ where: { id: params.id } });
+    const property = await prisma.property.findUnique({ where: { id } });
     if (!property) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
@@ -39,7 +40,7 @@ export async function PATCH(
 
     const { images: imagesInput, ...data } = parsed.data;
     const updated = await prisma.property.update({
-      where: { id: params.id },
+      where: { id },
       data: { ...data, images: parseImageList(imagesInput) }
     });
 
@@ -52,15 +53,16 @@ export async function PATCH(
 
 export async function DELETE(
   _request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await auth();
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const property = await prisma.property.findUnique({ where: { id: params.id } });
+    const property = await prisma.property.findUnique({ where: { id } });
     if (!property) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
@@ -73,7 +75,7 @@ export async function DELETE(
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
-    await prisma.property.delete({ where: { id: params.id } });
+    await prisma.property.delete({ where: { id } });
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Failed to delete property:", error);

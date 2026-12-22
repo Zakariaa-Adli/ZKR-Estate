@@ -10,7 +10,7 @@ import type { PropertyWithAgent, SessionUser } from "@/types";
 import { publicAgentSelect } from "@/lib/selects";
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 const statusMap = {
@@ -21,13 +21,14 @@ const statusMap = {
 };
 
 export default async function PropertyDetailsPage({ params }: PageProps) {
+  const { id } = await params;
   const session = await auth();
   const user = session?.user as SessionUser | undefined;
 
   let property: PropertyWithAgent | null = null;
   try {
     property = (await prisma.property.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: { agent: { select: publicAgentSelect } }
     })) as unknown as PropertyWithAgent | null;
   } catch (error) {

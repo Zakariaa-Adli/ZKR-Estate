@@ -6,9 +6,10 @@ import { profileSchema } from "@/lib/validations";
 // Own profile, or any profile for an admin. Safe fields only.
 export async function GET(
   _request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await auth();
     const actor = session
       ? {
@@ -16,12 +17,12 @@ export async function GET(
           role: (session.user as any).role as string
         }
       : null;
-    if (!actor || (actor.id !== params.id && actor.role !== "ADMIN")) {
+    if (!actor || (actor.id !== id && actor.role !== "ADMIN")) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const user = await prisma.user.findUnique({
-      where: { id: params.id },
+      where: { id },
       select: { id: true, name: true, email: true, avatar: true, phone: true, role: true }
     });
     if (!user) {
@@ -36,11 +37,12 @@ export async function GET(
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await auth();
-    if (!session || (session.user as any).id !== params.id) {
+    if (!session || (session.user as any).id !== id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -54,7 +56,7 @@ export async function PATCH(
     }
 
     const user = await prisma.user.update({
-      where: { id: params.id },
+      where: { id },
       data: parsed.data,
       select: { id: true, name: true, email: true, avatar: true, phone: true, role: true }
     });
