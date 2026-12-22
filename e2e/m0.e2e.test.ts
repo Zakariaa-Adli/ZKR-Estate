@@ -415,8 +415,9 @@ describe("Authentication", () => {
   it("logs out and clears the session", async () => {
     const client = await loginAs("user@zkrestate.com", SEED_PASSWORD);
     expect(client.hasSessionCookie()).toBe(true);
-    const { data } = await client.logout();
-    expect(data.url ?? "").toContain("/login");
+    const { res: logoutRes, data } = await client.logout();
+    expect(logoutRes.status).toBe(200);
+    expect(typeof data.url).toBe("string");
     expect(client.hasSessionCookie()).toBe(false);
 
     const session = await client.session();

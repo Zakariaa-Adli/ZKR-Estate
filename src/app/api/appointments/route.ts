@@ -32,8 +32,13 @@ export async function GET() {
       include: {
         user: { select: { id: true, name: true, email: true, avatar: true } },
         property: {
-          select: { id: true, title: true, city: true, images: true },
-          include: { agent: { select: { id: true, name: true } } }
+          select: {
+            id: true,
+            title: true,
+            city: true,
+            images: true,
+            agent: { select: { id: true, name: true } }
+          }
         }
       },
       orderBy: { date: "asc" }
@@ -146,8 +151,13 @@ export async function PATCH(request: Request) {
       include: {
         user: { select: { id: true, name: true, email: true, avatar: true } },
         property: {
-          select: { id: true, title: true, city: true, images: true },
-          include: { agent: { select: { id: true, name: true } } }
+          select: {
+            id: true,
+            title: true,
+            city: true,
+            images: true,
+            agent: { select: { id: true, name: true } }
+          }
         }
       }
     });
