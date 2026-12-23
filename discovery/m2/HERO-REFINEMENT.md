@@ -2,7 +2,7 @@
 
 Date: 2026-12-23
 Branch: `m2/frontend-design`
-Hero refinement commit: `HERO_COMMIT_PLACEHOLDER`
+Hero refinement commit: `af6446a6cb179b2a1b17afb540cb2e6cf9b46aa8`
 
 ## 1. What existed before
 
@@ -129,5 +129,5 @@ No other source, asset, API, schema or dashboard file was modified.
 
 ## 9. Commit
 
-- Hero refinement: `HERO_COMMIT_PLACEHOLDER`
+- Hero refinement: `af6446a6cb179b2a1b17afb540cb2e6cf9b46aa8`
 - Pushed to `origin/m2/frontend-design`; `main` untouched at `c589c1c`.
