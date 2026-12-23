@@ -4,138 +4,181 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 24 80% 45%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 79% 28%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 24 80% 45%;
-    --radius: 0.75rem;
+    color-scheme: light;
+    --color-page: #f7f7f3;
+    --color-surface: #ffffff;
+    --color-subtle: #eef0eb;
+    --color-elevated: #ffffff;
+    --color-line: #dfe3dc;
+    --color-control: #8a9794;
+    --color-fg: #14201f;
+    --color-muted: #56615e;
+    --color-ink: #102a2e;
+    --color-focus: #0e766e;
+    --color-ink-text: #f5f4ef;
+    --color-ink-muted: #b8c4c1;
   }
 
   .dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 24 80% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 33% 17%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 24 80% 50%;
+    color-scheme: dark;
+    --color-page: #0d1f22;
+    --color-surface: #13292d;
+    --color-subtle: #1a3438;
+    --color-elevated: #1a3438;
+    --color-line: #2d4447;
+    --color-control: #6f8885;
+    --color-fg: #f5f4ef;
+    --color-muted: #b8c4c1;
+    --color-focus: #7fd7cf;
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    scroll-padding-bottom: 96px;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-white text-slate-900 antialiased transition-colors duration-300;
+    @apply bg-page font-sans text-fg antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-wrap: break-word;
   }
 
-  .dark body {
-    @apply bg-slate-900 text-slate-50;
+  [dir="rtl"] body {
+    font-family: var(--font-ar-sans), var(--font-sans), ui-sans-serif, system-ui,
+      sans-serif;
+    line-height: 1.7;
+  }
+
+  [dir="rtl"] .font-display {
+    font-family: var(--font-ar-display), var(--font-display), ui-serif, Georgia,
+      serif;
+    letter-spacing: 0 !important;
+    line-height: 1.45;
+  }
+
+  [dir="rtl"] .uppercase {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: #b54e24;
+    color: #ffffff;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  button,
+  [role="button"],
+  a,
+  input,
+  select,
+  textarea,
+  summary {
+    touch-action: manipulation;
+  }
+
+  input[type="datetime-local"],
+  input[type="date"] {
+    min-height: 44px;
+  }
+}
+
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-content px-4 sm:px-5 md:px-6 xl:px-8;
+  }
+
+  .section {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skip-link {
+    @apply fixed start-4 top-3 z-[70] -translate-y-24 rounded-sm bg-surface px-4 py-3 text-sm font-semibold text-fg shadow-md transition-transform duration-base focus:translate-y-0;
+  }
+
+  .surface-panel {
+    @apply rounded-md border border-line bg-surface;
+  }
+
+  .field-control {
+    @apply w-full rounded-sm border border-control bg-surface px-3 text-base text-fg placeholder:text-muted transition-colors duration-fast hover:border-fg focus:border-zellige focus-visible:outline-none md:text-sm;
+  }
+
+  .field-control[aria-invalid="true"] {
+    @apply border-danger;
+  }
+
+  .field-control:disabled {
+    @apply cursor-not-allowed bg-subtle text-muted;
+  }
+
+  .prose-copy {
+    @apply max-w-prose whitespace-pre-wrap text-[15px] leading-relaxed text-fg md:text-base;
   }
 }
 
 @layer utilities {
-  .container-app {
-    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  .skeleton {
+    @apply animate-pulse rounded-sm bg-subtle;
   }
 
-  .section-padding {
-    @apply py-16 md:py-24;
-  }
-
-  .card-hover {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
-  }
-
-  .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
-    opacity: 0;
-  }
-
-  .animate-fade-in {
-    animation: fadeIn 0.4s ease-out forwards;
-  }
-
-  .animate-slide-in-right {
-    animation: slideInRight 0.3s ease-out forwards;
+  .stack-safe {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
   }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .motion-safe-transform {
+    transform: none !important;
   }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes slideInRight {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
-}
-
-/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-slate-100;
-}
-
-.dark ::-webkit-scrollbar-track {
-  @apply bg-slate-800;
+  background: var(--color-subtle);
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 rounded;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  @apply bg-slate-600;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-400;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  @apply bg-slate-500;
+  border-radius: 4px;
+  background: var(--color-control);
 }

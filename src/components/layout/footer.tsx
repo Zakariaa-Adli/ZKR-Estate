@@ -1,176 +1,151 @@
+"use client";
+
 import Link from "next/link";
-import Image from "next/image";
+import { Mail, MessageCircle, Phone, Instagram, Github } from "lucide-react";
+import { BrandLogo } from "@/components/brand/logo";
+import { useLocale } from "@/components/providers/locale-provider";
 import {
-  Mail,
-  Phone,
-  MapPin,
-  Twitter,
-  MessageCircle,
-  Github,
-  Instagram,
-} from "lucide-react";
+  BRAND_NAME,
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_HREF,
+  CONTACT_WHATSAPP
+} from "@/lib/i18n";
+
+const socialLinks = [
+  { href: "https://x.com/zkr_ad", label: "X (Twitter)", mark: "X" },
+  { href: "https://instagram.com/zkr_ad", label: "Instagram", icon: Instagram },
+  { href: CONTACT_WHATSAPP, label: "WhatsApp", icon: MessageCircle },
+  { href: "https://github.com/zr7791474-blip", label: "GitHub", icon: Github }
+];
 
 export function Footer() {
+  const { t } = useLocale();
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
-      <div className="container-app grid gap-10 py-14 md:grid-cols-4">
+    <footer className="bg-ink-atl text-on-ink">
+      <div className="container-app grid gap-10 py-12 md:grid-cols-2 md:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <div className="mb-4 flex items-center gap-2">
-            <div className="relative h-9 w-9 overflow-hidden rounded-lg shadow-sm">
-              <Image
-                src="/logo/zkr.jpg"
-                alt="ZKR Estate"
-                fill
-                className="object-cover"
-                sizes="36px"
-              />
-            </div>
-            <span className="text-lg font-bold text-white">ZKR Estate</span>
-          </div>
-          <p className="text-sm text-slate-400">
-            Your trusted partner in finding the perfect property. Buy, rent, and
-            invest with confidence.
+          <BrandLogo href="/" label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")} />
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-on-ink-muted">
+            {t(
+              "Plateforme immobilière marocaine : appartements, villas et locaux à vendre ou à louer, avec contact direct de l'agent.",
+              "منصة عقارية مغربية: شقق وفيلات ومحلات للبيع أو الكراء، مع تواصل مباشر مع الوكيل."
+            )}
           </p>
         </div>
 
         <div>
-          <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-            Explore
-          </h4>
-          <ul className="space-y-2 text-sm">
+          <h2 className="text-sm font-semibold text-on-ink">
+            {t("Explorer", "استكشاف")}
+          </h2>
+          <ul className="mt-3 space-y-1 text-sm text-on-ink-muted">
             <li>
-              <Link href="/" className="hover:text-white">
-                Home
+              <Link href="/" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+                {t("Accueil", "الرئيسية")}
               </Link>
             </li>
             <li>
-              <Link href="/properties" className="hover:text-white">
-                Properties
+              <Link href="/properties" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+                {t("Tous les biens", "كل العقارات")}
               </Link>
             </li>
             <li>
-              <Link
-                href="/properties?status=FOR_SALE"
-                className="hover:text-white"
-              >
-                Buy
+              <Link href="/properties?status=FOR_SALE" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+                {t("Acheter", "شراء")}
               </Link>
             </li>
             <li>
-              <Link
-                href="/properties?status=FOR_RENT"
-                className="hover:text-white"
-              >
-                Rent
+              <Link href="/properties?status=FOR_RENT" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+                {t("Louer", "كراء")}
               </Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-            Company
-          </h4>
-          <ul className="space-y-2 text-sm">
+          <h2 className="text-sm font-semibold text-on-ink">
+            {t("Compte", "الحساب")}
+          </h2>
+          <ul className="mt-3 space-y-1 text-sm text-on-ink-muted">
             <li>
-              <Link href="/" className="hover:text-white">
-                About us
+              <Link href="/login" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+                {t("Connexion", "تسجيل الدخول")}
               </Link>
             </li>
             <li>
-              <Link href="/" className="hover:text-white">
-                Agents
+              <Link href="/register" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+                {t("Créer un compte", "إنشاء حساب")}
               </Link>
             </li>
             <li>
-              <Link href="/" className="hover:text-white">
-                Contact
+              <Link href="/dashboard" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+                {t("Tableau de bord", "لوحة التحكم")}
               </Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-            Contact
-          </h4>
-
-          <ul className="space-y-2 text-sm">
-            <li className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-brand-500" />
-              123 Real Estate Blvd
-            </li>
-
-            <li className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-brand-500" />
-              +212 657-516301
-            </li>
-
+          <h2 className="text-sm font-semibold text-on-ink">
+            {t("Contact", "اتصال")}
+          </h2>
+          <ul className="mt-3 space-y-1 text-sm text-on-ink-muted">
             <li>
               <a
-                href="mailto:zr7791474@gmail.com?subject=Project%20Inquiry&body=Hello%20Zakaria,%0A%0AI%20would%20like%20to%20contact%20you%20regarding..."
-                className="flex items-center gap-2 hover:text-white transition-colors"
+                href={CONTACT_PHONE_HREF}
+                className="inline-flex min-h-10 items-center gap-2 underline-offset-4 hover:text-on-ink hover:underline"
               >
-                <Mail className="h-4 w-4 text-brand-500" />
-                zr7791474@gmail.com
+                <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <bdi dir="ltr">{CONTACT_PHONE_DISPLAY}</bdi>
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex min-h-10 items-center gap-2 break-all underline-offset-4 hover:text-on-ink hover:underline"
+              >
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {CONTACT_EMAIL}
               </a>
             </li>
           </ul>
-
-          <div className="mt-6">
-            <h5 className="mb-3 text-sm font-semibold text-white">
-              Follow Us
-            </h5>
-
-            <div className="flex gap-3">
-              <a
-                href="https://x.com/zkr_ad"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-slate-300 transition-all duration-200 hover:bg-brand-600 hover:text-white"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-5 w-5" />
-              </a>
-
-              <a
-                href="https://instagram.com/zkr_ad"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-slate-300 transition-all duration-200 hover:bg-pink-600 hover:text-white"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-
-              <a
-                href="https://wa.me/212657516301"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-slate-300 transition-all duration-200 hover:bg-green-600 hover:text-white"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle className="h-5 w-5" />
-              </a>
-
-              <a
-                href="https://github.com/zr7791474-blip"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-slate-300 transition-all duration-200 hover:bg-slate-700 hover:text-white"
-                aria-label="GitHub"
-              >
-                <Github className="h-5 w-5" />
-              </a>
-            </div>
-          </div>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {socialLinks.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-white/20 text-on-ink-muted hover:border-white/40 hover:text-on-ink"
+                >
+                  {item.icon ? (
+                    <item.icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                  ) : (
+                    <span aria-hidden="true" className="text-sm font-semibold">
+                      {item.mark}
+                    </span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      <div className="border-t border-slate-800">
-        <div className="container-app flex flex-col items-center justify-between gap-2 py-5 text-xs text-slate-500 md:flex-row">
-          <p>© {new Date().getFullYear()} ZKR Estate. All rights reserved.</p>
-          <p>Built with Next.js, Prisma & Tailwind CSS.</p>
+      <div className="border-t border-white/10">
+        <div className="container-app flex flex-col gap-1 py-5 text-xs text-on-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {BRAND_NAME}. {t("Tous droits réservés.", "جميع الحقوق محفوظة.")}
+          </p>
+          <p>
+            {t(
+              "Immobilier au Maroc — Casablanca · Rabat · Marrakech · Tanger · Agadir",
+              "عقارات في المغرب — الدار البيضاء · الرباط · مراكش · طنجة · أكادير"
+            )}
+          </p>
         </div>
       </div>
     </footer>

@@ -1,42 +1,122 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * ZKR Estate — Atlantique Editorial design tokens.
+ * Colour values mirror discovery/m1-design/DESIGN-SYSTEM.md.
+ * Theme-aware surfaces use CSS custom properties defined in src/app/globals.css.
+ */
 const config: Config = {
   darkMode: "class",
   content: [
     "./src/app/**/*.{ts,tsx}",
-    "./src/components/**/*.{ts,tsx}"
+    "./src/components/**/*.{ts,tsx}",
+    "./src/lib/**/*.{ts,tsx}"
   ],
   theme: {
     extend: {
+      screens: {
+        xs: "360px",
+        sm: "480px",
+        md: "768px",
+        lg: "1024px",
+        xl: "1280px",
+        "2xl": "1440px"
+      },
       colors: {
-        brand: {
-          50: "#fef5f0",
-          100: "#fceae2",
-          200: "#f8cfc4",
-          300: "#f5b5a7",
-          400: "#f29a89",
-          500: "#ef7f6b",
-          600: "#C65A1E",
-          700: "#b54a15",
-          800: "#8a3810",
-          900: "#5f2608"
+        page: "var(--color-page)",
+        surface: "var(--color-surface)",
+        subtle: "var(--color-subtle)",
+        elevated: "var(--color-elevated)",
+        line: "var(--color-line)",
+        control: "var(--color-control)",
+        fg: "var(--color-fg)",
+        muted: "var(--color-muted)",
+        ink: {
+          DEFAULT: "#14201F",
+          atl: "#102A2E",
+          deep: "#0D1F22"
         },
-        accent: {
-          50: "#f0f5fb",
-          100: "#e0eaf7",
-          200: "#c1d5ef",
-          300: "#a2c0e7",
-          400: "#83abdf",
-          500: "#6496d7",
-          600: "#0F4C81",
-          700: "#0e4375",
-          800: "#0a2e52",
-          900: "#061939"
-        }
+        chalk: "#F7F7F3",
+        mist: "#EEF0EB",
+        stone: {
+          200: "#DFE3DC",
+          300: "#C5CCC4",
+          400: "#8A9794",
+          500: "#56615E",
+          600: "#3B4643"
+        },
+        terra: {
+          DEFAULT: "#B54E24",
+          hover: "#9E421E",
+          active: "#863718",
+          subtle: "#F6E7DF",
+          deep: "#8A3819"
+        },
+        zellige: {
+          DEFAULT: "#0E766E",
+          dark: "#0A5A54",
+          subtle: "#E2F1EF",
+          light: "#7FD7CF"
+        },
+        success: {
+          DEFAULT: "#1F6B4B",
+          soft: "#E6F2EB",
+          text: "#13503A"
+        },
+        warning: {
+          DEFAULT: "#8A5600",
+          soft: "#FBF0DD",
+          text: "#6B4300"
+        },
+        danger: {
+          DEFAULT: "#A32B2B",
+          hover: "#842020",
+          soft: "#FBEAEA",
+          text: "#842020"
+        },
+        info: {
+          DEFAULT: "#1C5D8A",
+          soft: "#E8F2F8",
+          text: "#164B70"
+        },
+        "on-ink": "#F5F4EF",
+        "on-ink-muted": "#B8C4C1"
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui"],
-        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"]
+        sans: [
+          "var(--font-sans)",
+          "var(--font-ar-sans)",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif"
+        ],
+        display: [
+          "var(--font-display)",
+          "var(--font-ar-display)",
+          "ui-serif",
+          "Georgia",
+          "serif"
+        ]
+      },
+      borderRadius: {
+        xs: "2px",
+        sm: "4px",
+        md: "6px",
+        lg: "8px"
+      },
+      boxShadow: {
+        xs: "0 1px 2px rgba(11,20,24,0.06)",
+        sm: "0 4px 12px rgba(11,20,24,0.08)",
+        md: "0 12px 32px rgba(11,20,24,0.12)"
+      },
+      maxWidth: {
+        content: "1240px",
+        prose: "68ch"
+      },
+      transitionDuration: {
+        fast: "120ms",
+        base: "180ms",
+        media: "240ms"
       }
     }
   },

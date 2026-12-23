@@ -1,63 +1,105 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 import { PropertyCard } from "@/components/property/property-card";
+import { PropertyCardSkeleton } from "@/components/ui/skeleton";
 import { Empty } from "@/components/ui/empty";
+import { Alert } from "@/components/ui/alert";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
+import { useLocale } from "@/components/providers/locale-provider";
 import type { PropertyWithAgent } from "@/types";
 
 export default function FavoritesPage() {
+  const { t } = useLocale();
   const [favorites, setFavorites] = useState<PropertyWithAgent[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
-  useEffect(() => {
-    fetch("/api/favorites")
-      .then((r) => r.ok ? r.json().catch(() => []) : [])
-      .then((data) => {
-        setFavorites(Array.isArray(data) ? data : []);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+  const load = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const res = await fetch("/api/favorites");
+      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      setFavorites(Array.isArray(data) ? data : []);
+    } catch {
+      setLoadError(true);
+      setFavorites([]);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
+  useEffect(() => {
+    void load();
+  }, [load]);
+
   return (
-    <div className="space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-medium tracking-tight text-white">
-            Saved Properties
-          </h1>
-          <p className="mt-1 text-sm text-zinc-400">
-            Properties you&apos;ve saved for later viewing.
-          </p>
-        </div>
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
-          <Heart className="h-6 w-6" />
-        </div>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow={t("Mon espace", "مساحتي")}
+        title={t("Mes favoris", "مفضلتي")}
+        description={t(
+          "Les biens que vous avez enregistrés pour les retrouver plus tard.",
+          "العقارات التي حفظتها للعودة إليها لاحقًا."
+        )}
+      />
 
       {loading ? (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-12 text-center backdrop-blur-xl">
-          <div className="text-sm font-medium text-zinc-400">
-            Loading saved properties...
-          </div>
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
+          <span className="sr-only">{t("Chargement des favoris…", "جارٍ تحميل المفضلة…")}</span>
+          <PropertyCardSkeleton />
+          <PropertyCardSkeleton />
+          <PropertyCardSkeleton />
         </div>
+      ) : loadError ? (
+        <Alert
+          variant="error"
+          title={t("Impossible de charger vos favoris.", "تعذّر تحميل مفضلتك.")}
+          action={
+            <Button variant="secondary" size="sm" onClick={() => void load()}>
+              {t("Réessayer", "إعادة المحاولة")}
+            </Button>
+          }
+        >
+          {t(
+            "Vérifiez votre connexion puis réessayez.",
+            "تحقق من اتصالك ثم حاول مرة أخرى."
+          )}
+        </Alert>
       ) : favorites.length === 0 ? (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-12 backdrop-blur-xl">
-          <Empty
-            icon={<Heart className="h-6 w-6" />}
-            title="No saved properties"
-            description="Click the heart icon on any property to save it here."
-            className="border-white/10 bg-transparent"
-            iconClassName="bg-white/5 text-zinc-400"
-            titleClassName="text-white"
-            descriptionClassName="text-zinc-400"
-          />
-        </div>
+        <Empty
+          icon={<Heart className="h-6 w-6" />}
+          title={t("Aucun bien enregistré", "لا توجد عقارات محفوظة")}
+          description={t(
+            "Touchez le cœur sur une annonce pour l'enregistrer ici.",
+            "اضغط على القلب في أي إعلان لحفظه هنا."
+          )}
+          action={
+            <ButtonLink href="/properties">
+              {t("Parcourir les biens", "تصفح العقارات")}
+            </ButtonLink>
+          }
+        />
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {favorites.map((p) => (
-            <PropertyCard key={p.id} property={p} isFavorite />
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 xl:gap-6">
+          {favorites.map((property) => (
+            <PropertyCard
+              key={property.id}
+              property={property}
+              isFavorite
+              isAuthenticated
+              onFavoriteChange={(propertyId, favorited) => {
+                if (!favorited) {
+                  setFavorites((current) =>
+                    current.filter((item) => item.id !== propertyId)
+                  );
+                }
+              }}
+            />
           ))}
         </div>
       )}

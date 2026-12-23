@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Settings as SettingsIcon, Check } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { PageHeader } from "@/components/ui/page-header";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Alert } from "@/components/ui/alert";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/providers/toast-provider";
+import { useLocale } from "@/components/providers/locale-provider";
 
 interface SiteSettings {
   siteName: string;
@@ -13,118 +16,198 @@ interface SiteSettings {
 }
 
 export default function AdminSettingsPage() {
+  const { t } = useLocale();
+  const { showToast } = useToast();
   const [settings, setSettings] = useState<SiteSettings | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { showToast } = useToast();
+  const [fieldErrors, setFieldErrors] = useState<{ siteName?: string; supportEmail?: string }>({});
 
-  useEffect(() => {
-    fetch("/api/admin/settings")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data) setSettings({ siteName: data.siteName, supportEmail: data.supportEmail, maintenanceMode: data.maintenanceMode });
-      })
-      .catch(() => setError("Could not load settings."))
-      .finally(() => setLoading(false));
+  const load = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const res = await fetch("/api/admin/settings");
+      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      setSettings({
+        siteName: data.siteName ?? "ZKR Estate",
+        supportEmail: data.supportEmail ?? "",
+        maintenanceMode: Boolean(data.maintenanceMode)
+      });
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const onSave = async () => {
-    if (!settings) return;
-    setSaving(true);
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const onSave = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!settings || saving) return;
     setError(null);
-    setSaved(false);
+    const nextErrors: { siteName?: string; supportEmail?: string } = {};
+    if (settings.siteName.trim().length < 2) {
+      nextErrors.siteName = t(
+        "Le nom du site doit contenir au moins 2 caractères.",
+        "يجب أن يحتوي اسم الموقع على حرفين على الأقل."
+      );
+    }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(settings.supportEmail.trim())) {
+      nextErrors.supportEmail = t(
+        "Saisissez une adresse e-mail valide.",
+        "أدخل بريدًا إلكترونيًا صحيحًا."
+      );
+    }
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setSaving(true);
     try {
       const res = await fetch("/api/admin/settings", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(settings)
+        body: JSON.stringify({
+          siteName: settings.siteName.trim(),
+          supportEmail: settings.supportEmail.trim(),
+          maintenanceMode: settings.maintenanceMode
+        })
       });
-      const json = await res.json();
       if (!res.ok) {
-        setError(json.error || "Failed to save settings");
-        showToast(json.error || "Failed to save settings", "error");
+        setError(
+          res.status === 401
+            ? t(
+                "Votre session n'autorise pas cette action. Reconnectez-vous.",
+                "جلستك لا تسمح بهذا الإجراء. أعد تسجيل الدخول."
+              )
+            : t(
+                "L'enregistrement des paramètres a échoué. Réessayez.",
+                "تعذّر حفظ الإعدادات. حاول مرة أخرى."
+              )
+        );
         return;
       }
-      setSaved(true);
-      showToast("Settings saved.", "success");
-      setTimeout(() => setSaved(false), 2500);
+      showToast(t("Paramètres enregistrés.", "تم حفظ الإعدادات."), "success");
     } catch {
-      setError("Network error");
-      showToast("Network error — please try again.", "error");
+      setError(
+        t(
+          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
+          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
+        )
+      );
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <div className="space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-medium tracking-tight text-white">
-            Settings
-          </h1>
-          <p className="mt-1 text-sm text-zinc-400">
-            Platform-wide configuration for ZKR Estate.
-          </p>
-        </div>
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400">
-          <SettingsIcon className="h-6 w-6" />
-        </div>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow={t("Administration", "الإدارة")}
+        title={t("Paramètres", "الإعدادات")}
+        description={t(
+          "Configuration générale enregistrée pour la plateforme.",
+          "الإعدادات العامة المحفوظة للمنصة."
+        )}
+      />
 
-      <div className="max-w-xl rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl">
-        {loading || !settings ? (
-          <div className="py-8 text-center text-sm text-zinc-400">Loading settings...</div>
-        ) : (
-          <div className="space-y-5">
-            <Input
-              label="Site name"
-              value={settings.siteName}
-              onChange={(e) => setSettings({ ...settings, siteName: e.target.value })}
-            />
-            <Input
-              label="Support email"
-              type="email"
-              value={settings.supportEmail}
-              onChange={(e) => setSettings({ ...settings, supportEmail: e.target.value })}
-            />
+      {loading ? (
+        <div className="surface-panel max-w-xl space-y-4 p-6" aria-busy="true">
+          <span className="sr-only">{t("Chargement des paramètres…", "جارٍ تحميل الإعدادات…")}</span>
+          <Skeleton className="h-16 w-full" />
+          <Skeleton className="h-16 w-full" />
+          <Skeleton className="h-16 w-full" />
+        </div>
+      ) : loadError || !settings ? (
+        <Alert
+          variant="error"
+          title={t("Impossible de charger les paramètres.", "تعذّر تحميل الإعدادات.")}
+          action={
+            <Button variant="secondary" size="sm" onClick={() => void load()}>
+              {t("Réessayer", "إعادة المحاولة")}
+            </Button>
+          }
+        >
+          {t("Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.")}
+        </Alert>
+      ) : (
+        <form onSubmit={onSave} className="surface-panel max-w-xl space-y-5 p-5 sm:p-6" noValidate>
+          <Input
+            label={t("Nom du site", "اسم الموقع")}
+            value={settings.siteName}
+            onChange={(event) => {
+              setSettings({ ...settings, siteName: event.target.value });
+              if (fieldErrors.siteName) setFieldErrors((e) => ({ ...e, siteName: undefined }));
+            }}
+            error={fieldErrors.siteName}
+            required
+          />
+          <Input
+            label={t("E-mail de support", "بريد الدعم")}
+            type="email"
+            inputMode="email"
+            value={settings.supportEmail}
+            onChange={(event) => {
+              setSettings({ ...settings, supportEmail: event.target.value });
+              if (fieldErrors.supportEmail) {
+                setFieldErrors((e) => ({ ...e, supportEmail: undefined }));
+              }
+            }}
+            error={fieldErrors.supportEmail}
+            required
+          />
 
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
-              <div>
-                <div className="text-sm font-medium text-white">Maintenance mode</div>
-                <div className="text-xs text-zinc-400">Show a maintenance notice to visitors (does not affect admin access).</div>
-              </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={settings.maintenanceMode}
-                onClick={() => setSettings({ ...settings, maintenanceMode: !settings.maintenanceMode })}
-                className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${settings.maintenanceMode ? "bg-brand-500" : "bg-white/10"}`}
-              >
-                <span
-                  className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${settings.maintenanceMode ? "translate-x-5" : "translate-x-0.5"}`}
-                />
-              </button>
+          <div className="flex items-start justify-between gap-4 rounded-md border border-line bg-subtle px-4 py-3">
+            <div className="min-w-0">
+              <p id="maintenance-label" className="text-sm font-semibold text-fg">
+                {t("Mode maintenance", "وضع الصيانة")}
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                {t(
+                  "Le réglage est enregistré, mais aucun écran de maintenance n'est encore appliqué automatiquement aux visiteurs.",
+                  "يتم حفظ الإعداد، لكن لا تُطبَّق أي شاشة صيانة تلقائيًا على الزوار بعد."
+                )}
+              </p>
             </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings.maintenanceMode}
+              aria-labelledby="maintenance-label"
+              onClick={() =>
+                setSettings({ ...settings, maintenanceMode: !settings.maintenanceMode })
+              }
+              className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-fast ${
+                settings.maintenanceMode ? "bg-terra" : "bg-control"
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
+                  settings.maintenanceMode
+                    ? "translate-x-5 rtl:-translate-x-5"
+                    : "translate-x-0.5 rtl:-translate-x-0.5"
+                }`}
+              />
+            </button>
+          </div>
 
-            {error && (
-              <div className="rounded-lg bg-red-500/10 p-3 text-sm text-red-400">{error}</div>
-            )}
+          {error ? <Alert variant="error">{error}</Alert> : null}
 
-            <Button onClick={onSave} loading={saving} className="w-full sm:w-auto">
-              {saved ? (
-                <>
-                  <Check className="h-4 w-4" /> Saved
-                </>
-              ) : (
-                "Save changes"
-              )}
+          <div className="border-t border-line pt-5">
+            <Button type="submit" loading={saving} className="w-full sm:w-auto sm:min-w-44">
+              {t("Enregistrer les modifications", "حفظ التعديلات")}
             </Button>
           </div>
-        )}
-      </div>
+        </form>
+      )}
     </div>
   );
 }

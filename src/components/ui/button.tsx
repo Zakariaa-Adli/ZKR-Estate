@@ -1,47 +1,73 @@
-import { cn } from "@/lib/utils";
+import Link from "next/link";
 import { Loader2 } from "lucide-react";
-import { ButtonHTMLAttributes, forwardRef } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
-  size?: "sm" | "md" | "lg";
-  loading?: boolean;
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "inverse"
+  | "danger"
+  | "link";
+export type ButtonSize = "sm" | "md" | "lg" | "icon";
+
+const variantClasses: Record<ButtonVariant, string> = {
+  primary: "bg-terra text-white hover:bg-terra-hover active:bg-terra-active",
+  secondary: "border border-control bg-surface text-fg hover:bg-subtle",
+  outline: "border border-control bg-surface text-fg hover:bg-subtle",
+  ghost: "text-fg hover:bg-subtle",
+  inverse: "bg-chalk text-ink hover:bg-white",
+  danger: "bg-danger text-white hover:bg-danger-hover",
+  link: "text-zellige underline underline-offset-2 hover:text-zellige-dark"
+};
+
+const sizeClasses: Record<ButtonSize, string> = {
+  sm: "min-h-11 px-3 text-[13px] sm:min-h-9",
+  md: "min-h-11 px-4 text-sm",
+  lg: "min-h-12 px-6 text-[15px]",
+  icon: "h-11 w-11 p-0"
+};
+
+export function buttonStyles(
+  variant: ButtonVariant = "primary",
+  size: ButtonSize = "md",
+  className?: string
+) {
+  return cn(
+    "inline-flex shrink-0 items-center justify-center gap-2 rounded-sm font-semibold leading-5 transition-colors duration-fast disabled:cursor-not-allowed disabled:opacity-60",
+    variantClasses[variant],
+    sizeClasses[size],
+    className
+  );
 }
 
-const variants = {
-  primary:
-    "bg-brand-600 text-white hover:bg-brand-700 shadow-sm shadow-brand-600/20 dark:bg-brand-500 dark:hover:bg-brand-600",
-  secondary: "bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600",
-  outline:
-    "border border-slate-300 bg-white text-slate-900 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700",
-  ghost: "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800",
-  danger: "bg-red-600 text-white hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600"
-};
-
-const sizes = {
-  sm: "h-9 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
-  lg: "h-12 px-6 text-base"
-};
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  loading?: boolean;
+  children?: ReactNode;
+}
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { className, variant = "primary", size = "md", loading, children, disabled, ...props },
+    { className, variant = "primary", size = "md", loading, children, disabled, type = "button", ...props },
     ref
   ) => {
     return (
       <button
         ref={ref}
+        type={type}
         disabled={disabled || loading}
-        className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:focus:ring-offset-slate-900",
-          variants[variant],
-          sizes[size],
-          className
-        )}
+        aria-busy={loading || undefined}
+        className={buttonStyles(variant, size, className)}
         {...props}
       >
-        {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+        {loading ? (
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        ) : null}
         {children}
       </button>
     );
@@ -49,3 +75,30 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 );
 
 Button.displayName = "Button";
+
+interface ButtonLinkProps {
+  href: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+  children: ReactNode;
+  target?: string;
+  rel?: string;
+  "aria-label"?: string;
+  onClick?: () => void;
+}
+
+export function ButtonLink({
+  href,
+  variant = "primary",
+  size = "md",
+  className,
+  children,
+  ...rest
+}: ButtonLinkProps) {
+  return (
+    <Link href={href} className={buttonStyles(variant, size, className)} {...rest}>
+      {children}
+    </Link>
+  );
+}

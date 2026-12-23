@@ -1,5 +1,10 @@
-import { AlertTriangle } from "lucide-react";
+"use client";
+
+import { TriangleAlert } from "lucide-react";
+import { useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
+import { useDialogBehavior } from "@/components/ui/use-dialog";
+import { cn } from "@/lib/utils";
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -17,36 +22,71 @@ export function ConfirmDialog({
   open,
   title,
   description,
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
+  confirmLabel = "Confirmer",
+  cancelLabel = "Annuler",
   destructive = false,
   loading = false,
   onConfirm,
   onCancel
 }: ConfirmDialogProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const descriptionId = useId();
+
+  useDialogBehavior(open, () => {
+    if (!loading) onCancel();
+  }, panelRef, '[data-confirm-cancel="true"]');
+
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onCancel} />
-      <div className="relative z-10 w-full max-w-sm rounded-2xl border border-white/10 bg-[#111113] p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
+      <div
+        className="absolute inset-0 bg-[rgba(11,20,24,0.6)]"
+        aria-hidden="true"
+        onClick={() => {
+          if (!loading) onCancel();
+        }}
+      />
+      <div
+        ref={panelRef}
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        tabIndex={-1}
+        className="relative z-10 w-full rounded-t-lg border border-line bg-surface p-5 text-fg shadow-md sm:max-w-[420px] sm:rounded-lg sm:p-6"
+      >
         <div
-          className={`mb-4 flex h-11 w-11 items-center justify-center rounded-full ${
-            destructive ? "bg-red-500/10 text-red-400" : "bg-brand-500/10 text-brand-400"
-          }`}
+          className={cn(
+            "mb-4 flex h-11 w-11 items-center justify-center rounded-full",
+            destructive
+              ? "bg-danger-soft text-danger"
+              : "bg-zellige-subtle text-zellige-dark"
+          )}
+          aria-hidden="true"
         >
-          <AlertTriangle className="h-5 w-5" />
+          <TriangleAlert className="h-5 w-5" />
         </div>
-        <h2 className="text-base font-semibold text-white">{title}</h2>
-        <p className="mt-1.5 text-sm text-zinc-400">{description}</p>
-        <div className="mt-6 flex justify-end gap-2">
-          <Button variant="ghost" onClick={onCancel} disabled={loading} className="text-zinc-300 hover:bg-white/5">
+        <h2 id={titleId} className="text-lg font-semibold leading-6 text-fg">
+          {title}
+        </h2>
+        <p id={descriptionId} className="mt-1.5 text-sm leading-relaxed text-muted">
+          {description}
+        </p>
+        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Button
+            variant="secondary"
+            onClick={onCancel}
+            disabled={loading}
+            data-confirm-cancel="true"
+          >
             {cancelLabel}
           </Button>
           <Button
+            variant={destructive ? "danger" : "primary"}
             onClick={onConfirm}
             loading={loading}
-            className={destructive ? "bg-red-500 hover:bg-red-600" : ""}
           >
             {confirmLabel}
           </Button>

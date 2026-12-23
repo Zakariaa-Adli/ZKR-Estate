@@ -1,116 +1,247 @@
 "use client";
 
-function LineChart({ data }: { data: number[] }) {
-  const max = Math.max(...data, 1);
-  const width = 400;
-  const height = 120;
-  const padding = 10;
-  
-  const points = data.map((val, i) => {
-    const x = padding + (i / (data.length - 1)) * (width - padding * 2);
-    const y = height - padding - (val / max) * (height - padding * 2);
-    return { x, y };
+import { useId, useState } from "react";
+import { useLocale } from "@/components/providers/locale-provider";
+import { formatDateShort } from "@/lib/utils";
+
+export interface ChartSeries {
+  title: string;
+  description: string;
+  data: number[];
+}
+
+interface ChartsGridProps {
+  primary: ChartSeries;
+  secondary: ChartSeries;
+}
+
+function seriesSummary(data: number[]) {
+  let total = 0;
+  let peak = 0;
+  let peakIndex = -1;
+  data.forEach((value, index) => {
+    total += value;
+    if (value > peak) {
+      peak = value;
+      peakIndex = index;
+    }
   });
+  return { total, peak, peakIndex };
+}
 
-  let path = `M ${points[0].x},${points[0].y}`;
-  for (let i = 1; i < points.length; i++) {
-    const prev = points[i - 1];
-    const curr = points[i];
-    const cpx1 = prev.x + (curr.x - prev.x) / 2;
-    const cpy1 = prev.y;
-    const cpx2 = curr.x - (curr.x - prev.x) / 2;
-    const cpy2 = curr.y;
-    path += ` C ${cpx1},${cpy1} ${cpx2},${cpy2} ${curr.x},${curr.y}`;
-  }
+function dayLabels(length: number): Date[] {
+  const today = new Date();
+  return Array.from({ length }, (_, index) => {
+    const date = new Date(today);
+    date.setDate(today.getDate() - (length - 1 - index));
+    return date;
+  });
+}
 
-  const areaPath = `${path} L ${points[points.length - 1].x},${height} L ${points[0].x},${height} Z`;
-  
+function LineChart({ data }: { data: number[] }) {
+  const gradientId = useId();
+  const width = 480;
+  const height = 140;
+  const padding = 12;
+  const max = Math.max(...data, 1);
+  const points = data.map((value, index) => ({
+    x:
+      data.length > 1
+        ? padding + (index / (data.length - 1)) * (width - padding * 2)
+        : width / 2,
+    y: height - padding - (value / max) * (height - padding * 2)
+  }));
+
+  const line = points
+    .map((point, index) => `${index === 0 ? "M" : "L"} ${point.x.toFixed(1)},${point.y.toFixed(1)}`)
+    .join(" ");
+  const area = `${line} L ${points[points.length - 1].x},${height - padding} L ${points[0].x},${height - padding} Z`;
+
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-40" preserveAspectRatio="none">
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="h-36 w-full"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
       <defs>
-        <linearGradient id="line-area-gradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgb(99, 102, 241)" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="rgb(99, 102, 241)" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="line-stroke-gradient" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="rgb(139, 92, 246)" />
-          <stop offset="100%" stopColor="rgb(99, 102, 241)" />
+        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#0E766E" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#0E766E" stopOpacity="0" />
         </linearGradient>
       </defs>
-      
-      {[0.25, 0.5, 0.75].map((p) => (
-        <line key={p} x1={padding} y1={height - padding - p * (height - padding * 2)} x2={width - padding} y2={height - padding - p * (height - padding * 2)} stroke="white" strokeOpacity="0.05" strokeWidth="1" strokeDasharray="4 4" />
+      {[0.25, 0.5, 0.75].map((ratio) => (
+        <line
+          key={ratio}
+          x1={padding}
+          x2={width - padding}
+          y1={height - padding - ratio * (height - padding * 2)}
+          y2={height - padding - ratio * (height - padding * 2)}
+          stroke="currentColor"
+          strokeOpacity="0.14"
+          strokeWidth="1"
+          strokeDasharray="3 4"
+        />
       ))}
-
-      <path d={areaPath} fill="url(#line-area-gradient)" />
-      <path d={path} fill="none" stroke="url(#line-stroke-gradient)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={area} fill={`url(#${gradientId})`} />
+      <path
+        d={line}
+        fill="none"
+        stroke="#0E766E"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   );
 }
 
 function BarChart({ data }: { data: number[] }) {
+  const width = 480;
+  const height = 140;
+  const padding = 12;
   const max = Math.max(...data, 1);
-  const width = 400;
-  const height = 120;
-  const padding = 10;
-  const barWidth = (width - padding * 2) / data.length - 4;
-  
-  return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-40" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="bar-gradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgb(16, 185, 129)" />
-          <stop offset="100%" stopColor="rgb(5, 150, 105)" />
-        </linearGradient>
-      </defs>
-      
-      {[0.25, 0.5, 0.75].map((p) => (
-        <line key={p} x1={padding} y1={height - padding - p * (height - padding * 2)} x2={width - padding} y2={height - padding - p * (height - padding * 2)} stroke="white" strokeOpacity="0.05" strokeWidth="1" strokeDasharray="4 4" />
-      ))}
+  const slot = (width - padding * 2) / Math.max(data.length, 1);
+  const barWidth = Math.max(slot - 4, 2);
 
-      {data.map((val, i) => {
-        const barHeight = (val / max) * (height - padding * 2);
-        const x = padding + i * ((width - padding * 2) / data.length) + 2;
-        const y = height - padding - barHeight;
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="h-36 w-full"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {[0.25, 0.5, 0.75].map((ratio) => (
+        <line
+          key={ratio}
+          x1={padding}
+          x2={width - padding}
+          y1={height - padding - ratio * (height - padding * 2)}
+          y2={height - padding - ratio * (height - padding * 2)}
+          stroke="currentColor"
+          strokeOpacity="0.14"
+          strokeWidth="1"
+          strokeDasharray="3 4"
+        />
+      ))}
+      {data.map((value, index) => {
+        const barHeight = (value / max) * (height - padding * 2);
         return (
-          <g key={i}>
-            <rect x={x} y={y} width={barWidth} height={barHeight} rx="4" fill="url(#bar-gradient)" className="transition-all hover:opacity-80" />
-            <rect x={x} y={y} width={barWidth} height="2" rx="1" fill="white" fillOpacity="0.3" />
-          </g>
+          <rect
+            key={index}
+            x={padding + index * slot + 2}
+            y={height - padding - barHeight}
+            width={barWidth}
+            height={Math.max(barHeight, value > 0 ? 2 : 0)}
+            rx="1.5"
+            fill="#B54E24"
+            fillOpacity="0.85"
+          />
         );
       })}
     </svg>
   );
 }
 
-export function ChartsGrid({ propertyData, appointmentData }: { propertyData: number[]; appointmentData: number[] }) {
+function ChartCard({
+  series,
+  variant
+}: {
+  series: ChartSeries;
+  variant: "line" | "bar";
+}) {
+  const { locale, t } = useLocale();
+  const [showData, setShowData] = useState(false);
+  const summary = seriesSummary(series.data);
+  const dates = dayLabels(series.data.length);
+
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl transition-all hover:bg-white/[0.04] hover:border-white/20">
-        <div className="mb-6 flex items-center justify-between">
-          <div>
-            <h3 className="text-base font-semibold text-white">Property Growth</h3>
-            <p className="text-sm text-zinc-400">New listings over the last 30 days</p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400">
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
-          </div>
-        </div>
-        <LineChart data={propertyData} />
+    <figure className="surface-panel p-5">
+      <figcaption>
+        <h3 className="text-base font-semibold leading-6 text-fg">{series.title}</h3>
+        <p className="mt-0.5 text-sm text-muted">{series.description}</p>
+      </figcaption>
+
+      <div className="mt-4 text-muted">
+        {variant === "line" ? (
+          <LineChart data={series.data} />
+        ) : (
+          <BarChart data={series.data} />
+        )}
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl transition-all hover:bg-white/[0.04] hover:border-white/20">
-        <div className="mb-6 flex items-center justify-between">
-          <div>
-            <h3 className="text-base font-semibold text-white">Appointments</h3>
-            <p className="text-sm text-zinc-400">Booked viewings over the last 30 days</p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-          </div>
+      <p className="tabular mt-2 text-xs text-muted">
+        {t("Total sur 30 jours", "المجموع خلال 30 يومًا")} :{" "}
+        <bdi dir="ltr" className="font-semibold text-fg">
+          {summary.total}
+        </bdi>
+        {summary.peak > 0 && summary.peakIndex >= 0 ? (
+          <>
+            {" · "}
+            {t("Pic", "الذروة")} : <bdi dir="ltr">{summary.peak}</bdi> (
+            {formatDateShort(dates[summary.peakIndex], locale)})
+          </>
+        ) : null}
+      </p>
+
+      <button
+        type="button"
+        onClick={() => setShowData((value) => !value)}
+        aria-expanded={showData}
+        aria-controls={`data-${variant}`}
+        className="mt-3 inline-flex min-h-10 items-center text-xs font-semibold text-zellige-dark underline underline-offset-4"
+      >
+        {showData
+          ? t("Masquer les données", "إخفاء البيانات")
+          : t("Afficher les données", "عرض البيانات")}
+      </button>
+
+      {showData ? (
+        <div
+          id={`data-${variant}`}
+          className="mt-2 max-h-56 overflow-y-auto rounded-sm border border-line"
+        >
+          <table className="w-full text-xs">
+            <caption className="sr-only">
+              {series.title} — {t("données par jour", "البيانات حسب اليوم")}
+            </caption>
+            <thead className="sticky top-0 bg-subtle">
+              <tr>
+                <th scope="col" className="px-3 py-2 text-start font-semibold text-muted">
+                  {t("Date", "التاريخ")}
+                </th>
+                <th scope="col" className="px-3 py-2 text-end font-semibold text-muted">
+                  {t("Nombre", "العدد")}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {series.data.map((value, index) => (
+                <tr key={index} className="border-t border-line">
+                  <td className="px-3 py-1.5 text-fg">
+                    {formatDateShort(dates[index], locale)}
+                  </td>
+                  <td className="tabular px-3 py-1.5 text-end text-fg">
+                    <bdi dir="ltr">{value}</bdi>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        <BarChart data={appointmentData} />
-      </div>
+      ) : null}
+    </figure>
+  );
+}
+
+export function ChartsGrid({ primary, secondary }: ChartsGridProps) {
+  return (
+    <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+      <ChartCard series={primary} variant="line" />
+      <ChartCard series={secondary} variant="bar" />
     </div>
   );
 }

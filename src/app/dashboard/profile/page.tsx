@@ -1,136 +1,278 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useCallback, useEffect, useState } from "react";
+import { PageHeader } from "@/components/ui/page-header";
+import { Avatar } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { profileSchema, ProfileInput } from "@/lib/validations";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/components/providers/toast-provider";
+import { useLocale } from "@/components/providers/locale-provider";
+import { isAllowedImageUrl } from "@/lib/images";
+import { roleMeta } from "@/lib/labels";
 import type { SessionUser } from "@/types";
-import { CheckCircle2, AlertCircle } from "lucide-react";
+
+interface FieldErrors {
+  name?: string;
+  phone?: string;
+  avatar?: string;
+}
 
 export default function ProfilePage() {
+  const { t } = useLocale();
+  const { showToast } = useToast();
   const [user, setUser] = useState<SessionUser | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [avatar, setAvatar] = useState("");
+  const [email, setEmail] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [saving, setSaving] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors }
-  } = useForm<ProfileInput>({
-    resolver: zodResolver(profileSchema)
-  });
+  const load = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const sessionRes = await fetch("/api/auth/session");
+      const session = sessionRes.ok ? await sessionRes.json().catch(() => null) : null;
+      if (!session?.user?.id) throw new Error("No session");
+      const profileRes = await fetch(`/api/users/${session.user.id}`);
+      if (!profileRes.ok) throw new Error("Profile failed");
+      const profile = await profileRes.json();
+      setUser(session.user as SessionUser);
+      setName(profile.name ?? "");
+      setPhone(profile.phone ?? "");
+      setAvatar(profile.avatar ?? "");
+      setEmail(profile.email ?? session.user.email ?? "");
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    fetch("/api/auth/session")
-      .then((r) => r.json())
-      .then(async (s) => {
-        if (!s?.user) return;
-        setUser(s.user as SessionUser);
-        // Load the full profile (phone is not stored in the JWT).
-        const profileRes = await fetch(`/api/users/${s.user.id}`);
-        const profile = profileRes.ok ? await profileRes.json() : s.user;
-        reset({
-          name: profile.name || s.user.name,
-          phone: profile.phone || "",
-          avatar: profile.avatar || ""
-        });
-      })
-      .catch(() => undefined);
-  }, [reset]);
+    void load();
+  }, [load]);
 
-  const onSubmit = async (data: ProfileInput) => {
-    if (!user) return;
-    setLoading(true);
-    setError(null);
-    setSuccess(null);
-    const res = await fetch(`/api/users/${user.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data)
-    });
-    setLoading(false);
-    if (!res.ok) {
-      const json = await res.json();
-      setError(json.error || "Update failed");
-      return;
+  const validate = (): boolean => {
+    const next: FieldErrors = {};
+    if (name.trim().length < 2) {
+      next.name = t(
+        "Le nom doit contenir au moins 2 caractères.",
+        "يجب أن يحتوي الاسم على حرفين على الأقل."
+      );
     }
-    setSuccess("Profile updated successfully");
-    setTimeout(() => setSuccess(null), 2500);
+    if (phone.trim().length > 30) {
+      next.phone = t(
+        "Le numéro de téléphone ne doit pas dépasser 30 caractères.",
+        "يجب ألا يتجاوز رقم الهاتف 30 حرفًا."
+      );
+    }
+    if (avatar.trim() && !isAllowedImageUrl(avatar)) {
+      next.avatar = t(
+        "Utilisez un chemin local (/…) ou une URL https://images.unsplash.com.",
+        "استخدم مسارًا محليًا (/…) أو رابط https://images.unsplash.com."
+      );
+    }
+    setErrors(next);
+    return Object.keys(next).length === 0;
   };
 
+  const onSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!user || saving) return;
+    setSaved(false);
+    setSubmitError(null);
+    if (!validate()) return;
+    setSaving(true);
+    try {
+      const res = await fetch(`/api/users/${user.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: phone.trim(),
+          avatar: avatar.trim()
+        })
+      });
+      if (!res.ok) {
+        setSubmitError(
+          res.status === 400
+            ? t(
+                "Certaines informations sont invalides. Vérifiez les champs puis réessayez.",
+                "بعض المعلومات غير صالحة. تحقق من الحقول ثم حاول مرة أخرى."
+              )
+            : t(
+                "L'enregistrement a échoué. Réessayez dans quelques instants.",
+                "تعذّر الحفظ. أعد المحاولة بعد قليل."
+              )
+        );
+        return;
+      }
+      const updated = await res.json().catch(() => null);
+      if (updated?.name) {
+        setUser((current) =>
+          current
+            ? { ...current, name: updated.name, avatar: updated.avatar ?? current.avatar }
+            : current
+        );
+      }
+      setSaved(true);
+      showToast(t("Profil mis à jour.", "تم تحديث الملف الشخصي."), "success");
+    } catch {
+      setSubmitError(
+        t(
+          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
+          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
+        )
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const previewSrc = avatar.trim() && isAllowedImageUrl(avatar) ? avatar.trim() : null;
+  const role = user ? roleMeta(user.role) : null;
+
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
-      <div>
-        <h1 className="font-display text-2xl font-medium tracking-tight text-white">
-          Profile Settings
-        </h1>
-        <p className="mt-1 text-sm text-zinc-400">
-          Manage your account information and preferences.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow={t("Mon espace", "مساحتي")}
+        title={t("Mon profil", "ملفي الشخصي")}
+        description={t(
+          "Gérez les informations affichées sur votre compte.",
+          "أدر المعلومات المعروضة في حسابك."
+        )}
+      />
 
-      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl md:p-8">
-        <div className="mb-8 flex items-center gap-5 border-b border-white/10 pb-8">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 text-2xl font-bold text-white shadow-lg shadow-brand-500/20">
-            {user?.name?.[0]?.toUpperCase() || "U"}
-          </div>
-          <div>
-            <h2 className="text-lg font-semibold text-white">
-              {user?.name}
-            </h2>
-            <p className="text-sm text-zinc-400">{user?.email}</p>
-            <span className="mt-2 inline-flex items-center rounded-full bg-brand-500/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-brand-400">
-              {user?.role}
-            </span>
-          </div>
+      {loading ? (
+        <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]" aria-busy="true">
+          <span className="sr-only">{t("Chargement du profil…", "جارٍ تحميل الملف الشخصي…")}</span>
+          <Skeleton className="h-64 w-full" />
+          <Skeleton className="h-96 w-full" />
         </div>
-
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-          <div className="grid gap-6 md:grid-cols-2">
-            <Input
-              label="Full Name"
-              error={errors.name?.message}
-              {...register("name")}
-            />
-            <Input
-              label="Phone Number"
-              placeholder="+1 (555) 123-4567"
-              error={errors.phone?.message}
-              {...register("phone")}
-            />
-          </div>
-
-          <Input
-            label="Avatar URL"
-            placeholder="https://example.com/avatar.jpg"
-            error={errors.avatar?.message}
-            {...register("avatar")}
-          />
-
-          {success && (
-            <div className="flex items-center gap-2 rounded-xl bg-emerald-500/10 p-4 text-sm font-medium text-emerald-400">
-              <CheckCircle2 className="h-5 w-5" />
-              {success}
-            </div>
-          )}
-          {error && (
-            <div className="flex items-center gap-2 rounded-xl bg-red-500/10 p-4 text-sm font-medium text-red-400">
-              <AlertCircle className="h-5 w-5" />
-              {error}
-            </div>
-          )}
-
-          <div className="flex justify-end pt-4">
-            <Button type="submit" loading={loading} className="px-6">
-              Save Changes
+      ) : loadError || !user ? (
+        <Alert
+          variant="error"
+          title={t("Impossible de charger votre profil.", "تعذّر تحميل ملفك الشخصي.")}
+          action={
+            <Button variant="secondary" size="sm" onClick={() => void load()}>
+              {t("Réessayer", "إعادة المحاولة")}
             </Button>
-          </div>
-        </form>
-      </div>
+          }
+        >
+          {t(
+            "Vérifiez votre connexion, ou reconnectez-vous si le problème persiste.",
+            "تحقق من اتصالك، أو أعد تسجيل الدخول إذا استمرت المشكلة."
+          )}
+        </Alert>
+      ) : (
+        <div className="grid items-start gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
+          <section aria-label={t("Aperçu du profil", "معاينة الملف الشخصي")} className="surface-panel p-5">
+            <div className="flex flex-col items-center text-center">
+              <Avatar name={name || user.name} src={previewSrc} size={80} />
+              <p className="mt-3 text-lg font-semibold text-fg">{name || user.name}</p>
+              <p className="mt-0.5 max-w-full break-all text-sm text-muted">{email}</p>
+              {role ? (
+                <div className="mt-2">
+                  <Badge tone={role.tone}>{t(role.fr, role.ar)}</Badge>
+                </div>
+              ) : null}
+            </div>
+            <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-muted">
+              {t(
+                "Votre adresse e-mail sert à vous connecter et ne peut pas être modifiée ici.",
+                "بريدك الإلكتروني يُستخدم لتسجيل الدخول ولا يمكن تعديله هنا."
+              )}
+            </p>
+          </section>
+
+          <section aria-label={t("Informations du compte", "معلومات الحساب")} className="surface-panel p-5 sm:p-6">
+            <form onSubmit={onSubmit} className="space-y-5" noValidate>
+              <Input
+                label={t("Nom complet", "الاسم الكامل")}
+                autoComplete="name"
+                value={name}
+                onChange={(event) => {
+                  setName(event.target.value);
+                  if (errors.name) setErrors((e) => ({ ...e, name: undefined }));
+                  if (saved) setSaved(false);
+                }}
+                error={errors.name}
+                helper={t("Affiché sur vos annonces et dans la messagerie.", "يظهر في إعلاناتك وفي الرسائل.")}
+                required
+              />
+              <Input
+                label={t("Téléphone", "الهاتف")}
+                type="tel"
+                dir="ltr"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="+212 6 00 00 00 00"
+                value={phone}
+                onChange={(event) => {
+                  setPhone(event.target.value);
+                  if (errors.phone) setErrors((e) => ({ ...e, phone: undefined }));
+                  if (saved) setSaved(false);
+                }}
+                error={errors.phone}
+                helper={t(
+                  "Visible par les utilisateurs lorsque vous êtes agent (facultatif).",
+                  "يظهر للمستخدمين عندما تكون وكيلًا (اختياري)."
+                )}
+              />
+              <Input
+                label={t("Adresse e-mail", "البريد الإلكتروني")}
+                type="email"
+                value={email}
+                disabled
+                readOnly
+                helper={t("Non modifiable depuis cette page.", "غير قابل للتعديل من هذه الصفحة.")}
+              />
+              <div>
+                <Input
+                  label={t("URL de l'avatar (facultatif)", "رابط الصورة الشخصية (اختياري)")}
+                  placeholder="https://images.unsplash.com/…"
+                  value={avatar}
+                  onChange={(event) => {
+                    setAvatar(event.target.value);
+                    if (errors.avatar) setErrors((e) => ({ ...e, avatar: undefined }));
+                    if (saved) setSaved(false);
+                  }}
+                  error={errors.avatar}
+                  helper={t(
+                    "Chemin local (/…) ou URL https://images.unsplash.com uniquement.",
+                    "مسار محلي (/…) أو رابط https://images.unsplash.com فقط."
+                  )}
+                />
+              </div>
+
+              {submitError ? <Alert variant="error">{submitError}</Alert> : null}
+              {saved ? (
+                <Alert variant="success">
+                  {t(
+                    "Profil enregistré. Si votre nom ou votre photo ne s'affiche pas encore dans l'en-tête, reconnectez-vous pour actualiser la session.",
+                    "تم حفظ الملف الشخصي. إذا لم يظهر اسمك أو صورتك بعد في الأعلى، أعد تسجيل الدخول لتحديث الجلسة."
+                  )}
+                </Alert>
+              ) : null}
+
+              <div className="flex flex-col-reverse gap-2 border-t border-line pt-5 sm:flex-row sm:justify-end">
+                <Button type="submit" loading={saving} className="sm:min-w-44">
+                  {t("Enregistrer les modifications", "حفظ التعديلات")}
+                </Button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

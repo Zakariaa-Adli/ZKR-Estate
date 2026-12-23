@@ -1,113 +1,145 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
-import { Bed, Bath, Maximize, MapPin, Heart } from "lucide-react";
+import Link from "next/link";
+import { Bath, BedDouble, Building2, MapPin, Ruler } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { formatPrice } from "@/lib/utils";
+import { Avatar } from "@/components/ui/avatar";
+import { FavoriteButton } from "@/components/property/favorite-button";
+import { useLocale } from "@/components/providers/locale-provider";
+import { formatPrice, formatSurface } from "@/lib/utils";
+import { propertyStatusMeta, propertyTypeLabel } from "@/lib/labels";
 import type { PropertyWithAgent } from "@/types";
 
 interface PropertyCardProps {
   property: PropertyWithAgent;
   isFavorite?: boolean;
+  isAuthenticated?: boolean;
+  priority?: boolean;
+  onFavoriteChange?: (propertyId: string, favorited: boolean) => void;
 }
 
-const statusMap: Record<
-  string,
-  { label: string; variant: "success" | "info" | "default" | "warning" }
-> = {
-  FOR_SALE: { label: "For Sale", variant: "success" },
-  FOR_RENT: { label: "For Rent", variant: "info" },
-  SOLD: { label: "Sold", variant: "default" },
-  RENTED: { label: "Rented", variant: "default" }
-};
-
-export function PropertyCard({ property, isFavorite }: PropertyCardProps) {
-  const status = statusMap[property.status] || statusMap.FOR_SALE;
-
-  const image =
-    property.images[0] ||
-    "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80";
+export function PropertyCard({
+  property,
+  isFavorite = false,
+  isAuthenticated = false,
+  priority = false,
+  onFavoriteChange
+}: PropertyCardProps) {
+  const { locale, t } = useLocale();
+  const status = propertyStatusMeta(property.status);
+  const statusLabel = t(status.fr, status.ar);
+  const cover = property.images?.find(Boolean);
+  const title = property.title;
 
   return (
-    <Link
-      href={`/properties/${property.id}`}
-      className="group block overflow-hidden rounded-[1.6rem] border border-slate-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(15,23,42,0.14)] dark:border-slate-700 dark:bg-slate-900 dark:shadow-[0_10px_24px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_24px_60px_rgba(0,0,0,0.36)]"
-    >
-      <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800">
-        <Image
-          src={image}
-          alt={property.title}
-          fill
-          className="object-cover transition-transform duration-700 will-change-transform group-hover:scale-110"
-          sizes="(max-width:768px) 100vw, 33vw"
-        />
+    <article className="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface transition-colors duration-fast hover:border-control">
+      <div className="relative aspect-[4/3] overflow-hidden bg-subtle">
+        {cover ? (
+          <Link
+            href={`/properties/${property.id}`}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="absolute inset-0 block"
+          >
+            <Image
+              src={cover}
+              alt=""
+              fill
+              priority={priority}
+              sizes="(max-width: 479px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 50vw, 400px"
+              className="object-cover transition-transform duration-media ease-standard group-hover:scale-[1.03] motion-safe-transform"
+            />
+          </Link>
+        ) : (
+          <Link
+            href={`/properties/${property.id}`}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted"
+          >
+            <Building2 className="h-8 w-8" aria-hidden="true" />
+            <span className="text-xs">{t("Photos indisponibles", "الصور غير متوفرة")}</span>
+          </Link>
+        )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/28 via-transparent to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
-
-        <div className="absolute left-3 top-3 flex gap-2">
-          <div className="rounded-full border border-white/14 bg-white/12 px-0.5 py-0.5 shadow-[0_10px_20px_rgba(0,0,0,0.18)] backdrop-blur-xl">
-            <Badge variant={status.variant}>{status.label}</Badge>
-          </div>
-
-          {property.featured && (
-            <div className="rounded-full border border-white/14 bg-white/12 px-0.5 py-0.5 shadow-[0_10px_20px_rgba(0,0,0,0.18)] backdrop-blur-xl">
-              <Badge variant="warning">Featured</Badge>
-            </div>
-          )}
+        <div className="pointer-events-none absolute start-3 top-3 z-10 flex flex-wrap gap-1.5">
+          <Badge tone={status.tone} className="shadow-xs">
+            {statusLabel}
+          </Badge>
+          {property.featured ? (
+            <Badge tone="feature" className="shadow-xs">
+              {t("Coup de cœur", "مختار")}
+            </Badge>
+          ) : null}
         </div>
 
-        {typeof isFavorite === "boolean" && (
-          <div className="absolute right-3 top-3">
-            <button
-              type="button"
-              className={
-                "flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/80 shadow-[0_10px_24px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-all duration-300 group-hover:scale-105 " +
-                (isFavorite
-                  ? "text-red-500"
-                  : "text-slate-400 dark:text-slate-200")
-              }
-            >
-              <Heart
-                className="h-4 w-4 transition-transform duration-300 group-hover:scale-110"
-                fill={isFavorite ? "currentColor" : "none"}
-              />
-            </button>
-          </div>
-        )}
+        <div className="absolute end-3 top-3 z-10">
+          <FavoriteButton
+            propertyId={property.id}
+            propertyTitle={title}
+            initialFavorite={isFavorite}
+            isAuthenticated={isAuthenticated}
+            onFavoriteChange={onFavoriteChange}
+          />
+        </div>
       </div>
 
-      <div className="bg-white p-5 dark:bg-slate-900">
-        <div className="mb-2 flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-          <MapPin className="h-3.5 w-3.5" />
-          {property.city}
-        </div>
-
-        <h3 className="mb-2 line-clamp-1 text-base font-semibold tracking-tight text-slate-900 transition-colors group-hover:text-brand-600 dark:text-white">
-          {property.title}
-        </h3>
-
-        <p className="mb-4 text-xl font-bold leading-none text-brand-600 dark:text-brand-400">
-          {formatPrice(property.price, property.status)}
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <p className="flex items-center gap-1.5 text-xs font-medium text-muted">
+          <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">
+            {property.city} · {propertyTypeLabel(property.type, t)}
+          </span>
         </p>
 
-        <div className="flex items-center gap-4 border-t border-slate-100 pt-3 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300">
-          <span className="flex items-center gap-1.5">
-            <Bed className="h-3.5 w-3.5" />
-            {property.bedrooms} beds
-          </span>
+        <h3 className="mt-1.5 font-display text-[1.125rem] font-medium leading-snug text-fg">
+          <Link
+            href={`/properties/${property.id}`}
+            className="line-clamp-2 rounded-xs underline-offset-4 hover:underline"
+          >
+            {title}
+          </Link>
+        </h3>
 
-          <span className="flex items-center gap-1.5">
-            <Bath className="h-3.5 w-3.5" />
-            {property.bathrooms} baths
-          </span>
+        <p className="tabular mt-2 text-[1.375rem] font-semibold leading-7 text-terra-deep dark:text-terra">
+          <bdi dir="ltr">{formatPrice(property.price, property.status, locale)}</bdi>
+        </p>
 
-          <span className="flex items-center gap-1.5">
-            <Maximize className="h-3.5 w-3.5" />
-            {property.area} m²
-          </span>
+        <div className="mt-auto pt-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-xs text-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <BedDouble className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {property.bedrooms} {t("ch.", "غرف")}
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Bath className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {property.bathrooms} {t("sdb", "حمام")}
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Ruler className="h-4 w-4" aria-hidden="true" />
+              <bdi dir="ltr">{formatSurface(property.area)}</bdi>
+            </span>
+          </div>
+
+          {property.agent?.name ? (
+            <div className="mt-3 flex items-center gap-2">
+              <Avatar
+                name={property.agent.name}
+                src={property.agent.avatar}
+                size={24}
+              />
+              <span className="min-w-0 truncate text-xs text-muted">
+                {property.agent.name}
+              </span>
+            </div>
+          ) : null}
         </div>
       </div>
-    </Link>
+    </article>
   );
 }

@@ -1,20 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useLocale } from "@/components/providers/locale-provider";
 import { registerSchema, RegisterInput } from "@/lib/validations";
 
 export default function RegisterPage() {
+  const { t } = useLocale();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [confirmError, setConfirmError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -25,20 +31,49 @@ export default function RegisterPage() {
   });
 
   const onSubmit = async (data: RegisterInput) => {
-    setLoading(true);
+    if (data.password !== confirmPassword) {
+      setConfirmError(
+        t("Les mots de passe ne correspondent pas.", "كلمتا المرور غير متطابقتين.")
+      );
+      return;
+    }
+    setConfirmError(null);
     setError(null);
+    setLoading(true);
     try {
       const res = await fetch("/api/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(json.error || "Registration failed");
+        if (res.status === 409) {
+          setError(
+            t(
+              "Un compte existe déjà avec cette adresse e-mail.",
+              "يوجد حساب بالفعل بهذا البريد الإلكتروني."
+            )
+          );
+        } else if (res.status === 429) {
+          setError(
+            t(
+              "Trop de tentatives d'inscription. Réessayez dans quelques minutes.",
+              "محاولات تسجيل كثيرة. حاول مرة أخرى بعد بضع دقائق."
+            )
+          );
+        } else {
+          setError(
+            t(
+              "L'inscription n'a pas pu aboutir. Vérifiez les informations saisies.",
+              "تعذّر إتمام التسجيل. تحقق من المعلومات المُدخلة."
+            )
+          );
+        }
         setLoading(false);
         return;
       }
+
       const signInRes = await signIn("credentials", {
         email: data.email,
         password: data.password,
@@ -46,70 +81,139 @@ export default function RegisterPage() {
       });
       setLoading(false);
       if (signInRes?.error) {
-        setError("Account created but sign-in failed. Please log in.");
-        router.push("/login");
+        setError(
+          t(
+            "Compte créé, mais la connexion automatique a échoué. Connectez-vous manuellement.",
+            "تم إنشاء الحساب، لكن تسجيل الدخول التلقائي فشل. سجّل الدخول يدويًا."
+          )
+        );
         return;
       }
       router.push("/dashboard");
       router.refresh();
     } catch {
-      setError("Network error");
+      setError(
+        t(
+          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
+          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
+        )
+      );
       setLoading(false);
     }
   };
 
   return (
-    <div className="w-full max-w-md px-4">
-      <div className="mb-6 text-center">
-        <Link href="/" className="mb-4 inline-flex items-center gap-2">
-          <div className="relative h-10 w-10 overflow-hidden rounded-lg shadow-md">
-            <Image src="/logo/zkr.jpg" alt="ZKR Estate" fill className="object-cover" sizes="40px" priority />
-          </div>
-          <span className="text-xl font-bold text-slate-900 dark:text-white">ZKR Estate</span>
-        </Link>
-        <h1 className="mt-4 font-display text-3xl font-medium text-slate-900 dark:text-white">Create account</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Join ZKR Estate and start exploring
-        </p>
-      </div>
+    <div>
+      <p className="text-sm font-semibold text-zellige-dark">
+        {t("Créer un compte", "إنشاء حساب")}
+      </p>
+      <h1 className="mt-2 font-display text-[2rem] font-medium leading-tight tracking-[-0.015em] text-fg">
+        {t("Rejoignez", "انضم إلى")}{" "}
+        <span dir="ltr" className="inline-block whitespace-nowrap">
+          ZKR Estate
+        </span>
+      </h1>
+      <p className="mt-2 text-sm leading-relaxed text-muted">
+        {t(
+          "Un compte gratuit pour enregistrer vos favoris et demander des visites.",
+          "حساب مجاني لحفظ مفضلتك وطلب الزيارات."
+        )}
+      </p>
 
-      <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:border-slate-700/70 dark:bg-slate-800/60">
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <div className="surface-panel mt-6 p-5 sm:p-6">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <Input
-            label="Full name"
-            placeholder="John Doe"
-            error={errors.name?.message}
+            label={t("Nom complet", "الاسم الكامل")}
+            autoComplete="name"
+            placeholder={t("Prénom et nom", "الاسم الشخصي والعائلي")}
+            error={
+              errors.name
+                ? t("Le nom doit contenir au moins 2 caractères.", "يجب أن يحتوي الاسم على حرفين على الأقل.")
+                : undefined
+            }
+            required
             {...register("name")}
           />
           <Input
-            label="Email"
+            label={t("Adresse e-mail", "البريد الإلكتروني")}
             type="email"
-            placeholder="you@example.com"
-            error={errors.email?.message}
+            inputMode="email"
+            autoComplete="email"
+            placeholder="vous@exemple.ma"
+            error={
+              errors.email
+                ? t("Saisissez une adresse e-mail valide.", "أدخل بريدًا إلكترونيًا صحيحًا.")
+                : undefined
+            }
+            required
             {...register("email")}
           />
           <Input
-            label="Password"
-            type="password"
-            placeholder="At least 6 characters"
-            error={errors.password?.message}
+            label={t("Mot de passe", "كلمة المرور")}
+            type={showPassword ? "text" : "password"}
+            autoComplete="new-password"
+            placeholder={t("6 caractères minimum", "6 أحرف على الأقل")}
+            helper={
+              !errors.password
+                ? t("Au moins 6 caractères.", "6 أحرف على الأقل.")
+                : undefined
+            }
+            error={
+              errors.password
+                ? t("Le mot de passe doit contenir au moins 6 caractères.", "يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل.")
+                : undefined
+            }
+            required
+            trailing={
+              <button
+                type="button"
+                onClick={() => setShowPassword((value) => !value)}
+                aria-label={
+                  showPassword
+                    ? t("Masquer le mot de passe", "إخفاء كلمة المرور")
+                    : t("Afficher le mot de passe", "إظهار كلمة المرور")
+                }
+                aria-pressed={showPassword}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xs text-muted hover:bg-subtle hover:text-fg"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-[18px] w-[18px]" aria-hidden="true" />
+                ) : (
+                  <Eye className="h-[18px] w-[18px]" aria-hidden="true" />
+                )}
+              </button>
+            }
             {...register("password")}
           />
-          {error && (
-            <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-400">
-              {error}
-            </div>
-          )}
-          <Button type="submit" className="w-full" loading={loading}>
-            Create account
+          <Input
+            label={t("Confirmer le mot de passe", "تأكيد كلمة المرور")}
+            type={showPassword ? "text" : "password"}
+            autoComplete="new-password"
+            placeholder="••••••••"
+            value={confirmPassword}
+            onChange={(event) => {
+              setConfirmPassword(event.target.value);
+              if (confirmError) setConfirmError(null);
+            }}
+            error={confirmError ?? undefined}
+            required
+          />
+          {error ? <Alert variant="error">{error}</Alert> : null}
+          <Button type="submit" className="w-full" size="lg" loading={loading}>
+            {loading
+              ? t("Création du compte…", "جارٍ إنشاء الحساب…")
+              : t("Créer mon compte", "إنشاء حسابي")}
           </Button>
         </form>
       </div>
 
-      <p className="mt-4 text-center text-sm text-slate-600 dark:text-slate-400">
-        Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
-          Sign in
+      <p className="mt-5 text-center text-sm text-muted">
+        {t("Déjà un compte ?", "لديك حساب بالفعل؟")}{" "}
+        <Link
+          href="/login"
+          className="inline-flex min-h-10 items-center font-semibold text-zellige-dark underline-offset-4 hover:underline"
+        >
+          {t("Se connecter", "تسجيل الدخول")}
         </Link>
       </p>
     </div>

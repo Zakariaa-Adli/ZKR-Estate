@@ -1,24 +1,46 @@
+import { Building2, TrendingUp, Users } from "lucide-react";
 import prisma from "@/lib/prisma";
+import { auth } from "@/lib/auth";
+import { getTranslator } from "@/lib/i18n-server";
+import { PageHeader } from "@/components/ui/page-header";
+import { StatCard } from "@/components/dashboard/stat-card";
 import { ChartsGrid } from "@/components/dashboard/charts-grid";
-import { BarChart3, TrendingUp, Home, Users } from "lucide-react";
+import { propertyStatusLabel } from "@/lib/labels";
 
-function generateChartData(records: { createdAt: Date }[], days: number = 30) {
-  const data = Array(days).fill(0);
-  const now = new Date();
-  records.forEach((r) => {
-    const diff = Math.floor((now.getTime() - new Date(r.createdAt).getTime()) / (1000 * 60 * 60 * 24));
-    if (diff >= 0 && diff < days) data[days - 1 - diff]++;
+function getThirtyDaysAgo() {
+  return new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+}
+
+function dailySeries(records: { createdAt: Date }[], days = 30) {
+  const data = Array<number>(days).fill(0);
+  const now = Date.now();
+  records.forEach((record) => {
+    const diff = Math.floor(
+      (now - new Date(record.createdAt).getTime()) / (1000 * 60 * 60 * 24)
+    );
+    if (diff >= 0 && diff < days) data[days - 1 - diff] += 1;
   });
   return data;
 }
 
+const statusBarColors: Record<string, string> = {
+  FOR_SALE: "#0E766E",
+  FOR_RENT: "#B54E24",
+  SOLD: "#56615E",
+  RENTED: "#8A9794"
+};
+
 export default async function AdminAnalyticsPage() {
-  const thirtyDaysAgo = new Date();
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+  await auth();
+  const { t } = await getTranslator();
+
+  const thirtyDaysAgo = getThirtyDaysAgo();
 
   const [
     newProperties,
     newUsers,
+    newMessages,
+    newAppointments,
     propertiesByStatus,
     propertiesByCity,
     totalUsers,
@@ -32,112 +54,163 @@ export default async function AdminAnalyticsPage() {
       where: { createdAt: { gte: thirtyDaysAgo } },
       select: { createdAt: true }
     }),
-    prisma.property.groupBy({ by: ["status"], _count: { _all: true } }),
-    prisma.property.groupBy({ by: ["city"], _count: { _all: true }, orderBy: { _count: { city: "desc" } }, take: 5 }),
+    prisma.message.findMany({
+      where: { createdAt: { gte: thirtyDaysAgo } },
+      select: { createdAt: true }
+    }),
+    prisma.appointment.findMany({
+      where: { createdAt: { gte: thirtyDaysAgo } },
+      select: { createdAt: true }
+    }),
+    prisma.property.groupBy({
+      by: ["status"],
+      _count: { _all: true }
+    }),
+    prisma.property.groupBy({
+      by: ["city"],
+      _count: { _all: true },
+      orderBy: { _count: { city: "desc" } },
+      take: 5
+    }),
     prisma.user.count(),
     prisma.property.count()
   ]);
 
-  const statusColors: Record<string, string> = {
-    FOR_SALE: "bg-emerald-500",
-    FOR_RENT: "bg-brand-500",
-    SOLD: "bg-zinc-500",
-    RENTED: "bg-indigo-500"
-  };
   const maxCity = Math.max(...propertiesByCity.map((c) => c._count._all), 1);
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-medium tracking-tight text-white">
-            Analytics
-          </h1>
-          <p className="mt-1 text-sm text-zinc-400">
-            Growth and distribution across the platform, last 30 days.
-          </p>
-        </div>
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400">
-          <BarChart3 className="h-6 w-6" />
-        </div>
-      </div>
+    <div className="space-y-6 md:space-y-8">
+      <PageHeader
+        eyebrow={t("Administration", "الإدارة")}
+        title={t("Analytique", "التحليلات")}
+        description={t(
+          "Croissance et répartition sur la plateforme, sur les 30 derniers jours.",
+          "النمو والتوزيع على المنصة خلال آخر 30 يومًا."
+        )}
+      />
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl">
-          <div className="flex items-center gap-2 text-sm text-zinc-400">
-            <TrendingUp className="h-4 w-4 text-emerald-400" /> New signups (30d)
-          </div>
-          <div className="mt-2 text-3xl font-bold text-white">{newUsers.length}</div>
-          <div className="mt-1 text-xs text-zinc-500">of {totalUsers} total users</div>
-        </div>
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl">
-          <div className="flex items-center gap-2 text-sm text-zinc-400">
-            <Home className="h-4 w-4 text-brand-400" /> New listings (30d)
-          </div>
-          <div className="mt-2 text-3xl font-bold text-white">{newProperties.length}</div>
-          <div className="mt-1 text-xs text-zinc-500">of {totalProperties} total properties</div>
-        </div>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          label={t("Nouveaux comptes (30 j)", "حسابات جديدة (30 يومًا)")}
+          value={newUsers.length}
+          icon={Users}
+          hint={t(`sur ${totalUsers} comptes au total`, `من أصل ${totalUsers} حسابًا`)}
+        />
+        <StatCard
+          label={t("Nouveaux biens (30 j)", "عقارات جديدة (30 يومًا)")}
+          value={newProperties.length}
+          icon={Building2}
+          hint={t(
+            `sur ${totalProperties} biens au total`,
+            `من أصل ${totalProperties} عقارًا`
+          )}
+        />
+        <StatCard
+          label={t("Messages (30 j)", "رسائل (30 يومًا)")}
+          value={newMessages.length}
+          icon={TrendingUp}
+        />
+        <StatCard
+          label={t("Rendez-vous (30 j)", "مواعيد (30 يومًا)")}
+          value={newAppointments.length}
+          icon={TrendingUp}
+        />
       </div>
 
       <ChartsGrid
-        propertyData={generateChartData(newProperties)}
-        appointmentData={generateChartData(newUsers)}
+        primary={{
+          title: t("Nouveaux biens", "عقارات جديدة"),
+          description: t(
+            "Annonces publiées par jour sur 30 jours.",
+            "الإعلانات المنشورة يوميًا خلال 30 يومًا."
+          ),
+          data: dailySeries(newProperties)
+        }}
+        secondary={{
+          title: t("Nouveaux comptes", "حسابات جديدة"),
+          description: t(
+            "Inscriptions par jour sur 30 jours.",
+            "التسجيلات يوميًا خلال 30 يومًا."
+          ),
+          data: dailySeries(newUsers)
+        }}
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl">
-          <h3 className="mb-4 text-base font-semibold text-white">Properties by status</h3>
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+        <section className="surface-panel p-5" aria-labelledby="analytics-status">
+          <h2 id="analytics-status" className="text-base font-semibold leading-6 text-fg">
+            {t("Biens par statut", "العقارات حسب الحالة")}
+          </h2>
           {propertiesByStatus.length === 0 ? (
-            <p className="text-sm text-zinc-400">No properties yet.</p>
+            <p className="mt-3 text-sm text-muted">
+              {t("Aucun bien publié pour le moment.", "لا توجد عقارات منشورة حاليًا.")}
+            </p>
           ) : (
-            <div className="space-y-3">
-              {propertiesByStatus.map((s) => {
-                const pct = totalProperties > 0 ? Math.round((s._count._all / totalProperties) * 100) : 0;
+            <ul className="mt-4 space-y-4">
+              {propertiesByStatus.map((row) => {
+                const count = row._count._all;
+                const pct =
+                  totalProperties > 0 ? Math.round((count / totalProperties) * 100) : 0;
                 return (
-                  <div key={s.status}>
-                    <div className="mb-1 flex items-center justify-between text-sm">
-                      <span className="text-zinc-300">{s.status.replace("_", " ")}</span>
-                      <span className="text-zinc-500">{s._count._all} ({pct}%)</span>
+                  <li key={row.status}>
+                    <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
+                      <span className="font-medium text-fg">
+                        {propertyStatusLabel(row.status, t)}
+                      </span>
+                      <span className="tabular text-xs text-muted">
+                        <bdi dir="ltr">
+                          {count} ({pct}%)
+                        </bdi>
+                      </span>
                     </div>
-                    <div className="h-2 overflow-hidden rounded-full bg-white/5">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-subtle" aria-hidden="true">
                       <div
-                        className={`h-full rounded-full ${statusColors[s.status] ?? "bg-zinc-500"}`}
-                        style={{ width: `${pct}%` }}
+                        className="h-full rounded-full"
+                        style={{
+                          width: `${pct}%`,
+                          backgroundColor: statusBarColors[row.status] ?? "#56615E"
+                        }}
                       />
                     </div>
-                  </div>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           )}
-        </div>
+        </section>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl">
-          <div className="mb-4 flex items-center gap-2">
-            <Users className="h-4 w-4 text-accent-400" />
-            <h3 className="text-base font-semibold text-white">Top cities by listings</h3>
-          </div>
+        <section className="surface-panel p-5" aria-labelledby="analytics-cities">
+          <h2 id="analytics-cities" className="text-base font-semibold leading-6 text-fg">
+            {t("Principales villes par nombre de biens", "أهم المدن حسب عدد العقارات")}
+          </h2>
           {propertiesByCity.length === 0 ? (
-            <p className="text-sm text-zinc-400">No properties yet.</p>
+            <p className="mt-3 text-sm text-muted">
+              {t("Aucun bien publié pour le moment.", "لا توجد عقارات منشورة حاليًا.")}
+            </p>
           ) : (
-            <div className="space-y-3">
-              {propertiesByCity.map((c) => (
-                <div key={c.city}>
-                  <div className="mb-1 flex items-center justify-between text-sm">
-                    <span className="text-zinc-300">{c.city}</span>
-                    <span className="text-zinc-500">{c._count._all}</span>
-                  </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-white/5">
-                    <div
-                      className="h-full rounded-full bg-accent-500"
-                      style={{ width: `${(c._count._all / maxCity) * 100}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ul className="mt-4 space-y-4">
+              {propertiesByCity.map((row) => {
+                const count = row._count._all;
+                return (
+                  <li key={row.city}>
+                    <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
+                      <span className="font-medium text-fg">{row.city}</span>
+                      <span className="tabular text-xs text-muted">
+                        <bdi dir="ltr">{count}</bdi>
+                      </span>
+                    </div>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-subtle" aria-hidden="true">
+                      <div
+                        className="h-full rounded-full bg-zellige"
+                        style={{ width: `${Math.round((count / maxCity) * 100)}%` }}
+                      />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           )}
-        </div>
+        </section>
       </div>
     </div>
   );

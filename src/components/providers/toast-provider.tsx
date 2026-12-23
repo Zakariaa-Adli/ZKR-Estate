@@ -18,47 +18,76 @@ interface ToastContextType {
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
-const variantStyles: Record<ToastVariant, { icon: typeof CheckCircle2; classes: string }> = {
-  success: { icon: CheckCircle2, classes: "border-emerald-500/20 text-emerald-400" },
-  error: { icon: XCircle, classes: "border-red-500/20 text-red-400" },
-  info: { icon: Info, classes: "border-brand-500/20 text-brand-400" }
+const variantStyles: Record<
+  ToastVariant,
+  { icon: typeof CheckCircle2; classes: string; iconClasses: string }
+> = {
+  success: {
+    icon: CheckCircle2,
+    classes: "border-success/30",
+    iconClasses: "text-success"
+  },
+  error: {
+    icon: XCircle,
+    classes: "border-danger/30",
+    iconClasses: "text-danger"
+  },
+  info: {
+    icon: Info,
+    classes: "border-zellige/30",
+    iconClasses: "text-zellige"
+  }
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
-  const showToast = useCallback((message: string, variant: ToastVariant = "info") => {
-    const id = Math.random().toString(36).slice(2);
-    setToasts((prev) => [...prev, { id, message, variant }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4000);
+  const dismiss = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  const dismiss = (id: string) => setToasts((prev) => prev.filter((t) => t.id !== id));
+  const showToast = useCallback(
+    (message: string, variant: ToastVariant = "info") => {
+      const id = Math.random().toString(36).slice(2, 10);
+      setToasts((prev) => [...prev.slice(-2), { id, message, variant }]);
+      window.setTimeout(
+        () => setToasts((prev) => prev.filter((t) => t.id !== id)),
+        variant === "error" ? 8000 : 5000
+      );
+    },
+    []
+  );
 
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="pointer-events-none fixed bottom-5 left-1/2 z-[100] flex w-full max-w-sm -translate-x-1/2 flex-col gap-2 px-4 sm:left-auto sm:right-5 sm:translate-x-0">
+      <div
+        aria-label="Notifications"
+        className="pointer-events-none fixed inset-x-4 top-4 z-[60] flex flex-col gap-2 sm:inset-x-auto sm:bottom-6 sm:end-6 sm:top-auto sm:w-full sm:max-w-sm"
+      >
         {toasts.map((toast) => {
-          const { icon: Icon, classes } = variantStyles[toast.variant];
+          const { icon: Icon, classes, iconClasses } = variantStyles[toast.variant];
           return (
             <div
               key={toast.id}
+              role={toast.variant === "error" ? "alert" : "status"}
               className={cn(
-                "pointer-events-auto flex items-start gap-3 rounded-xl border bg-[#111113]/95 p-4 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2 duration-300",
+                "pointer-events-auto flex items-start gap-3 rounded-md border bg-surface p-4 text-fg shadow-md",
                 classes
               )}
             >
-              <Icon className="mt-0.5 h-5 w-5 shrink-0" />
-              <p className="flex-1 text-sm font-medium text-white">{toast.message}</p>
+              <Icon
+                className={cn("mt-0.5 h-5 w-5 shrink-0", iconClasses)}
+                aria-hidden="true"
+              />
+              <p className="flex-1 text-sm font-medium leading-snug">{toast.message}</p>
               <button
+                type="button"
                 onClick={() => dismiss(toast.id)}
-                className="shrink-0 text-zinc-500 hover:text-white"
-                aria-label="Dismiss notification"
+                className="-m-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-muted hover:bg-subtle hover:text-fg"
+                aria-label="Fermer la notification"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           );
