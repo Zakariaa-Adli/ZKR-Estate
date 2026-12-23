@@ -2,8 +2,8 @@
 
 Date: 2026-12-23
 Branch: `m3/creative-redesign`
-Implementation commit: `12134fd` — `feat(m3): redesign auth around blurred hero and refine the editorial visual language`
-QA evidence and this report are committed in the following docs commit on the same branch.
+Implementation commit: `12134fd` — `feat(m3): redesign auth around blurred hero and refine the editorial visual language`.
+QA evidence and this report commit: `bbe3a75` — `docs(m3): add implementation, visual QA and remaining-issues reports with QA captures` (the hash-record note is the final docs commit on the same branch).
 
 ## 1. Initial Git state
 
@@ -251,6 +251,6 @@ files: `not-found.tsx`, `navbar.tsx`, `dashboard/messages/page.tsx`,
 ## 11. Commits and delivery
 
 - Implementation, skills and audit/direction docs: `12134fd`.
-- QA screenshots (`discovery/m3/qa/`) and final reports: the follow-up docs
-  commit on `m3/creative-redesign`; both commits are pushed to `origin` without
-  force. `main` remains at `c589c1c`.
+- QA screenshots (`discovery/m3/qa/`) and final reports: `bbe3a75`.
+- All commits are on `m3/creative-redesign` and pushed to `origin` without force.
+  `main` and `origin/main` remain at `c589c1c`.
