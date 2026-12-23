@@ -1,96 +1,94 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
+import { buttonStyles } from "@/components/ui/button";
 import { HeroSearch } from "@/components/search/hero-search";
 import { ZelligeStar } from "@/components/ui/section-header";
-import { ButtonLink } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import type { Translator } from "@/lib/i18n";
+import type { SessionUser } from "@/types";
 
 interface HeroProps {
   t: Translator;
-  isAuthenticated: boolean;
-  propertyCount: number | null;
-  cityCount: number | null;
+  user: SessionUser | null;
 }
 
-export function Hero({ t, isAuthenticated, propertyCount, cityCount }: HeroProps) {
+const listPropertyHref = (user: SessionUser | null) =>
+  user
+    ? "/dashboard/properties"
+    : `/login?callbackUrl=${encodeURIComponent("/dashboard/properties")}`;
+
+export function Hero({ t, user }: HeroProps) {
   return (
-    <section className="border-b border-line bg-page">
-      <div className="container-app grid items-center gap-8 py-10 md:py-14 lg:grid-cols-12 lg:gap-10 lg:py-16">
-        <div className="lg:col-span-6">
-          <p className="flex items-center gap-2 text-sm font-semibold text-zellige-dark">
-            <ZelligeStar />
+    <section
+      aria-labelledby="hero-heading"
+      className="relative isolate overflow-hidden bg-ink-atl"
+    >
+      <Image
+        src="/images/hero/background.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover object-[64%_58%] sm:object-[60%_55%]"
+      />
+      <div
+        aria-hidden="true"
+        className="-z-10 absolute inset-0 bg-[linear-gradient(180deg,rgba(13,31,34,0.62)_0%,rgba(13,31,34,0.54)_45%,rgba(13,31,34,0.86)_100%)]"
+      />
+
+      <div className="container-app pb-12 pt-14 sm:pb-14 sm:pt-16 md:pb-16 md:pt-20 lg:pb-20 lg:pt-24">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="flex items-center justify-center gap-2 text-[13px] font-semibold text-zellige-light sm:text-sm">
+            <ZelligeStar className="text-zellige-light" />
             {t("Immobilier au Maroc", "عقارات في المغرب")}
           </p>
-          <h1 className="mt-4 font-display text-[2.25rem] font-medium leading-[1.12] tracking-[-0.015em] text-fg sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06] lg:tracking-[-0.02em]">
-            {t(
-              "Trouvez le bien qui vous ressemble, au Maroc.",
-              "اعثر على العقار الذي يشبهك، في المغرب."
-            )}
+
+          <h1
+            id="hero-heading"
+            className="mt-5 font-display text-[2.25rem] font-medium leading-[1.1] tracking-[-0.015em] text-on-ink xs:text-[2.625rem] sm:text-[3.25rem] sm:leading-[1.05] lg:text-[4rem] xl:text-[4.5rem]"
+          >
+            <span className="block">
+              {t("Find a place you'll love to", "اعثر على مكان تحب")}
+            </span>
+            <span className="mt-1 block font-normal italic text-[#F2B594] rtl:not-italic">
+              {t("call home", "أن تسميه وطنًا")}
+            </span>
           </h1>
-          <p className="mt-4 max-w-prose text-base leading-relaxed text-muted md:text-[17px]">
+
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-on-ink/90 sm:mt-6 sm:text-[18px] lg:text-[19px]">
             {t(
-              "Appartements, villas et locaux à vendre ou à louer à Casablanca, Rabat, Marrakech, Tanger et Agadir. Contactez directement l'agent et demandez une visite.",
-              "شقق وفيلات ومحلات للبيع أو الكراء في الدار البيضاء والرباط ومراكش وطنجة وأكادير. تواصل مباشرة مع الوكيل واطلب زيارة."
+              "Discover thousands of properties for sale and rent. Connect directly with verified agents and book viewings in minutes.",
+              "اكتشف آلاف العقارات للبيع والكراء. تواصل مباشرة مع وكلاء موثوقين واحجز زياراتك في دقائق."
             )}
           </p>
 
-          {propertyCount !== null ? (
-            <p className="tabular mt-3 text-sm text-muted">
-              <bdi dir="ltr">{propertyCount}</bdi>{" "}
-              {propertyCount === 1
-                ? t("bien publié", "عقار منشور")
-                : t("biens publiés", "عقار منشور")}
-              {cityCount !== null && cityCount > 0 ? (
-                <>
-                  {" · "}
-                  <bdi dir="ltr">{cityCount}</bdi>{" "}
-                  {cityCount === 1 ? t("ville", "مدينة") : t("villes", "مدن")}
-                </>
-              ) : null}
-            </p>
-          ) : null}
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            <ButtonLink href="/properties" size="lg">
-              {t("Explorer les biens", "استكشاف العقارات")}
-              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            </ButtonLink>
-            {isAuthenticated ? (
-              <Link
-                href="/dashboard"
-                className="inline-flex min-h-12 items-center rounded-sm border border-control bg-surface px-6 text-[15px] font-semibold text-fg hover:bg-subtle"
-              >
-                {t("Mon tableau de bord", "لوحة التحكم")}
-              </Link>
-            ) : (
-              <Link
-                href="/register"
-                className="inline-flex min-h-12 items-center rounded-sm border border-control bg-surface px-6 text-[15px] font-semibold text-fg hover:bg-subtle"
-              >
-                {t("Créer un compte", "إنشاء حساب")}
-              </Link>
-            )}
-          </div>
-        </div>
-
-        <div className="lg:col-span-6">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-subtle">
-            <Image
-              src="/images/hero/background.jpg"
-              alt={t(
-                "Architecture résidentielle contemporaine au Maroc",
-                "عمارة سكنية معاصرة في المغرب"
+          <div className="mx-auto mt-7 flex w-full max-w-xs flex-col items-stretch gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
+            <Link
+              href="/properties"
+              className={buttonStyles(
+                "primary",
+                "lg",
+                "min-h-12 w-full px-6 sm:w-auto"
               )}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 600px"
-              className="object-cover"
-            />
+            >
+              {t("Browse properties", "تصفح العقارات")}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+            <Link
+              href={listPropertyHref(user)}
+              className={cn(
+                buttonStyles("secondary", "lg", "min-h-12 w-full px-6 sm:w-auto"),
+                "border-on-ink/55 bg-transparent text-on-ink hover:border-on-ink hover:bg-white/10 active:bg-white/15"
+              )}
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              {t("List your property", "اعرض عقارك")}
+            </Link>
           </div>
         </div>
 
-        <div className="lg:col-span-12">
+        <div className="mx-auto mt-9 max-w-5xl text-start sm:mt-11 lg:mt-12">
           <HeroSearch />
         </div>
       </div>

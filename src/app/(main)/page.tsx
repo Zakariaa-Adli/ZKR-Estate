@@ -20,20 +20,15 @@ export default async function HomePage() {
   const user = session?.user as SessionUser | undefined;
   const { t } = await getTranslator();
 
-  let propertyCount: number | null = null;
   let cities: { city: string; count: number }[] = [];
 
   try {
-    const [count, grouped] = await Promise.all([
-      prisma.property.count(),
-      prisma.property.groupBy({
-        by: ["city"],
-        _count: { _all: true },
-        orderBy: { _count: { city: "desc" } },
-        take: 8
-      })
-    ]);
-    propertyCount = count;
+    const grouped = await prisma.property.groupBy({
+      by: ["city"],
+      _count: { _all: true },
+      orderBy: { _count: { city: "desc" } },
+      take: 8
+    });
     cities = grouped.map((row) => ({ city: row.city, count: row._count._all }));
   } catch (error) {
     console.error("Failed to load homepage counts:", error);
@@ -73,12 +68,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero
-        t={t}
-        isAuthenticated={Boolean(user)}
-        propertyCount={propertyCount}
-        cityCount={cities.length > 0 ? cities.length : null}
-      />
+      <Hero t={t} user={user ?? null} />
 
       <FeaturedProperties />
 
