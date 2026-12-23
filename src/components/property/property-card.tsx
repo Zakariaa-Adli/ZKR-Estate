@@ -33,8 +33,8 @@ export function PropertyCard({
   const title = property.title;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface transition-colors duration-fast hover:border-control">
-      <div className="relative aspect-[4/3] overflow-hidden bg-subtle">
+    <article className="group flex h-full flex-col">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-subtle">
         {cover ? (
           <Link
             href={`/properties/${property.id}`}
@@ -85,7 +85,7 @@ export function PropertyCard({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="flex flex-1 flex-col pt-4">
         <p className="flex items-center gap-1.5 text-xs font-medium text-muted">
           <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate">
@@ -93,21 +93,21 @@ export function PropertyCard({
           </span>
         </p>
 
-        <h3 className="mt-1.5 font-display text-[1.125rem] font-medium leading-snug text-fg">
+        <h3 className="mt-1.5 font-display text-[1.25rem] font-medium leading-snug tracking-[-0.005em] text-fg sm:text-[1.3125rem]">
           <Link
             href={`/properties/${property.id}`}
-            className="line-clamp-2 rounded-xs underline-offset-4 hover:underline"
+            className="line-clamp-2 rounded-xs decoration-1 underline-offset-4 group-hover:underline"
           >
             {title}
           </Link>
         </h3>
 
-        <p className="tabular mt-2 text-[1.375rem] font-semibold leading-7 text-terra-deep dark:text-terra">
+        <p className="tabular mt-2 font-display text-[1.5rem] font-semibold leading-tight text-terra-deep dark:text-terra">
           <bdi dir="ltr">{formatPrice(property.price, property.status, locale)}</bdi>
         </p>
 
         <div className="mt-auto pt-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-xs text-muted">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-[13px] text-muted">
             <span className="inline-flex items-center gap-1.5">
               <BedDouble className="h-4 w-4" aria-hidden="true" />
               <span>

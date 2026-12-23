@@ -10,6 +10,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ZelligeStar } from "@/components/ui/section-header";
 import { useLocale } from "@/components/providers/locale-provider";
 import { loginSchema, LoginInput } from "@/lib/validations";
 
@@ -111,7 +112,7 @@ function LoginForm() {
                 : t("Afficher le mot de passe", "إظهار كلمة المرور")
             }
             aria-pressed={showPassword}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xs text-muted hover:bg-subtle hover:text-fg"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-muted transition-colors duration-fast hover:bg-subtle hover:text-fg"
           >
             {showPassword ? (
               <EyeOff className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -137,23 +138,21 @@ export default function LoginPage() {
 
   return (
     <div>
-      <p className="text-sm font-semibold text-zellige-dark">
+      <p className="flex items-center gap-2 text-xs font-semibold text-zellige dark:text-zellige-light">
+        <ZelligeStar className="h-3.5 w-3.5" />
         {t("Connexion", "تسجيل الدخول")}
       </p>
-      <h1 className="mt-2 font-display text-[2rem] font-medium leading-tight tracking-[-0.015em] text-fg">
-        {t("Bon retour sur", "مرحبًا بعودتك إلى")}{" "}
-        <span dir="ltr" className="inline-block whitespace-nowrap">
-          ZKR Estate
-        </span>
+      <h1 className="mt-2.5 font-display text-[1.5rem] font-medium leading-[1.08] tracking-[-0.015em] text-fg xs:mt-3 xs:text-[1.875rem] sm:text-[2.25rem]">
+        {t("Bon retour.", "مرحبًا بعودتك.")}
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         {t(
-          "Connectez-vous pour accéder à votre tableau de bord, vos favoris et vos rendez-vous.",
+          "Connectez-vous pour retrouver votre tableau de bord, vos favoris et vos rendez-vous.",
           "سجّل الدخول للوصول إلى لوحة التحكم ومفضلتك ومواعيدك."
         )}
       </p>
 
-      <div className="surface-panel mt-6 p-5 sm:p-6">
+      <div className="mt-6 border-t border-line pt-5">
         <Suspense
           fallback={
             <div className="space-y-4" aria-hidden="true">
@@ -167,11 +166,11 @@ export default function LoginPage() {
         </Suspense>
       </div>
 
-      <p className="mt-5 text-center text-sm text-muted">
+      <p className="mt-4 border-t border-line pt-3.5 text-center text-[13px] text-muted xs:mt-5 xs:pt-4 xs:text-sm">
         {t("Pas encore de compte ?", "ليس لديك حساب بعد؟")}{" "}
         <Link
           href="/register"
-          className="inline-flex min-h-10 items-center font-semibold text-zellige-dark underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center font-semibold text-zellige underline underline-offset-4 hover:text-fg dark:text-zellige-light"
         >
           {t("Créer un compte", "إنشاء حساب")}
         </Link>

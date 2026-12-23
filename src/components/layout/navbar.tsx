@@ -191,7 +191,7 @@ export function Navbar({ user }: NavbarProps) {
                     <div className="border-b border-line px-3 py-2">
                       <p className="truncate text-sm font-semibold">{user.name}</p>
                       <p className="truncate text-xs text-muted">{user.email}</p>
-                      <p className="mt-1 text-xs text-zellige-dark">
+                      <p className="mt-1 text-xs text-zellige dark:text-zellige-light">
                         {roleLabel(user.role, t)}
                       </p>
                     </div>

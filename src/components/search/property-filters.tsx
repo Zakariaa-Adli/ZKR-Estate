@@ -251,17 +251,16 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
   return (
     <>
       <aside aria-label={t("Filtres", "عوامل التصفية")} className="hidden lg:block">
-        <div className="surface-panel sticky top-24 p-5">
-          <div className="mb-4 flex items-center justify-between gap-2 border-b border-line pb-3">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-fg">
-              <SlidersHorizontal className="h-4 w-4 text-muted" aria-hidden="true" />
+        <div className="sticky top-24 border-t-2 border-fg/80 pt-4">
+          <div className="mb-5 flex items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 font-display text-[1.375rem] font-medium leading-snug text-fg">
               {t("Filtres", "عوامل التصفية")}
             </h2>
             {activeCount > 0 ? (
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-sm px-2 text-xs font-semibold text-zellige-dark hover:bg-subtle"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-sm px-2 text-xs font-semibold text-zellige hover:bg-subtle dark:text-zellige-light"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("Réinitialiser", "إعادة تعيين")}

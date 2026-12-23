@@ -207,7 +207,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
   return (
     <div className="section min-h-screen bg-page">
       <div className="container-app">
-        <nav aria-label={t("Fil d'Ariane", "مسار التنقل")} className="mb-4">
+        <nav aria-label={t("Fil d'Ariane", "مسار التنقل")} className="mb-5">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
             <li>
               <Link
@@ -226,14 +226,14 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
           </ol>
         </nav>
 
-        <div className="mb-6 md:mb-8">
-          <h1 className="font-display text-[2rem] font-medium leading-tight tracking-[-0.015em] text-fg md:text-[2.75rem]">
+        <div className="mb-7 border-b border-line pb-6 md:mb-9 md:pb-7">
+          <h1 className="font-display text-[2.25rem] font-medium leading-[1.05] tracking-[-0.015em] text-fg md:text-[3rem]">
             {t("Biens au Maroc", "عقارات في المغرب")}
           </h1>
           <p
             role="status"
             aria-live="polite"
-            className="mt-2 text-sm leading-relaxed text-muted md:text-base"
+            className="mt-2.5 text-sm leading-relaxed text-muted md:text-base"
           >
             {dbError
               ? t(
@@ -259,7 +259,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
           </p>
         </div>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
+        <div className="grid items-start gap-6 lg:grid-cols-[272px_minmax(0,1fr)] lg:gap-10 xl:gap-12">
           <div>
             <PropertyFilters key={JSON.stringify(initialFilters)} initial={initialFilters} />
           </div>
@@ -270,7 +270,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
             </h2>
 
             {chips.length > 0 ? (
-              <div className="mb-5 flex flex-wrap items-center gap-2">
+              <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line pb-4">
                 <span className="text-xs font-semibold text-muted">
                   {t("Filtres actifs", "عوامل التصفية النشطة")}
                 </span>
@@ -279,7 +279,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
                     key={chip.key}
                     href={chip.href}
                     aria-label={`${t("Retirer le filtre", "إزالة عامل التصفية")} ${chip.label}`}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-line bg-surface px-2.5 text-xs font-medium text-fg hover:bg-subtle"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-line bg-surface px-2.5 text-xs font-medium text-fg transition-colors duration-fast hover:border-control hover:bg-subtle"
                   >
                     {chip.label}
                     <X className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
@@ -287,7 +287,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
                 ))}
                 <Link
                   href="/properties"
-                  className="inline-flex min-h-10 items-center px-2 text-xs font-semibold text-zellige-dark underline underline-offset-4"
+                  className="inline-flex min-h-10 items-center px-2 text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
                 >
                   {t("Tout effacer", "مسح الكل")}
                 </Link>
@@ -335,7 +335,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
                 }
               />
             ) : (
-              <div className="grid gap-5 min-[420px]:grid-cols-2 xl:grid-cols-3 xl:gap-6">
+              <div className="grid gap-x-5 gap-y-9 min-[420px]:grid-cols-2 xl:grid-cols-3 xl:gap-x-6 xl:gap-y-10">
                 {properties.map((property, index) => (
                   <PropertyCard
                     key={property.id}

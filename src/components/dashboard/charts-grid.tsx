@@ -159,13 +159,15 @@ function ChartCard({
   const dates = dayLabels(series.data.length);
 
   return (
-    <figure className="surface-panel p-5">
+    <figure className="border-t-2 border-fg/80 pt-4">
       <figcaption>
-        <h3 className="text-base font-semibold leading-6 text-fg">{series.title}</h3>
-        <p className="mt-0.5 text-sm text-muted">{series.description}</p>
+        <h3 className="font-display text-[1.375rem] font-medium leading-snug text-fg">
+          {series.title}
+        </h3>
+        <p className="mt-1 text-sm leading-relaxed text-muted">{series.description}</p>
       </figcaption>
 
-      <div className="mt-4 text-muted">
+      <div className="mt-5 text-muted">
         {variant === "line" ? (
           <LineChart data={series.data} />
         ) : (
@@ -192,7 +194,7 @@ function ChartCard({
         onClick={() => setShowData((value) => !value)}
         aria-expanded={showData}
         aria-controls={`data-${variant}`}
-        className="mt-3 inline-flex min-h-10 items-center text-xs font-semibold text-zellige-dark underline underline-offset-4"
+        className="mt-3 inline-flex min-h-10 items-center text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
       >
         {showData
           ? t("Masquer les données", "إخفاء البيانات")
@@ -239,7 +241,7 @@ function ChartCard({
 
 export function ChartsGrid({ primary, secondary }: ChartsGridProps) {
   return (
-    <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+    <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
       <ChartCard series={primary} variant="line" />
       <ChartCard series={secondary} variant="bar" />
     </div>

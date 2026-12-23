@@ -228,15 +228,20 @@ export function AgentCard({
   return (
     <>
       <div className="space-y-4">
-        <div className="surface-panel p-5">
-          <p className="text-[13px] font-semibold text-muted">{t("Prix", "السعر")}</p>
-          <p className="tabular mt-1 text-[1.75rem] font-semibold leading-tight text-terra-deep dark:text-terra">
-            <bdi dir="ltr">{formatPrice(price, status, locale)}</bdi>
-          </p>
-          <p className="mt-1 text-xs text-muted">{propertyStatusLabel(status, t)}</p>
-        </div>
-
-        <section aria-labelledby="agent-card-name" className="surface-panel p-5">
+        <section
+          aria-labelledby="agent-card-name"
+          className="overflow-hidden rounded-md border border-line bg-surface"
+        >
+          <div className="bg-ink-atl px-5 py-5 text-on-ink">
+            <p className="text-xs font-semibold text-on-ink-muted">{t("Prix", "السعر")}</p>
+            <p className="tabular mt-1.5 font-display text-[2rem] font-semibold leading-none tracking-[-0.01em] text-on-ink">
+              <bdi dir="ltr">{formatPrice(price, status, locale)}</bdi>
+            </p>
+            <p className="mt-2 text-xs text-on-ink-muted">
+              {propertyStatusLabel(status, t)}
+            </p>
+          </div>
+          <div className="p-5">
           <p className="text-[13px] font-semibold text-muted">
             {t("Annonce publiée par", "أُعلن عنه بواسطة")}
           </p>
@@ -298,12 +303,13 @@ export function AgentCard({
               {favoriteLabel}
             </button>
           </div>
+          </div>
         </section>
       </div>
 
       {/* Mobile sticky action bar */}
       <div className="stack-safe fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-surface px-4 pt-3 lg:hidden">
-        <p className="tabular min-w-0 flex-1 text-base font-semibold leading-tight text-terra-deep dark:text-terra">
+        <p className="tabular min-w-0 flex-1 font-display text-lg font-semibold leading-tight text-terra-deep dark:text-terra">
           <bdi dir="ltr">{formatPrice(price, status, locale)}</bdi>
         </p>
         <button

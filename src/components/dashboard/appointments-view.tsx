@@ -224,7 +224,7 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
           }
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="border-t-2 border-fg/80">
           {visible.map((appointment) => {
             const meta = appointmentStatusMeta(appointment.status);
             const isFuture = new Date(appointment.date).getTime() >= now;
@@ -232,7 +232,7 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
             const busy = updatingId === appointment.id;
 
             return (
-              <li key={appointment.id} className="surface-panel p-4 sm:p-5">
+              <li key={appointment.id} className="border-b border-line py-5 last:border-b-0">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <h2 className="font-display text-lg font-medium leading-snug text-fg">

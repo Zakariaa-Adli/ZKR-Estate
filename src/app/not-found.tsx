@@ -19,7 +19,7 @@ export default async function NotFound() {
         </div>
       </header>
       <main id="main" className="container-app flex flex-1 flex-col items-start justify-center py-16">
-        <p className="flex items-center gap-2 text-sm font-semibold text-zellige-dark">
+        <p className="flex items-center gap-2 text-sm font-semibold text-zellige dark:text-zellige-light">
           <ZelligeStar />
           {t("Erreur 404", "خطأ 404")}
         </p>

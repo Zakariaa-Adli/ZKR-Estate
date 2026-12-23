@@ -10,6 +10,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ZelligeStar } from "@/components/ui/section-header";
 import { useLocale } from "@/components/providers/locale-provider";
 import { registerSchema, RegisterInput } from "@/lib/validations";
 
@@ -35,6 +36,7 @@ export default function RegisterPage() {
       setConfirmError(
         t("Les mots de passe ne correspondent pas.", "كلمتا المرور غير متطابقتين.")
       );
+      document.getElementById("confirm-password")?.focus();
       return;
     }
     setConfirmError(null);
@@ -104,60 +106,61 @@ export default function RegisterPage() {
 
   return (
     <div>
-      <p className="text-sm font-semibold text-zellige-dark">
+      <p className="flex items-center gap-2 text-xs font-semibold text-zellige dark:text-zellige-light">
+        <ZelligeStar className="h-3.5 w-3.5" />
         {t("Créer un compte", "إنشاء حساب")}
       </p>
-      <h1 className="mt-2 font-display text-[2rem] font-medium leading-tight tracking-[-0.015em] text-fg">
-        {t("Rejoignez", "انضم إلى")}{" "}
-        <span dir="ltr" className="inline-block whitespace-nowrap">
-          ZKR Estate
-        </span>
+      <h1 className="mt-2.5 font-display text-[1.5rem] font-medium leading-[1.08] tracking-[-0.015em] text-fg xs:mt-3 xs:text-[1.875rem] sm:text-[2.25rem]">
+        {t("Créez votre compte.", "أنشئ حسابك.")}
       </h1>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
+      <p className="mt-2 text-[13px] leading-relaxed text-muted xs:text-sm">
         {t(
           "Un compte gratuit pour enregistrer vos favoris et demander des visites.",
           "حساب مجاني لحفظ مفضلتك وطلب الزيارات."
         )}
       </p>
 
-      <div className="surface-panel mt-6 p-5 sm:p-6">
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="mt-4 space-y-3 border-t border-line pt-4 xs:mt-5 xs:space-y-3.5 xs:pt-5 sm:mt-6 sm:space-y-4"
+        noValidate
+      >
+        <Input
+          className="h-11 xs:h-12"
+          label={t("Nom complet", "الاسم الكامل")}
+          autoComplete="name"
+          placeholder={t("Prénom et nom", "الاسم الشخصي والعائلي")}
+          error={
+            errors.name
+              ? t("Le nom doit contenir au moins 2 caractères.", "يجب أن يحتوي الاسم على حرفين على الأقل.")
+              : undefined
+          }
+          required
+          {...register("name")}
+        />
+        <Input
+          className="h-11 xs:h-12"
+          label={t("Adresse e-mail", "البريد الإلكتروني")}
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          placeholder="vous@exemple.ma"
+          error={
+            errors.email
+              ? t("Saisissez une adresse e-mail valide.", "أدخل بريدًا إلكترونيًا صحيحًا.")
+              : undefined
+          }
+          required
+          {...register("email")}
+        />
+
+        <div className="space-y-3 xs:space-y-3.5 sm:space-y-4">
           <Input
-            label={t("Nom complet", "الاسم الكامل")}
-            autoComplete="name"
-            placeholder={t("Prénom et nom", "الاسم الشخصي والعائلي")}
-            error={
-              errors.name
-                ? t("Le nom doit contenir au moins 2 caractères.", "يجب أن يحتوي الاسم على حرفين على الأقل.")
-                : undefined
-            }
-            required
-            {...register("name")}
-          />
-          <Input
-            label={t("Adresse e-mail", "البريد الإلكتروني")}
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            placeholder="vous@exemple.ma"
-            error={
-              errors.email
-                ? t("Saisissez une adresse e-mail valide.", "أدخل بريدًا إلكترونيًا صحيحًا.")
-                : undefined
-            }
-            required
-            {...register("email")}
-          />
-          <Input
+            className="h-11 xs:h-12"
             label={t("Mot de passe", "كلمة المرور")}
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             placeholder={t("6 caractères minimum", "6 أحرف على الأقل")}
-            helper={
-              !errors.password
-                ? t("Au moins 6 caractères.", "6 أحرف على الأقل.")
-                : undefined
-            }
             error={
               errors.password
                 ? t("Le mot de passe doit contenir au moins 6 caractères.", "يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل.")
@@ -174,7 +177,7 @@ export default function RegisterPage() {
                     : t("Afficher le mot de passe", "إظهار كلمة المرور")
                 }
                 aria-pressed={showPassword}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xs text-muted hover:bg-subtle hover:text-fg"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-muted transition-colors duration-fast hover:bg-subtle hover:text-fg"
               >
                 {showPassword ? (
                   <EyeOff className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -186,6 +189,8 @@ export default function RegisterPage() {
             {...register("password")}
           />
           <Input
+            id="confirm-password"
+            className="h-11 xs:h-12"
             label={t("Confirmer le mot de passe", "تأكيد كلمة المرور")}
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
@@ -198,20 +203,21 @@ export default function RegisterPage() {
             error={confirmError ?? undefined}
             required
           />
-          {error ? <Alert variant="error">{error}</Alert> : null}
-          <Button type="submit" className="w-full" size="lg" loading={loading}>
-            {loading
-              ? t("Création du compte…", "جارٍ إنشاء الحساب…")
-              : t("Créer mon compte", "إنشاء حسابي")}
-          </Button>
-        </form>
-      </div>
+        </div>
 
-      <p className="mt-5 text-center text-sm text-muted">
+        {error ? <Alert variant="error">{error}</Alert> : null}
+        <Button type="submit" className="w-full" size="lg" loading={loading}>
+          {loading
+            ? t("Création du compte…", "جارٍ إنشاء الحساب…")
+            : t("Créer mon compte", "إنشاء حسابي")}
+        </Button>
+      </form>
+
+      <p className="mt-4 border-t border-line pt-3.5 text-center text-[13px] text-muted xs:mt-5 xs:pt-4 xs:text-sm">
         {t("Déjà un compte ?", "لديك حساب بالفعل؟")}{" "}
         <Link
           href="/login"
-          className="inline-flex min-h-10 items-center font-semibold text-zellige-dark underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center font-semibold text-zellige underline underline-offset-4 hover:text-fg dark:text-zellige-light"
         >
           {t("Se connecter", "تسجيل الدخول")}
         </Link>

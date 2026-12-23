@@ -13,7 +13,7 @@ export function AccountCard({ user }: { user: SessionUser }) {
   const role = roleMeta(user.role);
 
   return (
-    <section aria-label={t("Mon compte", "حسابي")} className="surface-panel p-5">
+    <section aria-label={t("Mon compte", "حسابي")} className="border-t-2 border-fg/80 pt-4">
       <div className="flex items-center gap-3">
         <Avatar name={user.name} src={user.avatar} size={48} />
         <div className="min-w-0">
@@ -22,18 +22,16 @@ export function AccountCard({ user }: { user: SessionUser }) {
         </div>
       </div>
 
-      <dl className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
-        <div className="flex items-center justify-between gap-3">
-          <dt className="text-muted">{t("Rôle", "الدور")}</dt>
-          <dd>
-            <Badge tone={role.tone}>{t(role.fr, role.ar)}</Badge>
-          </dd>
-        </div>
+      <dl className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3 text-sm">
+        <dt className="text-muted">{t("Rôle", "الدور")}</dt>
+        <dd>
+          <Badge tone={role.tone}>{t(role.fr, role.ar)}</Badge>
+        </dd>
       </dl>
 
       <Link
         href="/dashboard/profile"
-        className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-sm border border-control bg-surface px-4 text-sm font-semibold text-fg hover:bg-subtle"
+        className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-sm border border-control bg-surface px-4 text-sm font-semibold text-fg transition-colors duration-fast hover:bg-subtle"
       >
         <Pencil className="h-4 w-4" aria-hidden="true" />
         {t("Modifier mon profil", "تعديل ملفي الشخصي")}

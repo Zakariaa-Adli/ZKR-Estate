@@ -21,7 +21,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   ghost: "text-fg hover:bg-subtle",
   inverse: "bg-chalk text-ink hover:bg-white",
   danger: "bg-danger text-white hover:bg-danger-hover",
-  link: "text-zellige underline underline-offset-2 hover:text-zellige-dark"
+  link: "text-zellige underline underline-offset-2 hover:text-zellige-dark dark:text-zellige-light dark:hover:text-white"
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

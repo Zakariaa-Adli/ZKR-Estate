@@ -40,41 +40,34 @@ export function ActivityFeed({
       aria-label={t("Activité récente", "النشاط الأخير")}
       className={
         className ??
-        "surface-panel flex h-full flex-col p-5 sm:p-6"
+        "flex h-full flex-col border-t-2 border-fg/80 pt-4"
       }
     >
-      <h3 className="text-base font-semibold leading-6 text-fg">
+      <h3 className="font-display text-[1.375rem] font-medium leading-snug text-fg">
         {t("Activité récente", "النشاط الأخير")}
       </h3>
 
       {activities.length === 0 ? (
-        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <span
-            className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-subtle text-muted"
-            aria-hidden="true"
-          >
-            <MessageSquare className="h-5 w-5" />
-          </span>
+        <div className="mt-4 flex flex-1 flex-col items-start border-t border-line py-8 text-start">
+          <MessageSquare className="mb-3 h-6 w-6 text-muted" aria-hidden="true" />
           <p className="text-sm font-semibold text-fg">{emptyTitle}</p>
           <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted">
             {emptyDescription}
           </p>
         </div>
       ) : (
-        <ul className="mt-4 space-y-1">
+        <ul className="mt-3 divide-y divide-line">
           {activities.map((activity) => {
             const Icon = iconMap[activity.type];
             return (
               <li
                 key={`${activity.type}-${activity.id}`}
-                className="flex items-start gap-3 rounded-sm px-1 py-2.5"
+                className="flex items-start gap-3 py-3.5"
               >
-                <span
-                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-subtle text-zellige-dark"
+                <Icon
+                  className="mt-0.5 h-4 w-4 shrink-0 text-zellige dark:text-zellige-light"
                   aria-hidden="true"
-                >
-                  <Icon className="h-4 w-4" />
-                </span>
+                />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium leading-5 text-fg">{activity.title}</p>
                   <p className="mt-0.5 line-clamp-2 text-xs leading-5 text-muted">

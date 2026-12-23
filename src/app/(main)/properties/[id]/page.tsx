@@ -19,6 +19,7 @@ import { AgentCard } from "@/components/property/agent-card";
 import { Badge } from "@/components/ui/badge";
 import { formatDate, formatSurface } from "@/lib/utils";
 import { propertyStatusMeta, propertyTypeLabel } from "@/lib/labels";
+import { ZelligeStar } from "@/components/ui/section-header";
 import type { PropertyWithAgent, SessionUser } from "@/types";
 
 interface PageProps {
@@ -146,7 +147,7 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
               {formatDate(property.createdAt, locale, false)}
             </span>
           </div>
-          <h1 className="mt-3 font-display text-[2rem] font-medium leading-tight tracking-[-0.015em] text-fg md:text-[2.75rem]">
+          <h1 className="mt-3 font-display text-[2.25rem] font-medium leading-[1.05] tracking-[-0.015em] text-fg md:text-[3rem]">
             {property.title}
           </h1>
           <p className="mt-2 flex items-center gap-1.5 text-base text-muted">
@@ -161,22 +162,28 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
           <div className="min-w-0 lg:col-span-8">
             <PropertyGallery images={property.images} title={property.title} />
 
-            <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-4">
+            <dl className="mt-7 grid grid-cols-2 gap-px border-y border-line bg-line md:grid-cols-4">
               {facts.map((fact) => (
-                <div key={fact.label} className="bg-surface p-4">
+                <div key={fact.label} className="bg-page p-4 sm:p-5">
                   <dt className="flex items-center gap-2 text-xs font-semibold text-muted">
                     <fact.icon className="h-4 w-4" aria-hidden="true" />
                     {fact.label}
                   </dt>
-                  <dd className="mt-1.5 text-lg font-semibold text-fg">{fact.value}</dd>
+                  <dd className="mt-2 font-display text-[1.625rem] font-medium leading-none tracking-[-0.01em] text-fg sm:text-[1.875rem]">
+                    {fact.value}
+                  </dd>
                 </div>
               ))}
             </dl>
 
-            <section className="mt-8 border-t border-line pt-5" aria-labelledby="description-heading">
+            <section className="mt-9" aria-labelledby="description-heading">
+              <div className="mb-3 flex items-center gap-2">
+                <ZelligeStar />
+                <span className="h-px w-6 bg-line" aria-hidden="true" />
+              </div>
               <h2
                 id="description-heading"
-                className="font-display text-2xl font-medium leading-snug text-fg md:text-[1.75rem]"
+                className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.01em] text-fg md:text-[2rem]"
               >
                 {t("Description", "الوصف")}
               </h2>

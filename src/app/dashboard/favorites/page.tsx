@@ -85,7 +85,7 @@ export default function FavoritesPage() {
           }
         />
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 xl:gap-6">
+        <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3 xl:gap-x-6 xl:gap-y-10">
           {favorites.map((property) => (
             <PropertyCard
               key={property.id}

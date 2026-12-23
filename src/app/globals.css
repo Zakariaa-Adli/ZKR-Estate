@@ -36,12 +36,14 @@
     scroll-padding-top: 84px;
     scroll-padding-bottom: 96px;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-page font-sans text-fg antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-wrap: break-word;
+    overflow-x: clip;
   }
 
   [dir="rtl"] body {
@@ -124,7 +126,7 @@
   }
 
   .field-control {
-    @apply w-full rounded-sm border border-control bg-surface px-3 text-base text-fg placeholder:text-muted transition-colors duration-fast hover:border-fg focus:border-zellige focus-visible:outline-none md:text-sm;
+    @apply w-full rounded-sm border border-control bg-surface px-3 text-base text-fg placeholder:text-muted transition-colors duration-fast hover:border-fg focus:border-zellige md:text-sm;
   }
 
   .field-control[aria-invalid="true"] {

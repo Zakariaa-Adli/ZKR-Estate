@@ -346,16 +346,16 @@ export default async function DashboardOverviewPage() {
           {nextAppointment && nextAppointmentMeta ? (
             <section
               aria-label={t("Prochain rendez-vous", "الموعد القادم")}
-              className="surface-panel flex flex-col gap-3 border-s-2 border-s-terra p-5 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 border-s-[3px] border-s-terra bg-ink-atl p-5 text-on-ink sm:flex-row sm:items-center sm:justify-between sm:px-6"
             >
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-terra-deep dark:text-terra">
+                <p className="text-xs font-semibold text-on-ink-muted">
                   {t("Prochaine visite", "الزيارة القادمة")}
                 </p>
-                <p className="mt-1 truncate text-base font-semibold text-fg">
+                <p className="mt-1 truncate font-display text-xl font-medium text-on-ink">
                   {nextAppointment.property.title}
                 </p>
-                <p className="mt-0.5 text-sm text-muted">
+                <p className="mt-0.5 text-sm text-on-ink-muted">
                   <bdi>{formatDate(nextAppointment.date, locale, true)}</bdi> ·{" "}
                   {nextAppointment.property.city}
                 </p>
@@ -366,7 +366,7 @@ export default async function DashboardOverviewPage() {
                 </Badge>
                 <Link
                   href="/dashboard/appointments"
-                  className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-zellige-dark underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-on-ink underline decoration-on-ink/40 underline-offset-4 hover:decoration-on-ink"
                 >
                   {t("Voir", "عرض")}
                   <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />

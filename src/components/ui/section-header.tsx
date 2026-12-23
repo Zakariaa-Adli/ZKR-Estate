@@ -34,8 +34,8 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className={cn("mb-6 md:mb-8", className)}>
-      <div className="border-t border-line pt-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="border-t border-fg/80 pt-5">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
             <div className="mb-2 flex items-center gap-2">
               <ZelligeStar />
@@ -43,12 +43,12 @@ export function SectionHeader({
             </div>
             <h2
               id={id}
-              className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.01em] text-fg md:text-[2.125rem]"
+              className="font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.015em] text-fg md:text-[2.5rem]"
             >
               {title}
             </h2>
             {description ? (
-              <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted md:text-[15px]">
+              <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-muted md:text-[15px]">
                 {description}
               </p>
             ) : null}

@@ -41,7 +41,7 @@ export function DataTable<T>({
       <table className="block w-full text-sm md:table">
         <caption className="sr-only">{caption}</caption>
         <thead className="hidden md:table-header-group">
-          <tr className="border-b border-line bg-subtle">
+          <tr className="border-b border-fg/15 bg-transparent">
             {columns.map((col) => (
               <th
                 key={col.key}
@@ -60,7 +60,7 @@ export function DataTable<T>({
           {data.map((row) => (
             <tr
               key={keyExtractor(row)}
-              className="mb-3 block rounded-md border border-line bg-surface p-4 last:mb-0 md:mb-0 md:table-row md:rounded-none md:border-0 md:border-b md:border-line md:p-0 md:last:border-b-0"
+              className="mb-3 block rounded-md border border-line bg-surface p-4 last:mb-0 md:mb-0 md:table-row md:rounded-none md:border-0 md:border-b md:border-line md:p-0 md:last:border-b-0 md:hover:bg-subtle/60"
             >
               {columns.map((col) => (
                 <td

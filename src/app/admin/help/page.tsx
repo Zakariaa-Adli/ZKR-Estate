@@ -83,11 +83,11 @@ export default async function AdminHelpPage() {
       />
 
       <div className="grid items-start gap-5 lg:grid-cols-3">
-        <section aria-label={t("Questions fréquentes", "الأسئلة الشائعة")} className="space-y-3 lg:col-span-2">
+        <section aria-label={t("Questions fréquentes", "الأسئلة الشائعة")} className="border-t-2 border-fg/80 lg:col-span-2">
           {faqs.map((faq) => (
             <details
               key={faq.q}
-              className="group surface-panel px-5 py-4 [&_summary::-webkit-details-marker]:hidden"
+              className="group border-b border-line py-4 [&_summary::-webkit-details-marker]:hidden"
             >
               <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-fg">
                 {faq.q}
@@ -103,8 +103,8 @@ export default async function AdminHelpPage() {
           ))}
         </section>
 
-        <div className="space-y-4">
-          <section className="surface-panel p-5">
+        <div className="space-y-8">
+          <section className="border-t-2 border-fg/80 pt-4">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
               <Mail className="h-4 w-4 text-zellige-dark" aria-hidden="true" />
               {t("Besoin de plus d'aide ?", "تحتاج مزيدًا من المساعدة؟")}
@@ -117,13 +117,13 @@ export default async function AdminHelpPage() {
             </p>
             <a
               href={`mailto:${supportEmail}`}
-              className="mt-4 inline-flex min-h-11 items-center break-all text-sm font-semibold text-zellige-dark underline underline-offset-4"
+              className="mt-4 inline-flex min-h-11 items-center break-all text-sm font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
             >
               {supportEmail}
             </a>
           </section>
 
-          <section className="surface-panel p-5">
+          <section className="border-t-2 border-fg/80 pt-4">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
               <Compass className="h-4 w-4 text-zellige-dark" aria-hidden="true" />
               {t("Où trouver quoi", "أين تجد كل شيء")}

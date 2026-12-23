@@ -1,12 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarCheck, Heart, MessageSquare } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { getTranslator } from "@/lib/i18n-server";
 import { BrandLogo } from "@/components/brand/logo";
 import { LanguageSwitch } from "@/components/ui/language-switch";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { ZelligeStar } from "@/components/ui/section-header";
 
 export default async function AuthLayout({
   children
@@ -19,124 +19,64 @@ export default async function AuthLayout({
   const { t } = await getTranslator();
   const year = new Date().getFullYear();
 
-  const highlights = [
-    {
-      icon: Heart,
-      text: t(
-        "Enregistrez vos biens favoris et retrouvez-les à tout moment.",
-        "احفظ عقاراتك المفضلة واعثر عليها في أي وقت."
-      )
-    },
-    {
-      icon: CalendarCheck,
-      text: t(
-        "Demandez une visite et suivez la réponse de l'agent.",
-        "اطلب زيارة وتابع رد الوكيل."
-      )
-    },
-    {
-      icon: MessageSquare,
-      text: t(
-        "Échangez directement avec les agents depuis votre messagerie.",
-        "تواصل مباشرة مع الوكلاء من صندوق رسائلك."
-      )
-    }
-  ];
-
   return (
-    <div className="grid min-h-dvh bg-page lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink-atl p-10 text-on-ink lg:flex xl:p-14">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -end-24 top-1/3 h-72 w-72 rotate-45 border border-white/10"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -end-10 top-[calc(33%+120px)] h-40 w-40 rotate-45 border border-white/10"
-        />
+    <div className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-ink-deep text-on-ink">
+      <a href="#main" className="skip-link">
+        {t("Aller au contenu", "تخطَّ إلى المحتوى")}
+      </a>
 
-        <BrandLogo
-          href="/"
-          label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")}
-          size={40}
-        />
+      <Image
+        src="/images/hero/background.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 scale-110 object-cover object-[66%_58%] blur-[9px] saturate-[0.82]"
+      />
+      <div
+        aria-hidden="true"
+        className="-z-10 absolute inset-0 bg-[linear-gradient(180deg,rgba(8,20,23,0.74)_0%,rgba(8,20,23,0.56)_45%,rgba(8,20,23,0.88)_100%)]"
+      />
 
-        <div className="relative max-w-md">
-          <p className="flex items-center gap-2 text-sm font-semibold text-on-ink-muted">
-            <ZelligeStar />
-            {t("Immobilier au Maroc", "عقارات في المغرب")}
-          </p>
-          <p className="mt-4 font-display text-[2.5rem] font-medium leading-[1.12] tracking-[-0.015em] xl:text-[3rem]">
-            {t("Votre espace", "مساحتك على")}{" "}
-            <span dir="ltr" className="inline-block whitespace-nowrap">
-              ZKR Estate
-            </span>
-            .
-          </p>
-          <p className="mt-3 text-[15px] leading-relaxed text-on-ink-muted">
-            {t(
-              "Un compte pour suivre vos favoris, vos visites et vos échanges avec les agents.",
-              "حساب واحد لمتابعة مفضلتك وزياراتك ومراسلاتك مع الوكلاء."
-            )}
-          </p>
-          <ul className="mt-8 space-y-4">
-            {highlights.map((item) => (
-              <li key={item.text} className="flex items-start gap-3 text-sm leading-relaxed text-on-ink">
-                <span
-                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-white/15 text-on-ink-muted"
-                  aria-hidden="true"
-                >
-                  <item.icon className="h-4 w-4" />
-                </span>
-                {item.text}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p className="relative text-xs text-on-ink-muted">
-          © {year} ZKR Estate. {t("Tous droits réservés.", "جميع الحقوق محفوظة.")}
-        </p>
-      </aside>
-
-      <main className="flex min-h-dvh flex-col">
-        <div className="flex items-center justify-between gap-3 px-4 py-5 sm:px-6 lg:hidden">
+      <header className="relative z-10">
+        <div className="mx-auto flex h-14 w-full max-w-content items-center justify-between gap-1 px-3 sm:h-16 sm:gap-3 sm:px-6 md:h-[72px] lg:px-8">
           <BrandLogo
             href="/"
-            tone="light"
             label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")}
+            size={34}
           />
-          <div className="flex items-center gap-1">
-            <LanguageSwitch />
-            <ThemeToggle />
+          <div className="flex items-center gap-0.5 sm:gap-1.5">
+            <Link
+              href="/"
+              aria-label={t("Retour au site", "العودة إلى الموقع")}
+              className="inline-flex h-11 items-center gap-1.5 rounded-sm px-2.5 text-sm font-medium text-on-ink-muted transition-colors duration-fast hover:text-on-ink sm:px-3"
+            >
+              <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              <span className="hidden sm:inline">
+                {t("Retour au site", "العودة إلى الموقع")}
+              </span>
+            </Link>
+            <LanguageSwitch onInk />
+            <ThemeToggle onInk />
           </div>
         </div>
+      </header>
 
-        <div className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6 lg:py-12">
-          <div className="w-full max-w-[420px]">{children}</div>
-        </div>
-
-        <div className="hidden items-center justify-between gap-3 px-8 pb-6 lg:flex">
-          <Link
-            href="/"
-            className="inline-flex min-h-10 items-center text-sm font-medium text-muted underline-offset-4 hover:text-fg hover:underline"
-          >
-            {t("Retour au site", "العودة إلى الموقع")}
-          </Link>
-          <div className="flex items-center gap-1">
-            <LanguageSwitch />
-            <ThemeToggle />
+      <main
+        id="main"
+        tabIndex={-1}
+        className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-2 sm:px-6 sm:py-8"
+      >
+        <div className="w-full max-w-[452px]">
+          <div className="overflow-hidden rounded-lg border border-white/20 bg-surface text-fg shadow-[0_28px_70px_rgba(4,14,16,0.5)]">
+            <div className="h-1 bg-terra" aria-hidden="true" />
+            <div className="p-3.5 xs:p-5 sm:p-8">{children}</div>
           </div>
         </div>
-
-        <div className="px-4 pb-5 text-center lg:hidden">
-          <Link
-            href="/"
-            className="inline-flex min-h-10 items-center text-sm font-medium text-muted underline-offset-4 hover:text-fg hover:underline"
-          >
-            {t("Retour au site", "العودة إلى الموقع")}
-          </Link>
-        </div>
+        <p className="mt-2 text-center text-xs text-on-ink-muted sm:mt-5">
+          © {year} ZKR Estate.{" "}
+          {t("Tous droits réservés.", "جميع الحقوق محفوظة.")}
+        </p>
       </main>
     </div>
   );

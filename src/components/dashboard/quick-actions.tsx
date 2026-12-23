@@ -33,28 +33,29 @@ export function QuickActions({ isAgent }: { isAgent: boolean }) {
   ];
 
   return (
-    <section aria-label={t("Actions rapides", "إجراءات سريعة")} className="surface-panel p-5">
-      <h3 className="text-base font-semibold leading-6 text-fg">
+    <section aria-label={t("Actions rapides", "إجراءات سريعة")} className="border-t-2 border-fg/80 pt-4">
+      <h3 className="font-display text-[1.375rem] font-medium leading-snug text-fg">
         {t("Actions rapides", "إجراءات سريعة")}
       </h3>
-      <ul className="mt-3 space-y-1">
+      <ul className="mt-2 divide-y divide-line">
         {actions.map((action) => (
           <li key={action.href}>
             <Link
               href={action.href}
-              className="flex min-h-12 items-center gap-3 rounded-sm px-1 py-2 transition-colors duration-fast hover:bg-subtle"
+              className="group flex min-h-12 items-center gap-3 rounded-sm px-1 py-3 transition-colors duration-fast hover:bg-subtle"
             >
-              <span
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-subtle text-zellige-dark"
+              <action.icon
+                className="h-[18px] w-[18px] shrink-0 text-zellige dark:text-zellige-light"
                 aria-hidden="true"
-              >
-                <action.icon className="h-[18px] w-[18px]" />
-              </span>
+              />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-fg">{action.title}</span>
-                <span className="block text-xs text-muted">{action.description}</span>
+                <span className="block text-xs leading-5 text-muted">{action.description}</span>
               </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-muted rtl:rotate-180" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 shrink-0 text-muted transition-transform duration-fast group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </li>
         ))}

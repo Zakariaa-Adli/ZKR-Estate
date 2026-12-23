@@ -46,9 +46,9 @@ export default async function AdminAgentsPage() {
           )}
         />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
           {agents.map((agent) => (
-            <li key={agent.id} className="surface-panel p-5">
+            <li key={agent.id} className="border-t-2 border-fg/80 pt-4">
               <div className="flex items-center gap-3">
                 <Avatar name={agent.name} src={agent.avatar} size={48} />
                 <div className="min-w-0">

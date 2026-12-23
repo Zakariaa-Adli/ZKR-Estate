@@ -136,9 +136,9 @@ export default async function AdminAnalyticsPage() {
         }}
       />
 
-      <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
-        <section className="surface-panel p-5" aria-labelledby="analytics-status">
-          <h2 id="analytics-status" className="text-base font-semibold leading-6 text-fg">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
+        <section className="border-t-2 border-fg/80 pt-4" aria-labelledby="analytics-status">
+          <h2 id="analytics-status" className="font-display text-[1.375rem] font-medium leading-snug text-fg">
             {t("Biens par statut", "العقارات حسب الحالة")}
           </h2>
           {propertiesByStatus.length === 0 ? (
@@ -163,9 +163,9 @@ export default async function AdminAnalyticsPage() {
                         </bdi>
                       </span>
                     </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-subtle" aria-hidden="true">
+                    <div className="h-1.5 overflow-hidden rounded-xs bg-subtle" aria-hidden="true">
                       <div
-                        className="h-full rounded-full"
+                        className="h-full rounded-xs"
                         style={{
                           width: `${pct}%`,
                           backgroundColor: statusBarColors[row.status] ?? "#56615E"
@@ -179,8 +179,8 @@ export default async function AdminAnalyticsPage() {
           )}
         </section>
 
-        <section className="surface-panel p-5" aria-labelledby="analytics-cities">
-          <h2 id="analytics-cities" className="text-base font-semibold leading-6 text-fg">
+        <section className="border-t-2 border-fg/80 pt-4" aria-labelledby="analytics-cities">
+          <h2 id="analytics-cities" className="font-display text-[1.375rem] font-medium leading-snug text-fg">
             {t("Principales villes par nombre de biens", "أهم المدن حسب عدد العقارات")}
           </h2>
           {propertiesByCity.length === 0 ? (
@@ -199,9 +199,9 @@ export default async function AdminAnalyticsPage() {
                         <bdi dir="ltr">{count}</bdi>
                       </span>
                     </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-subtle" aria-hidden="true">
+                    <div className="h-1.5 overflow-hidden rounded-xs bg-subtle" aria-hidden="true">
                       <div
-                        className="h-full rounded-full bg-zellige"
+                        className="h-full rounded-xs bg-zellige"
                         style={{ width: `${Math.round((count / maxCity) * 100)}%` }}
                       />
                     </div>

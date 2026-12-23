@@ -53,7 +53,7 @@ export async function FeaturedProperties() {
           action={
             <Link
               href="/properties"
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-zellige-dark underline-offset-4 hover:underline"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-zellige underline-offset-4 hover:underline dark:text-zellige-light"
             >
               {t("Voir tous les biens", "عرض كل العقارات")}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -62,8 +62,8 @@ export async function FeaturedProperties() {
         />
 
         {failed ? (
-          <div className="surface-panel flex flex-col items-start gap-3 p-6 text-sm text-muted">
-            <p>
+          <div className="flex flex-col items-start gap-3 border-t border-line py-8 text-sm text-muted">
+            <p className="max-w-prose leading-relaxed">
               {t(
                 "Impossible de charger les biens pour le moment. Vérifiez votre connexion puis réessayez.",
                 "تعذّر تحميل العقارات حاليًا. تحقق من اتصالك ثم حاول مرة أخرى."
@@ -71,15 +71,15 @@ export async function FeaturedProperties() {
             </p>
             <Link
               href="/properties"
-              className="inline-flex min-h-11 items-center rounded-sm border border-control bg-surface px-4 text-sm font-semibold text-fg hover:bg-subtle"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
             >
               {t("Voir les biens", "عرض العقارات")}
             </Link>
           </div>
         ) : properties.length === 0 ? (
-          <div className="surface-panel flex flex-col items-start gap-2 p-6">
+          <div className="flex flex-col items-start gap-2 border-t border-line py-8">
             <Building2 className="h-6 w-6 text-muted" aria-hidden="true" />
-            <p className="text-sm text-muted">
+            <p className="max-w-prose text-sm leading-relaxed text-muted">
               {t(
                 "Aucun bien mis en avant pour le moment. Consultez tous les biens disponibles.",
                 "لا توجد عقارات مميزة حاليًا. تصفح جميع العقارات المتاحة."
@@ -87,13 +87,13 @@ export async function FeaturedProperties() {
             </p>
             <Link
               href="/properties"
-              className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-zellige-dark underline underline-offset-4"
+              className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
             >
               {t("Explorer les biens", "استكشاف العقارات")}
             </Link>
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 xl:gap-6">
+          <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3 xl:gap-x-6 xl:gap-y-10">
             {properties.map((property, index) => (
               <PropertyCard
                 key={property.id}

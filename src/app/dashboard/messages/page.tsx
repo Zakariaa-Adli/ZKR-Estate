@@ -391,7 +391,7 @@ export default function MessagesPage() {
                     "اختر جهة اتصال من القائمة لقراءة المحادثة ومتابعتها."
                   )}
                 </p>
-                <Link href="/properties" className="mt-2 text-xs font-semibold text-zellige-dark underline underline-offset-4">
+                <Link href="/properties" className="mt-2 text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light">
                   {t("Parcourir les biens", "تصفح العقارات")}
                 </Link>
               </div>

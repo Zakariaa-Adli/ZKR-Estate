@@ -111,7 +111,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
                     "flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm transition-colors duration-fast",
                     "justify-center lg:justify-start",
                     isActive(link.href)
-                      ? "bg-white/10 font-semibold text-on-ink"
+                      ? "relative bg-white/10 font-semibold text-on-ink before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-terra"
                       : "text-on-ink-muted hover:bg-white/5 hover:text-on-ink"
                   )}
                 >
