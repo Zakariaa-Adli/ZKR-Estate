@@ -277,6 +277,14 @@ Per the owner's explicit direction, the README now presents only the current pro
 - **Remote CI / GitHub:** confirmed via `gh api` that CI runs `51627333811` (`d245553`, PR #3) and `51627360336` (`3627cdd`, main push) both concluded `success`; repo homepage `https://zkr-estate.vercel.app`, description set, `license: null`, owner `Zakariaa-Adli`.
 - **Local checks:** reused from section 8 for the unchanged code tree (`0eb81ff`), plus fresh typecheck, lint, unit tests, Prisma validation and dependency audit on the final tree; see `RELEASE-CHECKLIST.md`.
 
-### 12.5 Final commit hashes and branch status
+### 12.5 GitHub rendering, CI and final commit hashes
 
-Recorded in the final hash-record commit and in the handoff message: `0eb81ff` (M7 audit fixes) → second M7 commit (README presentation + Before removal + updated M7 reports) → final hash-record commit. Branch `m7/final-audit` pushed to `origin`, `main` untouched. GitHub README rendering of the pushed M7 branch verified after push; no merge into `main` performed.
+- **GitHub README rendering verified** on the pushed `m7/final-audit` branch (and identically on `main` after the owner's merge): headless Chromium desktop 1440 px and mobile 390 px showed **24/24 images loaded (0 broken)**, `docs/architecture.svg` rendered at 1200×752, **0** `before-*.jpg` images, **0** Mermaid code blocks, and **0** horizontal overflow (`docWidth == innerWidth` on desktop and 390 px mobile). All 15 local asset URLs (logo, 13 screenshots, SVG) returned HTTP 200 from `raw.githubusercontent.com` on both `m7/final-audit` and `main`; GitHub's README API returned content identical to the committed `README.md`.
+- **Remote CI on M7:** run `51646066611` (`pull_request` for PR #4, head `fe05e7a`) — **success**, both `verify` and `e2e` jobs passed. Owner's merge push `d0f409c` run `51646093131` — **success**.
+- **Owner merge observed:** the owner opened and merged PR #4 "M7/final audit" at `2026-12-24T18:42:34Z`, creating `d0f409c23918fddd17619f55c897f99fd8d48c91` on `main`. `git diff origin/main m7/final-audit` was empty immediately after the merge. M7 did **not** modify `main` directly or merge automatically.
+- **Exact hashes:**
+  - M6 head / pre-M7 main: `3627cdd0d85dc0c9ac697a8e4b81ce5c9da5b0b8` (`origin/main` at M7 start)
+  - M7 audit fixes commit (inherited): `0eb81ffd5e98f5307176f1779c3c37c425cad149`
+  - M7 README presentation, Before removal and reports: `fe05e7a5510025e2071de7d38900d1c4d083662a` (pushed `m7/final-audit` HEAD, PR #4 head)
+  - Owner's PR #4 merge into `main`: `d0f409c23918fddd17619f55c897f99fd8d48c91`
+  - Final hash-record commit on `m7/final-audit`: recorded in the handoff.

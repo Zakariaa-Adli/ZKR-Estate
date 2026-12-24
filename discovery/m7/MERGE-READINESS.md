@@ -38,12 +38,12 @@ Content: README accuracy/live-demo/CI updates, CI badge, static `docs/architectu
 | Based on current main? | Yes, created from `origin/main` @ `3627cdd`. |
 | Conflicts? | `git merge-tree --write-tree origin/main m7/final-audit` exits 0 (tree `4c477340c67fd3e70803b235d4fec32533a2cebc`). |
 | Code risk? | One-character CSS class change (`ml-1` → `ms-1`) in the property price bar; typecheck, lint, 30 unit, 36 E2E and production build pass. All other changes are README/docs/images. |
-| Tests on M7 branch? | Local: pass. Remote CI on `0eb81ff` has not run yet; push the branch/PR and wait for `verify` + `e2e` before merging. |
+| Tests on M7 branch? | Local: pass. Remote CI on PR #4 head `fe05e7a` (run `51646066611`): `verify` and `e2e` both success. Owner merged PR #4 into `main` at `d0f409c` (CI run `51646093131` success). |
 | User files? | Preserved. |
 | Migrations? | No new migration in M7. |
 | README render? | Local link/image checks pass (24 image refs incl. SVG, all present; 0 missing links/anchors); SVG rendered and visually checked. GitHub rendering of the pushed M7 branch README verified after push. |
 
-**Recommendation:** safe to merge `m7/final-audit` into `main` through a normal PR after (a) remote CI passes on the PR and (b) the owner reviews the operational items below. Do not merge automatically; owner approval is required.
+**Outcome:** the owner opened and merged PR #4 "M7/final audit" at `2026-12-24T18:42:34Z` (`d0f409c`) after CI passed. No automatic merge was performed by M7; the operational items below remain owner actions before wider promotion.
 
 ## C. Owner actions before wider release / public promotion
 

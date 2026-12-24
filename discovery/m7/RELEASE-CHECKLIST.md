@@ -5,7 +5,7 @@ Repository: `Zakariaa-Adli/ZKR-Estate`
 Production URL: https://zkr-estate.vercel.app
 M6 head (merged): `d245553b37e692b0e4e0f13403aa9fd2772447bf`
 Main after PR #3: `3627cdd0d85dc0c9ac697a8e4b81ce5c9da5b0b8`
-M7 branch base: `3627cdd` · M7 fix commit: `0eb81ffd5e98f5307176f1779c3c37c425cad149`
+M7 branch base: `3627cdd` · M7 fix commit: `0eb81ffd5e98f5307176f1779c3c37c425cad149` · M7 presentation & reports: `fe05e7a5510025e2071de7d38900d1c4d083662a` · Owner PR #4 merge into main: `d0f409c23918fddd17619f55c897f99fd8d48c91`
 
 ## Code, build and migrations
 
@@ -17,7 +17,7 @@ M7 branch base: `3627cdd` · M7 fix commit: `0eb81ffd5e98f5307176f1779c3c37c425c
 - [x] Prisma schema valid; 3 migrations applied locally; `migrate status` clean; `migrate diff --exit-code` = 0
 - [x] Dependency audit clean (`npm audit` 0, `npm audit --omit=dev` 0)
 - [x] Remote CI green for M6 head `d245553` (run 51627333811) and `main` merge `3627cdd` (run 51627360336)
-- [ ] Remote CI green for M7 branch head — push `m7/final-audit` / open PR and wait for `verify` + `e2e` (owner action; not yet run)
+- [x] Remote CI green for M7 branch head `fe05e7a` — PR #4 run `51646066611` (`verify` + `e2e` success); owner merge `d0f409c` run `51646093131` success
 
 ## Git and ownership
 
@@ -69,7 +69,7 @@ M7 branch base: `3627cdd` · M7 fix commit: `0eb81ffd5e98f5307176f1779c3c37c425c
 - [x] No production security/penetration audit claimed
 - [ ] **High operational risk — owner:** verify production database users. Production exposes the 9 seed listings, and the seed script defines `admin@zkrestate.com`, `agent@zkrestate.com`, `user@zkrestate.com` with `password123`. Remove/rotate any default demo accounts and rotate `AUTH_SECRET` if needed before promoting the demo
 - [ ] **Owner:** confirm Vercel env values (`DATABASE_URL`, strong `AUTH_SECRET`, `AUTH_TRUST_HOST=true` only behind trusted proxy, `NEXT_PUBLIC_APP_URL=https://zkr-estate.vercel.app`)
-- [ ] **Owner:** merge `m7/final-audit` through a PR after CI passes (do not auto-merge)
+- [x] **Owner:** merged `m7/final-audit` through PR #4 after CI passed (`d0f409c`); M7 did not auto-merge
 - [ ] Optional: repository topics; license file decision; enforce CSP after nonce work; `robots.txt`/`sitemap.xml`
 
 ## Sign-off
