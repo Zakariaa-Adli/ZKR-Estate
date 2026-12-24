@@ -23,11 +23,11 @@ function dailySeries(records: { createdAt: Date }[], days = 30) {
   return data;
 }
 
-const statusBarColors: Record<string, string> = {
-  FOR_SALE: "#0E766E",
-  FOR_RENT: "#B54E24",
-  SOLD: "#56615E",
-  RENTED: "#8A9794"
+const statusBarClasses: Record<string, string> = {
+  FOR_SALE: "bg-zellige dark:bg-zellige-light",
+  FOR_RENT: "bg-terra dark:bg-[#E58A5F]",
+  SOLD: "bg-stone-500 dark:bg-stone-300",
+  RENTED: "bg-stone-400 dark:bg-stone-400"
 };
 
 export default async function AdminAnalyticsPage() {
@@ -165,11 +165,10 @@ export default async function AdminAnalyticsPage() {
                     </div>
                     <div className="h-1.5 overflow-hidden rounded-xs bg-subtle" aria-hidden="true">
                       <div
-                        className="h-full rounded-xs"
-                        style={{
-                          width: `${pct}%`,
-                          backgroundColor: statusBarColors[row.status] ?? "#56615E"
-                        }}
+                        className={`h-full rounded-xs ${
+                          statusBarClasses[row.status] ?? "bg-stone-500 dark:bg-stone-400"
+                        }`}
+                        style={{ width: `${pct}%` }}
                       />
                     </div>
                   </li>
@@ -201,7 +200,7 @@ export default async function AdminAnalyticsPage() {
                     </div>
                     <div className="h-1.5 overflow-hidden rounded-xs bg-subtle" aria-hidden="true">
                       <div
-                        className="h-full rounded-xs bg-zellige"
+                        className="h-full rounded-xs bg-zellige dark:bg-zellige-light"
                         style={{ width: `${Math.round((count / maxCity) * 100)}%` }}
                       />
                     </div>

@@ -89,14 +89,20 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
     router.refresh();
   };
 
-  const renderNav = (onNavigate?: () => void) => (
+  const renderNav = (onNavigate?: () => void, expanded = false) => {
+    const showText = expanded ? "inline" : "hidden lg:inline";
+    const showBlock = expanded ? "block" : "hidden lg:block";
+    const alignRow = expanded ? "justify-start" : "justify-center lg:justify-start";
+    const linkLabel = (label: string) => (expanded ? undefined : label);
+
+    return (
     <>
       <nav
         aria-label={t("Navigation de l'espace", "تنقل المساحة")}
         className="flex-1 space-y-5 overflow-y-auto px-3 py-5"
       >
         <div>
-          <p className="mb-1.5 hidden px-3 text-xs font-semibold text-on-ink-muted lg:block">
+          <p className={cn("mb-1.5 px-3 text-xs font-semibold text-on-ink-muted", showBlock)}>
             {t("Mon espace", "مساحتي")}
           </p>
           <ul className="space-y-0.5">
@@ -106,17 +112,18 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
                   href={link.href}
                   onClick={onNavigate}
                   title={link.label}
+                  aria-label={linkLabel(link.label)}
                   aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
                     "flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm transition-colors duration-fast",
-                    "justify-center lg:justify-start",
+                    alignRow,
                     isActive(link.href)
                       ? "relative bg-white/10 font-semibold text-on-ink before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-terra"
                       : "text-on-ink-muted hover:bg-white/5 hover:text-on-ink"
                   )}
                 >
                   <link.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                  <span className="hidden lg:inline">{link.label}</span>
+                  <span className={showText}>{link.label}</span>
                 </Link>
               </li>
             ))}
@@ -125,10 +132,10 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
 
         {isAdmin ? (
           <div>
-            <p className="mb-1.5 hidden px-3 text-xs font-semibold text-on-ink-muted lg:block">
+            <p className={cn("mb-1.5 px-3 text-xs font-semibold text-on-ink-muted", showBlock)}>
               {t("Administration", "الإدارة")}
             </p>
-            <div className="mx-3 mb-2 hidden h-px bg-white/10 lg:block" aria-hidden="true" />
+            <div className={cn("mx-3 mb-2 h-px bg-white/10", showBlock)} aria-hidden="true" />
             <ul className="space-y-0.5">
               {adminLinks.map((link) => (
                 <li key={link.href}>
@@ -136,17 +143,18 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
                     href={link.href}
                     onClick={onNavigate}
                     title={link.label}
+                    aria-label={linkLabel(link.label)}
                     aria-current={isActive(link.href) ? "page" : undefined}
                     className={cn(
                       "flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm transition-colors duration-fast",
-                      "justify-center lg:justify-start",
+                      alignRow,
                       isActive(link.href)
                         ? "bg-white/10 font-semibold text-on-ink"
                         : "text-on-ink-muted hover:bg-white/5 hover:text-on-ink"
                     )}
                   >
                     <link.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                    <span className="hidden lg:inline">{link.label}</span>
+                    <span className={showText}>{link.label}</span>
                   </Link>
                 </li>
               ))}
@@ -163,7 +171,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
             size={34}
             className="bg-white/15 text-on-ink"
           />
-          <div className="hidden min-w-0 flex-1 lg:block">
+          <div className={cn("min-w-0 flex-1", showBlock)}>
             <p className="truncate text-sm font-semibold text-on-ink">{user.name}</p>
             <p className="truncate text-xs text-on-ink-muted">{roleLabel(user.role, t)}</p>
           </div>
@@ -172,15 +180,21 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
           type="button"
           onClick={handleLogout}
           title={t("Se déconnecter", "تسجيل الخروج")}
-          className="mt-1 flex min-h-11 w-full items-center justify-center gap-3 rounded-sm px-3 text-sm text-on-ink-muted transition-colors duration-fast hover:bg-white/5 hover:text-on-ink lg:justify-start"
+          className={cn(
+            "mt-1 flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-sm text-on-ink-muted transition-colors duration-fast hover:bg-white/5 hover:text-on-ink",
+            alignRow
+          )}
         >
           <LogOut className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-          <span className="hidden lg:inline">{t("Se déconnecter", "تسجيل الخروج")}</span>
-          <span className="sr-only lg:hidden">{t("Se déconnecter", "تسجيل الخروج")}</span>
+          <span className={showText}>{t("Se déconnecter", "تسجيل الخروج")}</span>
+          {expanded ? null : (
+            <span className="sr-only lg:hidden">{t("Se déconnecter", "تسجيل الخروج")}</span>
+          )}
         </button>
       </div>
     </>
-  );
+    );
+  };
 
   return (
     <div className="flex min-h-dvh bg-page">
@@ -227,26 +241,32 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            {renderNav(() => setMobileOpen(false))}
+            {renderNav(() => setMobileOpen(false), true)}
           </div>
         </div>
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 flex h-16 items-center gap-2 border-b border-line bg-page px-3 sm:px-6">
+        <header className="sticky top-0 z-10 flex h-16 items-center gap-1 border-b border-line bg-page px-2 sm:gap-2 sm:px-6">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label={t("Ouvrir le menu", "فتح القائمة")}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-fg hover:bg-subtle md:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-fg hover:bg-subtle md:hidden"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
-          <span className="md:hidden">
-            <BrandLogo href="/" tone="light" label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")} size={30} />
+          <span className="shrink-0 md:hidden">
+            <BrandLogo
+              href="/"
+              tone="light"
+              label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")}
+              size={30}
+              textClassName="hidden"
+            />
           </span>
 
-          <div className="ms-auto flex items-center gap-0.5 sm:gap-1">
+          <div className="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
             <Link
               href="/"
               className="inline-flex min-h-11 items-center gap-2 rounded-sm px-2.5 text-sm font-medium text-muted hover:bg-subtle hover:text-fg"

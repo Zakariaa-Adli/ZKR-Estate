@@ -308,8 +308,8 @@ export function AgentCard({
       </div>
 
       {/* Mobile sticky action bar */}
-      <div className="stack-safe fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-surface px-4 pt-3 lg:hidden">
-        <p className="tabular min-w-0 flex-1 font-display text-lg font-semibold leading-tight text-terra-deep dark:text-terra">
+      <div className="stack-safe fixed inset-x-0 bottom-0 z-30 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line bg-surface px-4 pt-3 lg:hidden">
+        <p className="tabular min-w-0 flex-1 whitespace-nowrap font-display text-lg font-semibold leading-tight text-terra-deep dark:text-terra">
           <bdi dir="ltr">{formatPrice(price, status, locale)}</bdi>
         </p>
         <button
@@ -330,7 +330,7 @@ export function AgentCard({
             />
           )}
         </button>
-        <Button type="button" className="shrink-0" onClick={openAppointment}>
+        <Button type="button" className="w-full shrink-0 sm:w-auto" onClick={openAppointment}>
           <Calendar className="h-4 w-4" aria-hidden="true" />
           {t("Demander une visite", "طلب زيارة")}
         </Button>

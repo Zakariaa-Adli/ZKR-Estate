@@ -77,7 +77,7 @@ export default async function AdminAgentsPage() {
               </dl>
 
               <p className="mt-4 flex items-center gap-2 border-t border-line pt-3 text-sm text-muted">
-                <Building2 className="h-4 w-4 shrink-0 text-zellige-dark" aria-hidden="true" />
+                <Building2 className="h-4 w-4 shrink-0 text-zellige-dark dark:text-zellige-light" aria-hidden="true" />
                 <span className="tabular font-semibold text-fg">
                   <bdi dir="ltr">{agent._count.properties}</bdi>
                 </span>

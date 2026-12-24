@@ -67,7 +67,7 @@ export function DataTable<T>({
                   key={col.key}
                   data-label={col.header || undefined}
                   className={cn(
-                    "block px-0 py-1.5 align-middle text-fg before:block before:text-xs before:font-semibold before:text-muted md:table-cell md:px-4 md:py-3 md:before:hidden",
+                    "block px-0 py-1.5 align-middle text-fg before:block before:content-[attr(data-label)] before:text-xs before:font-semibold before:text-muted md:table-cell md:px-4 md:py-3 md:before:hidden",
                     !col.header && "before:hidden",
                     col.hideOnMobile && "hidden md:table-cell",
                     col.className

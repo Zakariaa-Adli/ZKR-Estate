@@ -106,7 +106,7 @@ export default async function AdminHelpPage() {
         <div className="space-y-8">
           <section className="border-t-2 border-fg/80 pt-4">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
-              <Mail className="h-4 w-4 text-zellige-dark" aria-hidden="true" />
+              <Mail className="h-4 w-4 text-zellige-dark dark:text-zellige-light" aria-hidden="true" />
               {t("Besoin de plus d'aide ?", "تحتاج مزيدًا من المساعدة؟")}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -125,7 +125,7 @@ export default async function AdminHelpPage() {
 
           <section className="border-t-2 border-fg/80 pt-4">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
-              <Compass className="h-4 w-4 text-zellige-dark" aria-hidden="true" />
+              <Compass className="h-4 w-4 text-zellige-dark dark:text-zellige-light" aria-hidden="true" />
               {t("Où trouver quoi", "أين تجد كل شيء")}
             </h2>
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">

@@ -67,8 +67,8 @@ function LineChart({ data }: { data: number[] }) {
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0E766E" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#0E766E" stopOpacity="0" />
+          <stop offset="0%" stopColor="currentColor" stopOpacity="0.22" className="text-zellige dark:text-zellige-light" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0" className="text-zellige dark:text-zellige-light" />
         </linearGradient>
       </defs>
       {[0.25, 0.5, 0.75].map((ratio) => (
@@ -88,8 +88,9 @@ function LineChart({ data }: { data: number[] }) {
       <path
         d={line}
         fill="none"
-        stroke="#0E766E"
+        stroke="currentColor"
         strokeWidth="2"
+        className="text-zellige dark:text-zellige-light"
         strokeLinecap="round"
         strokeLinejoin="round"
         vectorEffect="non-scaling-stroke"
@@ -137,8 +138,9 @@ function BarChart({ data }: { data: number[] }) {
             width={barWidth}
             height={Math.max(barHeight, value > 0 ? 2 : 0)}
             rx="1.5"
-            fill="#B54E24"
-            fillOpacity="0.85"
+            fill="currentColor"
+            fillOpacity="0.9"
+            className="text-terra dark:text-[#E58A5F]"
           />
         );
       })}

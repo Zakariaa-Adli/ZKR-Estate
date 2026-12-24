@@ -34,12 +34,14 @@ export function BrandLogo({
   href = "/",
   tone = "ink",
   label,
-  size = 36
+  size = 36,
+  textClassName
 }: {
   href?: string;
   tone?: "ink" | "light";
   label: string;
   size?: number;
+  textClassName?: string;
 }) {
   return (
     <Link
@@ -50,8 +52,9 @@ export function BrandLogo({
       <LogoMark size={size} />
       <span
         className={cn(
-          "text-[17px] font-semibold leading-none tracking-tight",
-          tone === "light" ? "text-fg" : "text-on-ink"
+          "whitespace-nowrap text-[17px] font-semibold leading-none tracking-tight",
+          tone === "light" ? "text-fg" : "text-on-ink",
+          textClassName
         )}
       >
         {BRAND_NAME}
