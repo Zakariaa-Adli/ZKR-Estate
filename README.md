@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="#screenshots--visual-evolution">Screenshots</a> ·
+  <a href="#application-screenshots">Screenshots</a> ·
   <a href="#features">Features</a> ·
   <a href="#tech-stack">Tech stack</a> ·
   <a href="#architecture">Architecture</a> ·
@@ -51,62 +51,43 @@ A **live demo** runs on Vercel at [zkr-estate.vercel.app](https://zkr-estate.ver
 
 ---
 
-## Screenshots & visual evolution
+## Application Screenshots
 
-The images below are real captures from the repository's own history: the **Before** column comes from the original dark generic interface (`public/screens/`); the **After** column comes from the redesigned application (final M5/M6 build, English default, Lalezar Arabic display type).
+Real captures of the current ZKR Estate application — desktop and mobile, English and Arabic RTL, light and dark themes, and the role-based workspaces.
 
-### Homepage — Before / After (Desktop)
+### Discover & explore
 
-| Before | After |
+| Homepage | Property search |
 | --- | --- |
-| ![Old dark homepage with generic purple-blue gradient hero](docs/screenshots/before-home.jpg) | ![ZKR Estate homepage in the Atlantique Editorial style](docs/screenshots/after-home.jpg) |
-| Before — generic dark hero with placeholder stats | After — editorial hero, real search, Fraunces headings |
+| <img src="docs/screenshots/after-home.jpg" alt="ZKR Estate homepage with editorial hero and quick property search" /> | <img src="docs/screenshots/after-properties.jpg" alt="Property search with city, type, budget and bedroom filters" /> |
 
-### Property search — Before / After
-
-| Before | After |
+| Property detail | Dark mode |
 | --- | --- |
-| ![Old properties grid in dark mode](docs/screenshots/before-properties.jpg) | ![Property search and filters in English](docs/screenshots/after-properties.jpg) |
-| Before — dark cards, dollar prices, no working filters | After — filters, MAD pricing, property cards with specs |
+| <img src="docs/screenshots/after-property-detail.jpg" alt="Property detail page with gallery, key facts and agent contact card" /> | <img src="docs/screenshots/after-home-dark.jpg" alt="ZKR Estate homepage in dark mode showing featured listings" /> |
 
-### Authentication — Before / After
+### Mobile & Arabic RTL
 
-| Before | After — Sign in | After — Create account |
-| --- | --- | --- |
-| ![Old dark login screen](docs/screenshots/before-login.jpg) | ![New sign-in page with branded background](docs/screenshots/after-login.jpg) | ![New registration page](docs/screenshots/after-register.jpg) |
-| Before | After — Sign in | After — Register |
-
-### Dashboard — Before / After
-
-| Before | After — User workspace |
+| Desktop — Arabic RTL | Mobile — English (390 px) |
 | --- | --- |
-| ![Old dark dashboard with gradient cards and placeholder charts](docs/screenshots/before-dashboard.jpg) | ![User dashboard with overview, stats and activity](docs/screenshots/after-dashboard-user.jpg) |
-| Before — generic dark dashboard | After — role-aware workspace |
+| <img src="docs/screenshots/after-home-arabic.jpg" alt="Arabic RTL homepage with Lalezar display typography" /> | <img src="docs/screenshots/after-home-mobile.jpg" alt="English homepage on a 390 px mobile viewport" width="320" /> |
 
-### Arabic typography — Before / After
-
-| Before — Noto Naskh Arabic | After — Lalezar display headlines |
+| Mobile — Arabic RTL (390 px) | Admin — Arabic RTL, dark mode |
 | --- | --- |
-| ![Arabic homepage with Noto Naskh Arabic headings](docs/screenshots/before-arabic.jpg) | ![Arabic RTL homepage with Lalezar headlines](docs/screenshots/after-home-arabic.jpg) |
-| Before — lighter Naskh headings | After — bold Lalezar display face, IBM Plex Sans Arabic body |
+| <img src="docs/screenshots/after-home-arabic-mobile.jpg" alt="Arabic RTL homepage on a 390 px mobile viewport" width="320" /> | <img src="docs/screenshots/after-admin-arabic-dark.jpg" alt="Admin overview in Arabic RTL and dark mode" /> |
 
-| Arabic RTL — Mobile (390 px) | Admin — Arabic RTL, Dark mode |
+### Accounts & workspaces
+
+| Sign in | Create account |
 | --- | --- |
-| <img src="docs/screenshots/after-home-arabic-mobile.jpg" alt="Arabic RTL homepage on mobile" width="320" /> | <img src="docs/screenshots/after-admin-arabic-dark.jpg" alt="Arabic admin overview in dark mode" width="560" /> |
+| <img src="docs/screenshots/after-login.jpg" alt="Branded sign-in page" /> | <img src="docs/screenshots/after-register.jpg" alt="Branded registration page" /> |
 
-### More of the product
-
-| Property details | Agent workspace |
+| User workspace | Agent workspace |
 | --- | --- |
-| ![Property detail page with gallery, facts and agent card](docs/screenshots/after-property-detail.jpg) | ![Agent dashboard listing management](docs/screenshots/after-dashboard-agent.jpg) |
-| **Admin overview** | **Admin — RTL & Dark** |
-| ![Admin overview with real metrics](docs/screenshots/after-admin.jpg) | ![Admin overview in Arabic, dark mode](docs/screenshots/after-admin-arabic-dark.jpg) |
+| <img src="docs/screenshots/after-dashboard-user.jpg" alt="User workspace with overview, favorites, appointments and messages" /> | <img src="docs/screenshots/after-dashboard-agent.jpg" alt="Agent workspace with listing management" /> |
 
-| Homepage — Dark mode (Desktop) | Homepage — Mobile (390 px) |
-| --- | --- |
-| ![Homepage in dark mode](docs/screenshots/after-home-dark.jpg) | <img src="docs/screenshots/after-home-mobile.jpg" alt="Homepage on a 390 px mobile viewport" width="300" /> |
-
-More QA evidence (M2–M5 captures, reports and visual reviews) is kept under [`discovery/`](discovery/).
+<p align="center">
+  <img src="docs/screenshots/after-admin.jpg" alt="Admin overview with platform metrics and activity" width="880" />
+</p>
 
 ---
 
@@ -188,7 +169,7 @@ No email verification or password-reset flow, no transactional email delivery, n
 - `src/lib/` — i18n (`t(en, fr, ar, es)` translator, locale constants), formatting, labels, validation, auth, authorization, rate limits, Prisma client.
 - `prisma/` — schema, SQL migrations and deterministic seed data (demo users, 9 properties).
 - `tests/` & `e2e/` — Vitest unit tests and HTTP E2E tests.
-- `discovery/` — milestone QA reports, before/after captures and design decisions.
+- `discovery/` — milestone QA reports, captures and design decisions.
 
 ---
 
@@ -332,7 +313,7 @@ ZKR-Estate/
 ├── .github/workflows/ci.yml     # typecheck, lint, unit, build, migration check, E2E
 ├── docs/
 │   ├── architecture.svg         # architecture diagram used in this README
-│   └── screenshots/             # optimized README before/after images
+│   └── screenshots/             # optimized README product screenshots
 ├── discovery/                   # milestone QA reports, captures and design decisions
 ├── e2e/                         # HTTP E2E suites (M0, M4)
 ├── prisma/
@@ -343,7 +324,7 @@ ZKR-Estate/
 │   ├── images/hero/             # hero background
 │   ├── logo/                    # official ZKR monochrome logo
 │   ├── properties/              # seed listing photos
-│   └── screens/                 # original pre-redesign screenshots
+│   └── screens/                 # legacy screen assets
 ├── src/
 │   ├── app/                     # App Router: (main), (auth), dashboard, admin, api
 │   ├── components/              # brand, home, layout, property, providers, search, ui, dashboard
@@ -371,6 +352,6 @@ For project inquiries, use the email above. The public contact details shown in 
 
 ## Ownership & license
 
-© Zakariaa-Adli. All rights reserved. No open-source license file is included in this repository; the "MIT License" mention in earlier revisions of this README had no accompanying license file and is not granted here.
+© Zakariaa-Adli. All rights reserved. No open-source license is granted; this repository includes no license file.
 
 Brand assets (`public/logo/`) belong to ZKR Estate and must not be replaced or altered without the owner's approval. Typography uses Google Fonts under the SIL Open Font License (Fraunces, Inter, Lalezar, IBM Plex Sans Arabic). Third-party skill references under `.agents/skills/` keep their own licenses (see `.agents/skills/ATTRIBUTION.md`).
