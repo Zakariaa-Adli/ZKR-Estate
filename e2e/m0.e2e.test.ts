@@ -314,6 +314,36 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  // Remove only rows created by this test run (all test emails contain RUN_ID).
+  // Seeded accounts and properties are preserved.
+  const testUsers = await prisma.user.findMany({
+    where: { email: { contains: RUN_ID } },
+    select: { id: true }
+  });
+  const testUserIds = testUsers.map((row) => row.id);
+
+  await prisma.property.deleteMany({ where: { title: { contains: RUN_ID } } });
+  await prisma.message.deleteMany({ where: { content: { contains: RUN_ID } } });
+  if (testUserIds.length > 0) {
+    await prisma.message.deleteMany({
+      where: {
+        OR: [
+          { senderId: { in: testUserIds } },
+          { receiverId: { in: testUserIds } }
+        ]
+      }
+    });
+    await prisma.favorite.deleteMany({
+      where: { userId: { in: testUserIds } }
+    });
+    await prisma.appointment.deleteMany({
+      where: { userId: { in: testUserIds } }
+    });
+    await prisma.user.deleteMany({ where: { id: { in: testUserIds } } });
+  }
+  // The suite runs against a dedicated test database and resets counters in
+  // beforeAll, so clearing remaining limiter rows returns the DB to its start.
+  await prisma.rateLimit.deleteMany({});
   await prisma.$disconnect();
 });
 

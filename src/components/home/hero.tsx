@@ -1,70 +1,95 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
-import { SearchSection } from "@/components/search/search-section";
+import { ArrowRight, Plus } from "lucide-react";
+import { buttonStyles } from "@/components/ui/button";
+import { HeroSearch } from "@/components/search/hero-search";
+import { ZelligeStar } from "@/components/ui/section-header";
+import { cn } from "@/lib/utils";
+import type { Translator } from "@/lib/i18n";
+import type { SessionUser } from "@/types";
 
-export function Hero() {
+interface HeroProps {
+  t: Translator;
+  user: SessionUser | null;
+}
+
+const listPropertyHref = (user: SessionUser | null) =>
+  user
+    ? "/dashboard/properties"
+    : `/login?callbackUrl=${encodeURIComponent("/dashboard/properties")}`;
+
+export function Hero({ t, user }: HeroProps) {
   return (
-    <section className="relative overflow-hidden bg-slate-950 text-white">
-      <div className="absolute inset-0 bg-[url('/images/hero/background.jpg')] bg-cover bg-center scale-105" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(249,115,22,0.20),transparent_32%),radial-gradient(circle_at_top_right,rgba(56,189,248,0.12),transparent_28%),linear-gradient(to_bottom,rgba(2,6,23,0.38),rgba(2,6,23,0.82),rgba(2,6,23,0.96))]" />
-      <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.04),transparent_20%,transparent_80%,rgba(255,255,255,0.03))]" />
-      <div className="absolute top-[-8rem] left-[-6rem] h-[28rem] w-[28rem] rounded-full bg-brand-500/20 blur-3xl" />
-      <div className="absolute bottom-[-10rem] right-[-4rem] h-[30rem] w-[30rem] rounded-full bg-cyan-400/10 blur-3xl" />
-      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent" />
+    <section
+      aria-labelledby="hero-heading"
+      className="relative isolate overflow-hidden bg-ink-atl"
+    >
+      <Image
+        src="/images/hero/background.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover object-[64%_58%] sm:object-[60%_55%]"
+      />
+      <div
+        aria-hidden="true"
+        className="-z-10 absolute inset-0 bg-[linear-gradient(180deg,rgba(13,31,34,0.62)_0%,rgba(13,31,34,0.54)_45%,rgba(13,31,34,0.86)_100%)]"
+      />
 
-      <div className="container-app relative py-24 md:py-32">
+      <div className="container-app pb-12 pt-14 sm:pb-14 sm:pt-16 md:pb-16 md:pt-20 lg:pb-20 lg:pt-24">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-medium tracking-wide text-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-xl animate-fade-in-up opacity-0">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)] animate-pulse" />
-            Over 10,000+ properties available
-          </div>
+          <p className="flex items-center justify-center gap-2 text-[13px] font-semibold text-zellige-light sm:text-sm">
+            <ZelligeStar className="text-zellige-light" />
+            {t("Immobilier au Maroc", "عقارات في المغرب")}
+          </p>
 
           <h1
-            className="mx-auto mb-6 max-w-4xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-white md:text-6xl lg:text-7xl animate-fade-in-up opacity-0"
-            style={{ animationDelay: "100ms" }}
+            id="hero-heading"
+            className="mt-5 font-display text-[2.25rem] font-medium leading-[1.1] tracking-[-0.015em] text-on-ink xs:text-[2.625rem] sm:text-[3.25rem] sm:leading-[1.05] lg:text-[4rem] xl:text-[4.5rem]"
           >
-            Find a place you&apos;ll love to{" "}
-            <span className="bg-gradient-to-r from-brand-300 via-orange-200 to-cyan-200 bg-clip-text italic text-transparent">
-              call home
+            <span className="block">
+              {t("Find a place you'll love to", "اعثر على مكان تحب")}
+            </span>
+            <span className="mt-1 block font-normal italic text-[#F2B594] rtl:not-italic">
+              {t("call home", "أن تسميه وطنًا")}
             </span>
           </h1>
 
-          <p
-            className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg animate-fade-in-up opacity-0"
-            style={{ animationDelay: "200ms" }}
-          >
-            Discover thousands of properties for sale and rent. Connect directly
-            with verified agents and book viewings in minutes.
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-on-ink/90 sm:mt-6 sm:text-[18px] lg:text-[19px]">
+            {t(
+              "Discover thousands of properties for sale and rent. Connect directly with verified agents and book viewings in minutes.",
+              "اكتشف آلاف العقارات للبيع والكراء. تواصل مباشرة مع وكلاء موثوقين واحجز زياراتك في دقائق."
+            )}
           </p>
 
-          <div
-            className="flex flex-wrap items-center justify-center gap-4 animate-fade-in-up opacity-0"
-            style={{ animationDelay: "300ms" }}
-          >
+          <div className="mx-auto mt-7 flex w-full max-w-xs flex-col items-stretch gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
             <Link
               href="/properties"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-600/35"
+              className={buttonStyles(
+                "primary",
+                "lg",
+                "min-h-12 w-full px-6 sm:w-auto"
+              )}
             >
-              Browse properties
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              {t("Browse properties", "تصفح العقارات")}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
             <Link
-              href="/register"
-              className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-white/28 hover:bg-white/15 hover:shadow-[0_12px_36px_rgba(0,0,0,0.16)]"
+              href={listPropertyHref(user)}
+              className={cn(
+                buttonStyles("secondary", "lg", "min-h-12 w-full px-6 sm:w-auto"),
+                "border-on-ink/55 bg-transparent text-on-ink hover:border-on-ink hover:bg-white/10 active:bg-white/15"
+              )}
             >
-              <Search className="h-4 w-4" />
-              List your property
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              {t("List your property", "اعرض عقارك")}
             </Link>
           </div>
         </div>
 
-        <div
-          className="mt-14 animate-fade-in-up opacity-0 md:mt-16"
-          style={{ animationDelay: "400ms" }}
-        >
-          <div className="mx-auto max-w-5xl rounded-[1.75rem] border border-white/10 bg-white/5 p-2 shadow-[0_24px_80px_rgba(0,0,0,0.26)] backdrop-blur-2xl">
-            <SearchSection variant="hero" />
-          </div>
+        <div className="mx-auto mt-9 max-w-5xl text-start sm:mt-11 lg:mt-12">
+          <HeroSearch />
         </div>
       </div>
     </section>

@@ -1,97 +1,234 @@
+import {
+  Building2,
+  CalendarDays,
+  MessageSquare,
+  ShieldCheck,
+  UserCog,
+  Users
+} from "lucide-react";
 import prisma from "@/lib/prisma";
-import { StatsCard } from "@/components/dashboard/stats-card";
+import { auth } from "@/lib/auth";
+import { getTranslator } from "@/lib/i18n-server";
+import { PageHeader } from "@/components/ui/page-header";
+import { Alert } from "@/components/ui/alert";
+import { ButtonLink } from "@/components/ui/button";
+import { StatCard } from "@/components/dashboard/stat-card";
 import { ChartsGrid } from "@/components/dashboard/charts-grid";
-import { ActivityFeed } from "@/components/dashboard/activity-feed";
-import { Users, Home, MessageSquare, Calendar, ShieldCheck, UserCog } from "lucide-react";
+import {
+  ActivityFeed,
+  type ActivityItem
+} from "@/components/dashboard/activity-feed";
+import { formatDate } from "@/lib/utils";
 
-function generateChartData(records: { createdAt: Date }[], days: number = 30) {
-  const data = Array(days).fill(0);
-  const now = new Date();
-  records.forEach((r) => {
-    const diff = Math.floor((now.getTime() - new Date(r.createdAt).getTime()) / (1000 * 60 * 60 * 24));
-    if (diff >= 0 && diff < days) data[days - 1 - diff]++;
+function dailySeries(records: { createdAt: Date }[], days = 30) {
+  const data = Array<number>(days).fill(0);
+  const now = Date.now();
+  records.forEach((record) => {
+    const diff = Math.floor(
+      (now - new Date(record.createdAt).getTime()) / (1000 * 60 * 60 * 24)
+    );
+    if (diff >= 0 && diff < days) data[days - 1 - diff] += 1;
   });
   return data;
 }
 
 export default async function AdminOverviewPage() {
-  const [users, properties, messages, appointments, agents, admins] = await Promise.all([
-    prisma.user.count(),
-    prisma.property.count(),
-    prisma.message.count(),
-    prisma.appointment.count(),
-    prisma.user.count({ where: { role: "AGENT" } }),
-    prisma.user.count({ where: { role: "ADMIN" } })
-  ]);
+  await auth();
+  const { locale, t } = await getTranslator();
 
-  const thirtyDaysAgo = new Date();
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+  let loadError = false;
+  let totals = { users: 0, properties: 0, messages: 0, appointments: 0, agents: 0, admins: 0 };
+  let propertySeries = Array<number>(30).fill(0);
+  let appointmentSeries = Array<number>(30).fill(0);
+  let activities: ActivityItem[] = [];
 
-  const [recentProperties, recentAppointments, recentUsers, recentMessages] = await Promise.all([
-    prisma.property.findMany({
-      where: { createdAt: { gte: thirtyDaysAgo } },
+  try {
+    const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    const [
+      users,
+      properties,
+      messages,
+      appointments,
+      agents,
+      admins,
+      recentProperties,
+      recentAppointments,
+      recentUsers,
+      recentMessages
+    ] = await Promise.all([
+      prisma.user.count(),
+      prisma.property.count(),
+      prisma.message.count(),
+      prisma.appointment.count(),
+      prisma.user.count({ where: { role: "AGENT" } }),
+      prisma.user.count({ where: { role: "ADMIN" } }),
+      prisma.property.findMany({
+        where: { createdAt: { gte: thirtyDaysAgo } },
+        select: { createdAt: true }
+      }),
+      prisma.appointment.findMany({
+        where: { createdAt: { gte: thirtyDaysAgo } },
+        select: { createdAt: true }
+      }),
+      prisma.user.findMany({
+        where: { createdAt: { gte: thirtyDaysAgo } },
+        select: { id: true, name: true, createdAt: true },
+        orderBy: { createdAt: "desc" },
+        take: 5
+      }),
+      prisma.message.findMany({
+        where: { createdAt: { gte: thirtyDaysAgo } },
+        select: {
+          id: true,
+          content: true,
+          createdAt: true,
+          sender: { select: { name: true } },
+          receiver: { select: { name: true } }
+        },
+        orderBy: { createdAt: "desc" },
+        take: 5
+      })
+    ]);
+
+    totals = { users, properties, messages, appointments, agents, admins };
+    propertySeries = dailySeries(recentProperties);
+    appointmentSeries = dailySeries(recentAppointments);
+
+    const recentPropertyRows = await prisma.property.findMany({
       select: { id: true, title: true, createdAt: true },
       orderBy: { createdAt: "desc" },
-      take: 50
-    }),
-    prisma.appointment.findMany({
-      where: { createdAt: { gte: thirtyDaysAgo } },
-      select: { id: true, createdAt: true, property: { select: { title: true } } },
+      take: 5
+    });
+    const recentAppointmentRows = await prisma.appointment.findMany({
+      select: {
+        id: true,
+        date: true,
+        createdAt: true,
+        property: { select: { title: true } }
+      },
       orderBy: { createdAt: "desc" },
-      take: 50
-    }),
-    prisma.user.findMany({
-      where: { createdAt: { gte: thirtyDaysAgo } },
-      select: { id: true, name: true, createdAt: true },
-      orderBy: { createdAt: "desc" },
-      take: 50
-    }),
-    prisma.message.findMany({
-      where: { createdAt: { gte: thirtyDaysAgo } },
-      select: { id: true, content: true, createdAt: true },
-      orderBy: { createdAt: "desc" },
-      take: 50
-    })
-  ]);
+      take: 5
+    });
 
-  const activities = [
-    ...recentProperties.map((p) => ({ id: p.id, type: "property" as const, title: "Property Listed", description: p.title, timestamp: p.createdAt })),
-    ...recentAppointments.map((a) => ({ id: a.id, type: "appointment" as const, title: "Appointment Booked", description: a.property.title, timestamp: a.createdAt })),
-    ...recentUsers.map((u) => ({ id: u.id, type: "favorite" as const, title: "New Signup", description: u.name, timestamp: u.createdAt })),
-    ...recentMessages.map((m) => ({ id: m.id, type: "message" as const, title: "New Message", description: m.content.slice(0, 40) + (m.content.length > 40 ? "…" : ""), timestamp: m.createdAt }))
-  ]
-    .sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime())
-    .slice(0, 8);
+    const items: ActivityItem[] = [
+      ...recentPropertyRows.map((p) => ({
+        id: p.id,
+        type: "property" as const,
+        title: t("Bien publié", "عقار منشور"),
+        description: p.title,
+        timestamp: p.createdAt
+      })),
+      ...recentAppointmentRows.map((a) => ({
+        id: a.id,
+        type: "appointment" as const,
+        title: t("Demande de visite", "طلب زيارة"),
+        description: `${a.property.title} — ${formatDate(a.date, locale, true)}`,
+        timestamp: a.createdAt
+      })),
+      ...recentUsers.map((u) => ({
+        id: u.id,
+        type: "user" as const,
+        title: t("Nouvel inscrit", "مستخدم جديد"),
+        description: u.name,
+        timestamp: u.createdAt
+      })),
+      ...recentMessages.map((m) => ({
+        id: m.id,
+        type: "message" as const,
+        title: t(
+          `Message de ${m.sender.name} à ${m.receiver.name}`,
+          `رسالة من ${m.sender.name} إلى ${m.receiver.name}`
+        ),
+        description: m.content.slice(0, 80),
+        timestamp: m.createdAt
+      }))
+    ];
+
+    activities = items
+      .sort(
+        (a, b) =>
+          new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+      )
+      .slice(0, 8);
+  } catch (error) {
+    loadError = true;
+    console.error("Failed to load admin overview:", error);
+  }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-3xl font-medium tracking-tight text-white">
-          Admin Overview
-        </h1>
-        <p className="mt-1 text-zinc-400">
-          Platform-wide statistics and activity across ZKR Estate.
-        </p>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatsCard label="Total Users" value={users} icon={Users} />
-        <StatsCard label="Total Properties" value={properties} icon={Home} />
-        <StatsCard label="Messages" value={messages} icon={MessageSquare} />
-        <StatsCard label="Appointments" value={appointments} icon={Calendar} />
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <StatsCard label="Agents" value={agents} icon={UserCog} />
-        <StatsCard label="Admins" value={admins} icon={ShieldCheck} />
-      </div>
-
-      <ChartsGrid
-        propertyData={generateChartData(recentProperties)}
-        appointmentData={generateChartData(recentAppointments)}
+    <div className="space-y-6 md:space-y-8">
+      <PageHeader
+        eyebrow={t("Administration", "الإدارة")}
+        title={t("Vue d'ensemble", "نظرة عامة")}
+        description={t(
+          "Chiffres réels et activité récente sur l'ensemble de la plateforme.",
+          "أرقام حقيقية والنشاط الأخير على كامل المنصة."
+        )}
       />
 
-      <ActivityFeed activities={activities} />
+      {loadError ? (
+        <Alert
+          variant="error"
+          title={t("Impossible de charger les statistiques.", "تعذّر تحميل الإحصائيات.")}
+          action={
+            <ButtonLink href="/admin" variant="secondary" size="sm">
+              {t("Réessayer", "إعادة المحاولة")}
+            </ButtonLink>
+          }
+        >
+          {t(
+            "La base de données n'est pas disponible pour le moment.",
+            "قاعدة البيانات غير متاحة حاليًا."
+          )}
+        </Alert>
+      ) : (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <StatCard label={t("Utilisateurs", "المستخدمون")} value={totals.users} icon={Users} />
+            <StatCard label={t("Biens", "العقارات")} value={totals.properties} icon={Building2} />
+            <StatCard
+              label={t("Rendez-vous", "المواعيد")}
+              value={totals.appointments}
+              icon={CalendarDays}
+            />
+            <StatCard label={t("Messages", "الرسائل")} value={totals.messages} icon={MessageSquare} />
+            <StatCard label={t("Agents", "الوكلاء")} value={totals.agents} icon={UserCog} />
+            <StatCard
+              label={t("Administrateurs", "المسؤولون")}
+              value={totals.admins}
+              icon={ShieldCheck}
+            />
+          </div>
+
+          <ChartsGrid
+            primary={{
+              title: t("Biens publiés", "العقارات المنشورة"),
+              description: t(
+                "Nouvelles annonces sur les 30 derniers jours.",
+                "الإعلانات الجديدة خلال آخر 30 يومًا."
+              ),
+              data: propertySeries
+            }}
+            secondary={{
+              title: t("Demandes de visite", "طلبات الزيارة"),
+              description: t(
+                "Demandes créées sur les 30 derniers jours.",
+                "الطلبات المنشأة خلال آخر 30 يومًا."
+              ),
+              data: appointmentSeries
+            }}
+          />
+
+          <ActivityFeed
+            activities={activities}
+            emptyTitle={t("Aucune activité récente", "لا يوجد نشاط حديث")}
+            emptyDescription={t(
+              "Les nouvelles annonces, inscriptions et demandes apparaîtront ici.",
+              "ستظهر هنا الإعلانات والتسجيلات والطلبات الجديدة."
+            )}
+          />
+        </>
+      )}
     </div>
   );
 }

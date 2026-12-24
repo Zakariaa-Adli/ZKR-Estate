@@ -1,34 +1,65 @@
+import { CircleAlert } from "lucide-react";
+import type { TextareaHTMLAttributes } from "react";
+import { forwardRef, useId } from "react";
 import { cn } from "@/lib/utils";
-import { TextareaHTMLAttributes, forwardRef } from "react";
 
-interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   error?: string;
+  helper?: string;
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, label, error, id, ...props }, ref) => {
+  ({ className, label, error, helper, id, required, rows = 4, ...props }, ref) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const errorId = `${inputId}-error`;
+    const helperId = `${inputId}-helper`;
+    const describedBy =
+      [error ? errorId : null, helper ? helperId : null].filter(Boolean).join(" ") ||
+      undefined;
+
     return (
       <div className="w-full">
-        {label && (
+        {label ? (
           <label
-            htmlFor={id}
-            className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+            htmlFor={inputId}
+            className="mb-1.5 block text-[13px] font-semibold leading-[18px] text-fg"
           >
             {label}
+            {required ? (
+              <span className="ms-0.5 font-normal text-muted" aria-hidden="true">
+                {" "}
+                *
+              </span>
+            ) : null}
           </label>
-        )}
+        ) : null}
         <textarea
           ref={ref}
-          id={id}
-          className={cn(
-            "min-h-[100px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-brand-400 dark:focus:ring-brand-400/20",
-            error && "border-red-500 dark:border-red-400",
-            className
-          )}
+          id={inputId}
+          rows={rows}
+          required={required}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          className={cn("field-control min-h-[104px] py-2.5", className)}
           {...props}
         />
-        {error && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{error}</p>}
+        {helper && !error ? (
+          <p id={helperId} className="mt-1.5 text-xs leading-5 text-muted">
+            {helper}
+          </p>
+        ) : null}
+        {error ? (
+          <p
+            id={errorId}
+            role="alert"
+            className="mt-1.5 flex items-start gap-1.5 text-xs font-medium leading-5 text-danger-text"
+          >
+            <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{error}</span>
+          </p>
+        ) : null}
       </div>
     );
   }

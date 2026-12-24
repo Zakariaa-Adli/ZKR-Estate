@@ -2,48 +2,44 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-type Theme = "light" | "dark" | "system";
+export type Theme = "light" | "dark";
 
 interface ThemeContextType {
   theme: Theme;
   setTheme: (theme: Theme) => void;
-  resolvedTheme: "light" | "dark";
+  resolvedTheme: Theme;
+  toggleTheme: () => void;
 }
 
+const STORAGE_KEY = "theme";
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("system");
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
+  const [theme, setThemeState] = useState<Theme>("light");
 
-  // Load theme from localStorage on mount
+  // Read the stored preference once on mount (the inline ThemeScript already
+  // applied the class before hydration to avoid a flash).
   useEffect(() => {
-    const stored = localStorage.getItem("theme") as Theme | null;
-    if (stored) {
-      setTheme(stored);
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "dark" || stored === "light") {
+      setThemeState(stored);
     }
   }, []);
 
-  // Apply theme to document
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
-
-    let resolved: "light" | "dark" = "light";
-
-    if (theme === "system") {
-      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    } else {
-      resolved = theme;
-    }
-
-    root.classList.add(resolved);
-    setResolvedTheme(resolved);
-    localStorage.setItem("theme", theme);
+    root.classList.add(theme);
+    localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
+  const setTheme = (next: Theme) => setThemeState(next);
+  const toggleTheme = () => setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>
+    <ThemeContext.Provider
+      value={{ theme, setTheme, resolvedTheme: theme, toggleTheme }}
+    >
       {children}
     </ThemeContext.Provider>
   );
@@ -57,28 +53,12 @@ export function useTheme() {
   return context;
 }
 
-// Inline script to prevent flash of unstyled content
+/** Applies the stored theme before first paint. Light is the default. */
 export function ThemeScript() {
   return (
     <script
       dangerouslySetInnerHTML={{
-        __html: `
-          (function() {
-            try {
-              const theme = localStorage.getItem('theme');
-              const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-              
-              let resolvedTheme = 'light';
-              if (theme === 'dark' || (theme === 'system' && prefersDark)) {
-                resolvedTheme = 'dark';
-              }
-              
-              document.documentElement.classList.add(resolvedTheme);
-            } catch (e) {
-              document.documentElement.classList.add('light');
-            }
-          })();
-        `
+        __html: `(function(){try{var t=localStorage.getItem('theme');document.documentElement.classList.add(t==='dark'?'dark':'light');}catch(e){document.documentElement.classList.add('light');}})();`
       }}
     />
   );

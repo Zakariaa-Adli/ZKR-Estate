@@ -1,17 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { Suspense, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, Suspense } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ZelligeStar } from "@/components/ui/section-header";
+import { useLocale } from "@/components/providers/locale-provider";
 import { loginSchema, LoginInput } from "@/lib/validations";
 
 function LoginForm() {
+  const { t } = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
   const rawCallbackUrl = searchParams.get("callbackUrl") || "/dashboard";
@@ -21,6 +25,7 @@ function LoginForm() {
       : "/dashboard";
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -39,76 +44,135 @@ function LoginForm() {
         redirect: false
       });
       if (res?.error === "rate_limited") {
-        setError("Too many sign-in attempts. Please try again later.");
+        setError(
+          t(
+            "Trop de tentatives de connexion. Réessayez dans quelques minutes.",
+            "محاولات دخول كثيرة. حاول مرة أخرى بعد بضع دقائق."
+          )
+        );
         return;
       }
       if (res?.error) {
-        setError("Invalid email or password");
+        setError(
+          t(
+            "Adresse e-mail ou mot de passe incorrect.",
+            "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+          )
+        );
         return;
       }
       router.push(callbackUrl);
       router.refresh();
     } catch {
-      setError("Network error. Please try again.");
+      setError(
+        t(
+          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
+          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
+        )
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <Input
-        label="Email"
+        label={t("Adresse e-mail", "البريد الإلكتروني")}
         type="email"
-        placeholder="you@example.com"
-        error={errors.email?.message}
+        inputMode="email"
+        autoComplete="email"
+        placeholder="vous@exemple.ma"
+        error={
+          errors.email
+            ? t("Saisissez une adresse e-mail valide.", "أدخل بريدًا إلكترونيًا صحيحًا.")
+            : undefined
+        }
+        required
         {...register("email")}
       />
       <Input
-        label="Password"
-        type="password"
+        label={t("Mot de passe", "كلمة المرور")}
+        type={showPassword ? "text" : "password"}
+        autoComplete="current-password"
         placeholder="••••••••"
-        error={errors.password?.message}
+        error={
+          errors.password
+            ? t("Le mot de passe est requis.", "كلمة المرور مطلوبة.")
+            : undefined
+        }
+        required
+        trailing={
+          <button
+            type="button"
+            onClick={() => setShowPassword((value) => !value)}
+            aria-label={
+              showPassword
+                ? t("Masquer le mot de passe", "إخفاء كلمة المرور")
+                : t("Afficher le mot de passe", "إظهار كلمة المرور")
+            }
+            aria-pressed={showPassword}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-muted transition-colors duration-fast hover:bg-subtle hover:text-fg"
+          >
+            {showPassword ? (
+              <EyeOff className="h-[18px] w-[18px]" aria-hidden="true" />
+            ) : (
+              <Eye className="h-[18px] w-[18px]" aria-hidden="true" />
+            )}
+          </button>
+        }
         {...register("password")}
       />
-      {error && (
-        <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-400">
-          {error}
-        </div>
-      )}
-      <Button type="submit" className="w-full" loading={loading}>
-        Sign in
+      {error ? <Alert variant="error">{error}</Alert> : null}
+      <Button type="submit" className="w-full" size="lg" loading={loading}>
+        {loading
+          ? t("Connexion…", "جارٍ تسجيل الدخول…")
+          : t("Se connecter", "تسجيل الدخول")}
       </Button>
     </form>
   );
 }
 
 export default function LoginPage() {
-  return (
-    <div className="w-full max-w-md px-4">
-      <div className="mb-6 text-center">
-        <Link href="/" className="mb-4 inline-flex items-center gap-2">
-          <div className="relative h-10 w-10 overflow-hidden rounded-lg shadow-md">
-            <Image src="/logo/zkr.jpg" alt="ZKR Estate" fill className="object-cover" sizes="40px" priority />
-          </div>
-          <span className="text-xl font-bold text-slate-900 dark:text-white">ZKR Estate</span>
-        </Link>
-        <h1 className="mt-4 font-display text-3xl font-medium text-slate-900 dark:text-white">Welcome back</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Sign in to access your dashboard
-        </p>
-      </div>
+  const { t } = useLocale();
 
-      <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:border-slate-700/70 dark:bg-slate-800/60">
-        <Suspense fallback={<div className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">Loading...</div>}>
+  return (
+    <div>
+      <p className="flex items-center gap-2 text-xs font-semibold text-zellige dark:text-zellige-light">
+        <ZelligeStar className="h-3.5 w-3.5" />
+        {t("Connexion", "تسجيل الدخول")}
+      </p>
+      <h1 className="mt-2.5 font-display text-[1.5rem] font-medium leading-[1.08] tracking-[-0.015em] text-fg xs:mt-3 xs:text-[1.875rem] sm:text-[2.25rem]">
+        {t("Bon retour.", "مرحبًا بعودتك.")}
+      </h1>
+      <p className="mt-2 text-sm leading-relaxed text-muted">
+        {t(
+          "Connectez-vous pour retrouver votre tableau de bord, vos favoris et vos rendez-vous.",
+          "سجّل الدخول للوصول إلى لوحة التحكم ومفضلتك ومواعيدك."
+        )}
+      </p>
+
+      <div className="mt-6 border-t border-line pt-5">
+        <Suspense
+          fallback={
+            <div className="space-y-4" aria-hidden="true">
+              <div className="skeleton h-[70px] w-full" />
+              <div className="skeleton h-[70px] w-full" />
+              <div className="skeleton h-12 w-full" />
+            </div>
+          }
+        >
           <LoginForm />
         </Suspense>
       </div>
 
-      <p className="mt-4 text-center text-sm text-slate-600 dark:text-slate-400">
-        Don&apos;t have an account?{" "}
-        <Link href="/register" className="font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
-          Create one
+      <p className="mt-4 border-t border-line pt-3.5 text-center text-[13px] text-muted xs:mt-5 xs:pt-4 xs:text-sm">
+        {t("Pas encore de compte ?", "ليس لديك حساب بعد؟")}{" "}
+        <Link
+          href="/register"
+          className="inline-flex min-h-11 items-center font-semibold text-zellige underline underline-offset-4 hover:text-fg dark:text-zellige-light"
+        >
+          {t("Créer un compte", "إنشاء حساب")}
         </Link>
       </p>
     </div>

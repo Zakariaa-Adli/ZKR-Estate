@@ -1,25 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import {
-  Menu,
-  X,
-  User as UserIcon,
-  LogOut,
-  LayoutDashboard,
-  Sun,
-  Moon,
   Heart,
+  LayoutDashboard,
+  LogOut,
+  Menu,
   Search,
-  Bell,
-  Command
+  User as UserIcon,
+  X
 } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
 import { signOut } from "next-auth/react";
-import { cn } from "@/lib/utils";
-import { useTheme } from "@/components/providers/theme-provider";
+import { BrandLogo } from "@/components/brand/logo";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { LanguageSwitch } from "@/components/ui/language-switch";
+import { useLocale } from "@/components/providers/locale-provider";
+import { useDialogBehavior } from "@/components/ui/use-dialog";
+import { roleLabel } from "@/lib/labels";
+import { getInitials } from "@/lib/utils";
 import type { SessionUser } from "@/types";
 
 interface NavbarProps {
@@ -28,310 +28,413 @@ interface NavbarProps {
 
 export function Navbar({ user }: NavbarProps) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const router = useRouter();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t } = useLocale();
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const profileRef = useRef<HTMLDivElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const { resolvedTheme, setTheme } = useTheme();
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+
+  useDialogBehavior(mobileOpen, () => setMobileOpen(false), drawerRef, '[data-drawer-close="true"]');
+  useDialogBehavior(searchOpen, () => setSearchOpen(false), searchRef, "#site-search-input");
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
-        setProfileOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setSearchOpen(true);
       }
-      if (event.key === "Escape") {
-        setSearchOpen(false);
+    };
+    const onClickOutside = (event: MouseEvent) => {
+      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
+        setProfileOpen(false);
       }
     };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onClickOutside);
+    };
   }, []);
 
-  useEffect(() => {
-    if (searchOpen) {
-      document.body.style.overflow = "hidden";
-      const timer = setTimeout(() => searchInputRef.current?.focus(), 50);
-      return () => {
-        clearTimeout(timer);
-        document.body.style.overflow = "";
-      };
-    }
-  }, [searchOpen]);
-
-  useEffect(() => {
-    setMobileMenuOpen(false);
+  const closeAll = () => {
+    setMobileOpen(false);
     setSearchOpen(false);
     setProfileOpen(false);
-  }, [pathname]);
-
-  const handleLogout = async () => {
-    setProfileOpen(false);
-    setMobileMenuOpen(false);
-    await signOut({ redirect: false });
-    window.location.href = "/login";
   };
 
-  const handleSearchSubmit = (event: React.FormEvent) => {
+  const handleLogout = async () => {
+    closeAll();
+    await signOut({ redirect: false });
+    router.push("/login");
+    router.refresh();
+  };
+
+  const submitSearch = (event: React.FormEvent) => {
     event.preventDefault();
     const query = searchQuery.trim();
     setSearchOpen(false);
-    setMobileMenuOpen(false);
     router.push(query ? `/properties?q=${encodeURIComponent(query)}` : "/properties");
   };
 
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/properties", label: "Properties" },
-    { href: "/properties?status=FOR_SALE", label: "Buy" },
-    { href: "/properties?status=FOR_RENT", label: "Rent" }
+    { href: "/", label: t("Accueil", "الرئيسية") },
+    { href: "/properties", label: t("Biens", "العقارات") },
+    { href: "/properties?status=FOR_SALE", label: t("Acheter", "شراء") },
+    { href: "/properties?status=FOR_RENT", label: t("Louer", "كراء") }
   ];
 
   const accountLinks = [
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/dashboard/profile", label: "Settings", icon: UserIcon },
-    { href: "/dashboard/favorites", label: "Saved", icon: Heart }
+    { href: "/dashboard", label: t("Tableau de bord", "لوحة التحكم"), icon: LayoutDashboard },
+    { href: "/dashboard/profile", label: t("Profil", "الملف الشخصي"), icon: UserIcon },
+    { href: "/dashboard/favorites", label: t("Favoris", "المفضلة"), icon: Heart }
   ];
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
-    return pathname.startsWith(href.split("?")[0]);
+    const [path, query] = href.split("?");
+    if (pathname !== path && !pathname.startsWith(`${path}/`)) return false;
+    const status = searchParams.get("status");
+    if (query) return pathname === path && `status=${status ?? ""}` === query;
+    if (path === "/properties") {
+      return !(
+        pathname === "/properties" &&
+        (status === "FOR_SALE" || status === "FOR_RENT")
+      );
+    }
+    return true;
   };
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-slate-200/50 bg-white/80 backdrop-blur-xl dark:border-white/5 dark:bg-[#09090B]/80">
-        <div className="container-app flex h-14 items-center justify-between gap-4">
-          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-            <div className="relative h-7 w-7 overflow-hidden rounded-md shadow-sm">
-              <Image src="/logo/zkr.jpg" alt="ZKR Estate" fill className="object-cover" sizes="28px" priority />
-            </div>
-            <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
-              ZKR Estate
-            </span>
-          </Link>
+      <header className="sticky top-0 z-20 w-full border-b border-white/10 bg-ink-atl text-on-ink">
+        <div className="container-app flex h-16 items-center gap-3 md:h-[68px] lg:h-[72px] lg:gap-6">
+          <BrandLogo href="/" label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")} />
 
-          <nav className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-                  isActive(link.href)
-                    ? "text-slate-900 dark:text-white"
-                    : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav
+            aria-label={t("Navigation principale", "التنقل الرئيسي")}
+            className="hidden items-center gap-1 lg:flex"
+          >
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={
+                    active
+                      ? "relative inline-flex h-[72px] items-center px-3 text-sm font-semibold text-on-ink after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-terra"
+                      : "inline-flex h-[72px] items-center px-3 text-sm font-medium text-on-ink-muted transition-colors duration-fast hover:text-on-ink"
+                  }
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="flex flex-1 items-center justify-end gap-2">
+          <div className="ms-auto flex items-center gap-1 sm:gap-1.5">
             <button
+              type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden md:flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-500 transition-colors hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-400 dark:hover:bg-white/10 w-64"
+              aria-label={t("Rechercher un bien", "البحث عن عقار")}
+              className="hidden h-11 items-center gap-2 rounded-sm border border-white/20 px-3 text-sm text-on-ink-muted transition-colors duration-fast hover:border-white/40 hover:text-on-ink md:inline-flex"
             >
-              <Search className="h-4 w-4" />
-              <span className="flex-1 text-left">Search...</span>
-              <kbd className="pointer-events-none hidden h-5 select-none items-center gap-1 rounded border border-slate-200 bg-white px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex dark:border-white/10 dark:bg-white/5">
-                <Command className="h-3 w-3" />
-                <span>K</span>
+              <Search className="h-4 w-4" aria-hidden="true" />
+              <span className="lg:hidden xl:inline">{t("Rechercher", "بحث")}</span>
+              <kbd className="hidden rounded-xs border border-white/20 px-1.5 py-0.5 font-sans text-xs text-on-ink-muted lg:inline">
+                Ctrl K
               </kbd>
             </button>
-
             <button
+              type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-8 w-8 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 md:hidden dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
-              aria-label="Search"
+              aria-label={t("Rechercher un bien", "البحث عن عقار")}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-on-ink-muted hover:bg-white/10 hover:text-on-ink md:hidden"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
 
-            <button
-              onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
-              className="flex h-8 w-8 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
-              aria-label="Toggle theme"
-            >
-              {resolvedTheme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-            </button>
-
-            {user && (
-              <button className="relative hidden h-8 w-8 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:flex dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white">
-                <Bell className="h-4 w-4" />
-                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brand-500" />
-              </button>
-            )}
+            <div className="hidden sm:block">
+              <LanguageSwitch onInk />
+            </div>
+            <div className="hidden sm:block">
+              <ThemeToggle onInk />
+            </div>
 
             {user ? (
               <div className="relative hidden md:block" ref={profileRef}>
                 <button
-                  onClick={() => setProfileOpen(!profileOpen)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 text-[11px] font-bold text-white ring-2 ring-white transition-all hover:ring-slate-200 dark:ring-[#09090B] dark:hover:ring-white/20"
+                  type="button"
+                  onClick={() => setProfileOpen((open) => !open)}
+                  aria-haspopup="menu"
+                  aria-expanded={profileOpen}
+                  className="inline-flex h-11 items-center gap-2 rounded-sm px-1.5 text-sm font-semibold text-on-ink hover:bg-white/10"
                 >
-                  {user.name?.[0]?.toUpperCase() || "U"}
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-zellige text-xs font-bold text-white">
+                    {getInitials(user.name)}
+                  </span>
+                  <span className="hidden max-w-28 truncate xl:inline">{user.name}</span>
                 </button>
-
-                {profileOpen && (
-                  <div className="absolute right-0 z-50 mt-2 w-56 origin-top-right animate-in fade-in zoom-in-95 duration-200">
-                    <div className="rounded-lg border border-slate-200 bg-white p-1 shadow-lg dark:border-white/10 dark:bg-[#18181B]">
-                      <div className="px-2 py-1.5 mb-1 border-b border-slate-100 dark:border-white/5">
-                        <p className="truncate text-sm font-medium text-slate-900 dark:text-white">{user.name}</p>
-                        <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
-                      </div>
-                      <Link href="/dashboard" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/5">
-                        <LayoutDashboard className="h-4 w-4" /> Dashboard
-                      </Link>
-                      <Link href="/dashboard/profile" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/5">
-                        <UserIcon className="h-4 w-4" /> Settings
-                      </Link>
-                      <Link href="/dashboard/favorites" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/5">
-                        <Heart className="h-4 w-4" /> Saved
-                      </Link>
-                      <div className="my-1 border-t border-slate-100 dark:border-white/5" />
-                      <button onClick={handleLogout} className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20">
-                        <LogOut className="h-4 w-4" /> Sign out
-                      </button>
+                {profileOpen ? (
+                  <div
+                    role="menu"
+                    aria-label={t("Menu du compte", "قائمة الحساب")}
+                    className="absolute end-0 z-50 mt-2 w-64 rounded-md border border-line bg-surface p-1.5 text-fg shadow-md"
+                  >
+                    <div className="border-b border-line px-3 py-2">
+                      <p className="truncate text-sm font-semibold">{user.name}</p>
+                      <p className="truncate text-xs text-muted">{user.email}</p>
+                      <p className="mt-1 text-xs text-zellige dark:text-zellige-light">
+                        {roleLabel(user.role, t)}
+                      </p>
                     </div>
+                    {accountLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        role="menuitem"
+                        href={link.href}
+                        onClick={() => setProfileOpen(false)}
+                        className="flex min-h-11 items-center gap-2 rounded-sm px-3 text-sm text-fg hover:bg-subtle"
+                      >
+                        <link.icon className="h-4 w-4 text-muted" aria-hidden="true" />
+                        {link.label}
+                      </Link>
+                    ))}
+                    <div className="my-1 border-t border-line" />
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleLogout}
+                      className="flex min-h-11 w-full items-center gap-2 rounded-sm px-3 text-sm text-danger-text hover:bg-danger-soft"
+                    >
+                      <LogOut className="h-4 w-4" aria-hidden="true" />
+                      {t("Se déconnecter", "تسجيل الخروج")}
+                    </button>
                   </div>
-                )}
+                ) : null}
               </div>
             ) : (
               <div className="hidden items-center gap-2 md:flex">
-                <Link href="/login" className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/5">Log in</Link>
-                <Link href="/register" className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">Sign up</Link>
+                <Link
+                  href="/login"
+                  className="inline-flex min-h-11 items-center rounded-sm px-3 text-sm font-semibold text-on-ink hover:bg-white/10"
+                >
+                  {t("Connexion", "تسجيل الدخول")}
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex min-h-10 items-center rounded-sm bg-terra px-3.5 text-sm font-semibold text-white hover:bg-terra-hover"
+                >
+                  {t("Créer un compte", "إنشاء حساب")}
+                </Link>
               </div>
             )}
 
-            <button className="flex h-8 w-8 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 lg:hidden dark:hover:bg-white/10" onClick={() => setMobileMenuOpen(true)} aria-label="Open menu">
-              <Menu className="h-5 w-5" />
+            {user ? (
+              <Link
+                href="/dashboard"
+                aria-label={t("Tableau de bord", "لوحة التحكم")}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-zellige text-xs font-bold text-white md:hidden"
+              >
+                {getInitials(user.name)}
+              </Link>
+            ) : (
+              <Link
+                href="/login"
+                aria-label={t("Connexion", "تسجيل الدخول")}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-on-ink-muted hover:bg-white/10 hover:text-on-ink md:hidden"
+              >
+                <UserIcon className="h-[18px] w-[18px]" aria-hidden="true" />
+              </Link>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label={t("Ouvrir le menu", "فتح القائمة")}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-on-ink hover:bg-white/10 lg:hidden"
+            >
+              <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>
       </header>
 
-      {searchOpen && (
-        <div className="fixed inset-0 z-[70] flex items-start justify-center bg-slate-900/50 px-4 pt-20 backdrop-blur-sm sm:pt-28" onClick={() => setSearchOpen(false)}>
+      {searchOpen ? (
+        <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-20 sm:pt-28">
           <div
-            className="w-full max-w-xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#18181B]"
-            onClick={(event) => event.stopPropagation()}
+            className="absolute inset-0 bg-[rgba(11,20,24,0.6)]"
+            aria-hidden="true"
+            onClick={() => setSearchOpen(false)}
+          />
+          <div
+            ref={searchRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("Recherche globale", "البحث الشامل")}
+            tabIndex={-1}
+            className="relative z-10 w-full max-w-xl overflow-hidden rounded-lg border border-line bg-surface text-fg shadow-md"
           >
-            <form onSubmit={handleSearchSubmit} className="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-white/5">
-              <Search className="h-4 w-4 shrink-0 text-slate-400" />
+            <form onSubmit={submitSearch} className="flex items-center gap-3 border-b border-line px-4">
+              <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+              <label htmlFor="site-search-input" className="sr-only">
+                {t("Rechercher un bien", "البحث عن عقار")}
+              </label>
               <input
-                ref={searchInputRef}
+                id="site-search-input"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Search by city, title, or property type..."
-                className="flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-white dark:placeholder:text-slate-500"
+                placeholder={t(
+                  "Ville, titre ou type de bien…",
+                  "مدينة، عنوان أو نوع العقار…"
+                )}
+                className="h-14 min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"
               />
-              <button type="button" onClick={() => setSearchOpen(false)} className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10">
-                <X className="h-4 w-4" />
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                aria-label={t("Fermer la recherche", "إغلاق البحث")}
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-muted hover:bg-subtle hover:text-fg"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </form>
-            <div className="flex items-center justify-between px-4 py-3">
-              <p className="text-xs text-slate-400">Press Enter to search all properties</p>
+            <div className="flex items-center justify-between gap-3 px-4 py-3">
+              <p className="text-xs text-muted">
+                {t("Appuyez sur Entrée pour rechercher dans tous les biens.", "اضغط Enter للبحث في جميع العقارات.")}
+              </p>
               <button
-                onClick={handleSearchSubmit}
-                className="rounded-md bg-brand-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600"
+                type="button"
+                onClick={(event) => submitSearch(event)}
+                className="inline-flex min-h-9 items-center rounded-sm bg-terra px-3 text-xs font-semibold text-white hover:bg-terra-hover"
               >
-                Search
+                {t("Rechercher", "بحث")}
               </button>
             </div>
           </div>
         </div>
-      )}
+      ) : null}
 
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[60] overflow-y-auto bg-white dark:bg-[#09090B] lg:hidden">
-          <div className="container-app flex h-14 items-center justify-between">
-            <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
-              <div className="relative h-7 w-7 overflow-hidden rounded-md"><Image src="/logo/zkr.jpg" alt="ZKR Estate" fill className="object-cover" sizes="28px" /></div>
-              <span className="text-base font-bold text-slate-900 dark:text-white">ZKR Estate</span>
-            </Link>
-            <button onClick={() => setMobileMenuOpen(false)} className="flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10"><X className="h-5 w-5" /></button>
-          </div>
+      {mobileOpen ? (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="absolute inset-0 bg-[rgba(11,20,24,0.6)]"
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("Menu de navigation", "قائمة التنقل")}
+            tabIndex={-1}
+            className="absolute inset-y-0 start-0 flex w-[min(320px,88vw)] flex-col overflow-y-auto bg-surface p-4 text-fg shadow-md"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <BrandLogo
+                href="/"
+                tone="light"
+                label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")}
+                size={32}
+              />
+              <button
+                type="button"
+                data-drawer-close="true"
+                onClick={() => setMobileOpen(false)}
+                aria-label={t("Fermer le menu", "إغلاق القائمة")}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-muted hover:bg-subtle hover:text-fg"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
 
-          <div className="container-app mt-2">
-            <button
-              onClick={() => { setMobileMenuOpen(false); setSearchOpen(true); }}
-              className="flex w-full items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-400"
+            <nav
+              aria-label={t("Navigation mobile", "تنقل الجوال")}
+              className="mt-4 flex flex-col"
             >
-              <Search className="h-4 w-4" />
-              <span>Search properties...</span>
-            </button>
-          </div>
-
-          <div className="container-app mt-4 space-y-1">
-            {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className={cn("block rounded-md px-3 py-2 text-base font-medium", isActive(link.href) ? "bg-slate-100 text-slate-900 dark:bg-white/10 dark:text-white" : "text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-white/5")}>
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="container-app my-4 border-t border-slate-100 dark:border-white/5" />
-
-          <div className="container-app space-y-1 pb-6">
-            {user ? (
-              <>
-                <div className="mb-2 flex items-center gap-3 rounded-md px-3 py-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 text-xs font-bold text-white">
-                    {user.name?.[0]?.toUpperCase() || "U"}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-slate-900 dark:text-white">{user.name}</p>
-                    <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
-                  </div>
-                </div>
-                {accountLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2 rounded-md px-3 py-2 text-base font-medium text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-white/5"
-                  >
-                    <link.icon className="h-4 w-4" /> {link.label}
-                  </Link>
-                ))}
-                <button
-                  onClick={handleLogout}
-                  className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-base font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeAll}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={
+                    isActive(link.href)
+                      ? "flex min-h-12 items-center border-b border-line px-1 text-base font-semibold text-fg"
+                      : "flex min-h-12 items-center border-b border-line px-1 text-base font-medium text-muted hover:text-fg"
+                  }
                 >
-                  <LogOut className="h-4 w-4" /> Sign out
-                </button>
-              </>
-            ) : (
-              <div className="flex flex-col gap-2">
-                <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="rounded-md border border-slate-200 px-3 py-2.5 text-center text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5">Log in</Link>
-                <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="rounded-md bg-slate-900 px-3 py-2.5 text-center text-sm font-medium text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">Sign up</Link>
-              </div>
-            )}
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
 
-            <button
-              onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
-              className="mt-2 flex w-full items-center gap-2 rounded-md px-3 py-2 text-base font-medium text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-white/5"
-            >
-              {resolvedTheme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-              {resolvedTheme === "light" ? "Dark mode" : "Light mode"}
-            </button>
+            <div className="mt-5 space-y-1">
+              {user ? (
+                <>
+                  <div className="mb-2 flex items-center gap-3 px-1 py-2">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-zellige text-sm font-bold text-white">
+                      {getInitials(user.name)}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold">{user.name}</p>
+                      <p className="truncate text-xs text-muted">{roleLabel(user.role, t)}</p>
+                    </div>
+                  </div>
+                  {accountLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={closeAll}
+                      className="flex min-h-12 items-center gap-3 rounded-sm px-2 text-[15px] font-medium text-fg hover:bg-subtle"
+                    >
+                      <link.icon className="h-4 w-4 text-muted" aria-hidden="true" />
+                      {link.label}
+                    </Link>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex min-h-12 w-full items-center gap-3 rounded-sm px-2 text-[15px] font-medium text-danger-text hover:bg-danger-soft"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    {t("Se déconnecter", "تسجيل الخروج")}
+                  </button>
+                </>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <Link
+                    href="/login"
+                    onClick={closeAll}
+                    className="inline-flex min-h-12 items-center justify-center rounded-sm border border-control bg-surface px-4 text-sm font-semibold text-fg hover:bg-subtle"
+                  >
+                    {t("Connexion", "تسجيل الدخول")}
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={closeAll}
+                    className="inline-flex min-h-12 items-center justify-center rounded-sm bg-terra px-4 text-sm font-semibold text-white hover:bg-terra-hover"
+                  >
+                    {t("Créer un compte", "إنشاء حساب")}
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-5 flex items-center justify-between gap-2 border-t border-line pt-4">
+              <LanguageSwitch />
+              <ThemeToggle />
+            </div>
           </div>
         </div>
-      )}
+      ) : null}
     </>
   );
 }

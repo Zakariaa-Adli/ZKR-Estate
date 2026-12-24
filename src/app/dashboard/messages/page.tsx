@@ -1,11 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { MessageSquare, Send } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, MessageSquare, Send } from "lucide-react";
+import { PageHeader } from "@/components/ui/page-header";
+import { Avatar } from "@/components/ui/avatar";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Empty } from "@/components/ui/empty";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { formatDate, getInitials } from "@/lib/utils";
+import { Alert } from "@/components/ui/alert";
+import { Textarea } from "@/components/ui/textarea";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useLocale } from "@/components/providers/locale-provider";
+import { formatDate, cn } from "@/lib/utils";
 import type { SessionUser } from "@/types";
 
 interface Message {
@@ -16,171 +22,378 @@ interface Message {
   receiver: { id: string; name: string; avatar: string | null };
 }
 
+interface Conversation {
+  partner: { id: string; name: string; avatar: string | null };
+  last: Message;
+  count: number;
+}
+
 export default function MessagesPage() {
+  const { locale, t } = useLocale();
   const [messages, setMessages] = useState<Message[]>([]);
   const [me, setMe] = useState<SessionUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
+  const threadEndRef = useRef<HTMLDivElement>(null);
+  const loadedRef = useRef(false);
 
-  useEffect(() => {
-    Promise.all([
-      fetch("/api/messages").then((r) => r.ok ? r.json().catch(() => []) : []),
-      fetch("/api/auth/session").then((r) => r.ok ? r.json().catch(() => null) : null)
-    ]).then(([msgs, session]) => {
+  const load = useCallback(async () => {
+    setLoadError(false);
+    try {
+      const [msgsRes, sessionRes] = await Promise.all([
+        fetch("/api/messages"),
+        fetch("/api/auth/session")
+      ]);
+      if (!msgsRes.ok) throw new Error("Request failed");
+      const msgs = await msgsRes.json();
+      const session = sessionRes.ok ? await sessionRes.json().catch(() => null) : null;
       setMessages(Array.isArray(msgs) ? msgs : []);
-      setMe(session?.user as SessionUser);
-      setLoading(false);
-    }).catch(() => setLoading(false));
+      if (session?.user) setMe(session.user as SessionUser);
+    } catch {
+      setLoadError(true);
+    }
   }, []);
 
-  const conversations = messages.reduce<
-    Record<string, { partner: { id: string; name: string; avatar: string | null }; last: Message; count: number }>
-  >((acc, m) => {
-    if (!me) return acc;
-    const partnerId = m.sender.id === me.id ? m.receiver.id : m.sender.id;
-    const partner = m.sender.id === me.id ? m.receiver : m.sender;
-    if (!acc[partnerId]) {
-      acc[partnerId] = { partner, last: m, count: 0 };
-    }
-    acc[partnerId].count++;
-    if (new Date(m.createdAt) > new Date(acc[partnerId].last.createdAt)) {
-      acc[partnerId].last = m;
-    }
-    return acc;
-  }, {});
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      await load();
+      if (!cancelled) {
+        setLoading(false);
+        loadedRef.current = true;
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [load]);
 
-  const thread = selected
-    ? messages.filter(
-        (m) =>
-          (m.sender.id === selected && m.receiver.id === me?.id) ||
-          (m.receiver.id === selected && m.sender.id === me?.id)
+  const conversations = useMemo<Conversation[]>(() => {
+    if (!me) return [];
+    const map = new Map<string, Conversation>();
+    messages.forEach((message) => {
+      const mine = message.sender.id === me.id;
+      const partner = mine ? message.receiver : message.sender;
+      const existing = map.get(partner.id);
+      if (!existing) {
+        map.set(partner.id, { partner, last: message, count: 1 });
+      } else {
+        existing.count += 1;
+        if (new Date(message.createdAt) > new Date(existing.last.createdAt)) {
+          existing.last = message;
+        }
+      }
+    });
+    return Array.from(map.values()).sort(
+      (a, b) => new Date(b.last.createdAt).getTime() - new Date(a.last.createdAt).getTime()
+    );
+  }, [messages, me]);
+
+  const activeConversation = conversations.find((c) => c.partner.id === selected) ?? null;
+  const thread = useMemo(() => {
+    if (!selected || !me) return [];
+    return messages
+      .filter(
+        (message) =>
+          (message.sender.id === selected && message.receiver.id === me.id) ||
+          (message.receiver.id === selected && message.sender.id === me.id)
       )
-    : [];
+      .sort(
+        (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      );
+  }, [messages, selected, me]);
 
-  const send = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!draft.trim() || !selected || !me) return;
+  useEffect(() => {
+    if (selected && loadedRef.current) {
+      threadEndRef.current?.scrollIntoView({ block: "end" });
+    }
+  }, [thread.length, selected]);
+
+  const sendMessage = async (event?: React.FormEvent) => {
+    event?.preventDefault();
+    if (!selected || !me || sending) return;
+    const content = draft.trim();
+    if (!content) {
+      setSendError(t("Écrivez un message avant l'envoi.", "اكتب رسالة قبل الإرسال."));
+      return;
+    }
+    setSendError(null);
     setSending(true);
     try {
-      await fetch("/api/messages", {
+      const res = await fetch("/api/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content: draft, receiverId: selected })
+        body: JSON.stringify({ content, receiverId: selected })
       });
+      if (!res.ok) {
+        setSendError(
+          res.status === 429
+            ? t(
+                "Trop de messages envoyés. Patientez un instant avant de réessayer.",
+                "أرسلت رسائل كثيرة. انتظر قليلًا قبل المحاولة مرة أخرى."
+              )
+            : t(
+                "Le message n'a pas pu être envoyé. Réessayez.",
+                "تعذّر إرسال الرسالة. حاول مرة أخرى."
+              )
+        );
+        return;
+      }
+      const created = (await res.json().catch(() => null)) as Message | null;
+      if (created?.id) {
+        setMessages((current) => [created, ...current]);
+      } else {
+        await load();
+      }
       setDraft("");
-      const updatedRes = await fetch("/api/messages");
-      const updated = updatedRes.ok ? await updatedRes.json().catch(() => []) : [];
-      setMessages(Array.isArray(updated) ? updated : []);
-    } catch (error) {
-      console.error("Failed to send message:", error);
+    } catch {
+      setSendError(
+        t(
+          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
+          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
+        )
+      );
     } finally {
       setSending(false);
     }
   };
 
-  const convList = Object.values(conversations);
-
   return (
-    <div>
-      <div className="mb-6">
-        <h1 className="font-display text-2xl font-medium text-white">Messages</h1>
-        <p className="mt-1 text-zinc-400">
-          Conversations with agents and users.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow={t("Mon espace", "مساحتي")}
+        title={t("Messages", "الرسائل")}
+        description={t(
+          "Vos échanges avec les agents et les utilisateurs.",
+          "مراسلاتك مع الوكلاء والمستخدمين."
+        )}
+      />
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-zinc-400">Loading...</div>
-      ) : convList.length === 0 ? (
+        <div className="surface-panel space-y-3 p-5" aria-busy="true">
+          <span className="sr-only">{t("Chargement des messages…", "جارٍ تحميل الرسائل…")}</span>
+          <Skeleton className="h-14 w-full" />
+          <Skeleton className="h-14 w-full" />
+          <Skeleton className="h-14 w-full" />
+        </div>
+      ) : loadError ? (
+        <Alert
+          variant="error"
+          title={t("Impossible de charger vos messages.", "تعذّر تحميل رسائلك.")}
+          action={
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setLoading(true);
+                void load().finally(() => setLoading(false));
+              }}
+            >
+              {t("Réessayer", "إعادة المحاولة")}
+            </Button>
+          }
+        >
+          {t("Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.")}
+        </Alert>
+      ) : conversations.length === 0 ? (
         <Empty
           icon={<MessageSquare className="h-6 w-6" />}
-          title="No messages yet"
-          description="Contact an agent from any property page to start a conversation."
-          className="border-white/10 bg-transparent"
-          iconClassName="bg-white/5 text-zinc-400"
-          titleClassName="text-white"
-          descriptionClassName="text-zinc-400"
+          title={t("Aucun message pour le moment", "لا توجد رسائل حاليًا")}
+          description={t(
+            "Contactez un agent depuis la page d'un bien pour démarrer une conversation.",
+            "راسل وكيلًا من صفحة أي عقار لبدء محادثة."
+          )}
+          action={
+            <ButtonLink href="/properties">
+              {t("Parcourir les biens", "تصفح العقارات")}
+            </ButtonLink>
+          }
         />
       ) : (
-        <div className="grid h-[600px] gap-4 overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] backdrop-blur-xl lg:grid-cols-3">
-          <div className="overflow-y-auto border-r border-white/10">
-            {convList.map((c) => (
-              <button
-                key={c.partner.id}
-                onClick={() => setSelected(c.partner.id)}
-                className={
-                  "flex w-full items-center gap-3 border-b border-white/5 p-4 text-left transition " +
-                  (selected === c.partner.id ? "bg-brand-500/10" : "hover:bg-white/5")
-                }
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-sm font-bold text-brand-400">
-                  {getInitials(c.partner.name)}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-semibold text-white">
-                    {c.partner.name}
-                  </div>
-                  <div className="truncate text-xs text-zinc-400">
-                    {c.last.content}
-                  </div>
-                </div>
-              </button>
-            ))}
+        <div className="surface-panel grid min-h-[520px] overflow-hidden md:grid-cols-[280px_minmax(0,1fr)] lg:grid-cols-[320px_minmax(0,1fr)]">
+          <div
+            className={cn(
+              "border-line md:block md:border-e",
+              selected ? "hidden" : "block"
+            )}
+          >
+            <h2 className="border-b border-line bg-subtle px-4 py-3 text-xs font-semibold text-muted">
+              {t("Conversations", "المحادثات")}{" "}
+              <span className="tabular">({conversations.length})</span>
+            </h2>
+            <ul className="max-h-[560px] overflow-y-auto">
+              {conversations.map((conversation) => {
+                const active = selected === conversation.partner.id;
+                return (
+                  <li key={conversation.partner.id} className="border-b border-line last:border-b-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelected(conversation.partner.id);
+                        setSendError(null);
+                      }}
+                      aria-current={active ? "true" : undefined}
+                      className={cn(
+                        "flex min-h-16 w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast",
+                        active ? "bg-zellige-subtle" : "hover:bg-subtle"
+                      )}
+                    >
+                      <Avatar
+                        name={conversation.partner.name}
+                        src={conversation.partner.avatar}
+                        size={38}
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center justify-between gap-2">
+                          <span className="truncate text-sm font-semibold text-fg">
+                            {conversation.partner.name}
+                          </span>
+                          <time
+                            dateTime={new Date(conversation.last.createdAt).toISOString()}
+                            className="shrink-0 text-[11px] text-muted"
+                          >
+                            {formatDate(conversation.last.createdAt, locale, false)}
+                          </time>
+                        </span>
+                        <span className="mt-0.5 block truncate text-xs text-muted">
+                          {conversation.last.sender.id === me?.id
+                            ? `${t("Vous", "أنت")} : `
+                            : ""}
+                          {conversation.last.content}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
-          <div className="flex flex-col lg:col-span-2">
-            {selected ? (
+          <div
+            className={cn(
+              "flex min-h-[420px] flex-col md:flex",
+              selected ? "flex" : "hidden"
+            )}
+          >
+            {selected && activeConversation ? (
               <>
-                <div className="flex-1 space-y-3 overflow-y-auto p-4">
-                  {thread.map((m) => {
-                    const mine = m.sender.id === me?.id;
+                <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(null)}
+                    aria-label={t("Retour aux conversations", "العودة إلى المحادثات")}
+                    className="-ms-1 inline-flex h-11 w-11 items-center justify-center rounded-sm text-muted hover:bg-subtle hover:text-fg md:hidden"
+                  >
+                    <ArrowLeft className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
+                  </button>
+                  <Avatar
+                    name={activeConversation.partner.name}
+                    src={activeConversation.partner.avatar}
+                    size={36}
+                  />
+                  <div className="min-w-0">
+                    <h2 className="truncate text-sm font-semibold text-fg">
+                      {activeConversation.partner.name}
+                    </h2>
+                    <p className="text-xs text-muted">
+                      {t("Conversation", "محادثة")}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex-1 space-y-3 overflow-y-auto bg-page px-4 py-4" aria-live="polite">
+                  {thread.map((message) => {
+                    const mine = message.sender.id === me?.id;
                     return (
                       <div
-                        key={m.id}
-                        className={"flex " + (mine ? "justify-end" : "justify-start")}
+                        key={message.id}
+                        className={cn("flex", mine ? "justify-end" : "justify-start")}
                       >
                         <div
-                          className={
-                            "max-w-[75%] rounded-2xl px-4 py-2 text-sm " +
-                            (mine
-                              ? "bg-brand-600 text-white"
-                              : "bg-white/10 text-white")
-                          }
+                          className={cn(
+                            "max-w-[85%] rounded-md px-3.5 py-2.5 text-sm leading-relaxed sm:max-w-[75%]",
+                            mine
+                              ? "bg-ink-atl text-on-ink"
+                              : "border border-line bg-surface text-fg"
+                          )}
                         >
-                          <div>{m.content}</div>
-                          <div
-                            className={
-                              "mt-1 text-[10px] " +
-                              (mine ? "text-brand-100" : "text-zinc-400")
-                            }
+                          <p className="whitespace-pre-wrap break-words">{message.content}</p>
+                          <time
+                            dateTime={new Date(message.createdAt).toISOString()}
+                            className={cn(
+                              "mt-1.5 block text-[11px]",
+                              mine ? "text-on-ink-muted" : "text-muted"
+                            )}
                           >
-                            {formatDate(m.createdAt)}
-                          </div>
+                            {formatDate(message.createdAt, locale, true)}
+                          </time>
                         </div>
                       </div>
                     );
                   })}
+                  <div ref={threadEndRef} />
                 </div>
+
                 <form
-                  onSubmit={send}
-                  className="flex items-center gap-2 border-t border-white/10 p-3"
+                  onSubmit={sendMessage}
+                  className="border-t border-line bg-surface p-3"
                 >
-                  <Input
-                    placeholder="Type a message..."
+                  {sendError ? (
+                    <div className="mb-2">
+                      <Alert variant="error">{sendError}</Alert>
+                    </div>
+                  ) : null}
+                  <Textarea
+                    aria-label={t("Votre message", "رسالتك")}
+                    placeholder={t("Écrire un message…", "اكتب رسالة…")}
                     value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
-                    className="flex-1"
+                    onChange={(event) => {
+                      setDraft(event.target.value);
+                      if (sendError) setSendError(null);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" && !event.shiftKey) {
+                        event.preventDefault();
+                        void sendMessage();
+                      }
+                    }}
+                    maxLength={2000}
+                    rows={2}
+                    className="min-h-[48px] resize-none"
                   />
-                  <Button type="submit" loading={sending}>
-                    <Send className="h-4 w-4" />
-                  </Button>
+                  <div className="mt-2 flex items-center justify-between gap-3">
+                    <p className="tabular text-xs text-muted">
+                      {t("Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne", "Enter للإرسال · Shift+Enter لسطر جديد")}{" "}
+                      <span className="hidden sm:inline">
+                        ({draft.length}/2000)
+                      </span>
+                    </p>
+                    <Button type="submit" loading={sending} disabled={!draft.trim()}>
+                      <Send className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                      {t("Envoyer", "إرسال")}
+                    </Button>
+                  </div>
                 </form>
               </>
             ) : (
-              <div className="flex flex-1 items-center justify-center text-sm text-zinc-400">
-                Select a conversation
+              <div className="hidden flex-1 flex-col items-center justify-center gap-2 p-8 text-center md:flex">
+                <MessageSquare className="h-7 w-7 text-muted" aria-hidden="true" />
+                <p className="text-sm font-medium text-fg">
+                  {t("Sélectionnez une conversation", "اختر محادثة")}
+                </p>
+                <p className="max-w-xs text-xs leading-relaxed text-muted">
+                  {t(
+                    "Choisissez un contact dans la liste pour lire et poursuivre l'échange.",
+                    "اختر جهة اتصال من القائمة لقراءة المحادثة ومتابعتها."
+                  )}
+                </p>
+                <Link href="/properties" className="mt-2 text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light">
+                  {t("Parcourir les biens", "تصفح العقارات")}
+                </Link>
               </div>
             )}
           </div>

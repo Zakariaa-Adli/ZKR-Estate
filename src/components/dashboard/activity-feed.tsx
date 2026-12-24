@@ -1,57 +1,90 @@
-import { Home, Calendar, MessageSquare, Heart } from "lucide-react";
+"use client";
 
-interface Activity {
+import { CalendarDays, Heart, Home, MessageSquare, UserPlus } from "lucide-react";
+import { useLocale } from "@/components/providers/locale-provider";
+import { formatDateShort } from "@/lib/utils";
+
+export type ActivityType = "property" | "appointment" | "message" | "favorite" | "user";
+
+export interface ActivityItem {
   id: string;
-  type: 'property' | 'appointment' | 'message' | 'favorite';
+  type: ActivityType;
   title: string;
   description: string;
-  timestamp: Date;
+  timestamp: Date | string;
 }
 
 const iconMap = {
-  property: { icon: Home, bg: "bg-indigo-500/10 text-indigo-400" },
-  appointment: { icon: Calendar, bg: "bg-emerald-500/10 text-emerald-400" },
-  message: { icon: MessageSquare, bg: "bg-blue-500/10 text-blue-400" },
-  favorite: { icon: Heart, bg: "bg-pink-500/10 text-pink-400" }
-};
+  property: Home,
+  appointment: CalendarDays,
+  message: MessageSquare,
+  favorite: Heart,
+  user: UserPlus
+} as const;
 
-export function ActivityFeed({ activities }: { activities: Activity[] }) {
+export function ActivityFeed({
+  activities,
+  emptyTitle,
+  emptyDescription,
+  className
+}: {
+  activities: ActivityItem[];
+  emptyTitle: string;
+  emptyDescription: string;
+  className?: string;
+}) {
+  const { locale, t } = useLocale();
+
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl h-full">
-      <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-base font-semibold text-white">Recent Activity</h3>
-        <button className="text-xs font-medium text-brand-400 hover:text-brand-300 transition-colors">View all</button>
-      </div>
-      
-      <div className="space-y-4">
-        {activities.length > 0 ? (
-          activities.map((activity) => {
-            const { icon: Icon, bg } = iconMap[activity.type];
+    <section
+      aria-label={t("Activité récente", "النشاط الأخير")}
+      className={
+        className ??
+        "flex h-full flex-col border-t-2 border-fg/80 pt-4"
+      }
+    >
+      <h3 className="font-display text-[1.375rem] font-medium leading-snug text-fg">
+        {t("Activité récente", "النشاط الأخير")}
+      </h3>
+
+      {activities.length === 0 ? (
+        <div className="mt-4 flex flex-1 flex-col items-start border-t border-line py-8 text-start">
+          <MessageSquare className="mb-3 h-6 w-6 text-muted" aria-hidden="true" />
+          <p className="text-sm font-semibold text-fg">{emptyTitle}</p>
+          <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted">
+            {emptyDescription}
+          </p>
+        </div>
+      ) : (
+        <ul className="mt-3 divide-y divide-line">
+          {activities.map((activity) => {
+            const Icon = iconMap[activity.type];
             return (
-              <div key={activity.id} className="group flex items-start gap-4 rounded-xl p-2 -m-2 transition-colors hover:bg-white/5">
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${bg} transition-transform group-hover:scale-110`}>
-                  <Icon className="h-5 w-5" />
+              <li
+                key={`${activity.type}-${activity.id}`}
+                className="flex items-start gap-3 py-3.5"
+              >
+                <Icon
+                  className="mt-0.5 h-4 w-4 shrink-0 text-zellige dark:text-zellige-light"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium leading-5 text-fg">{activity.title}</p>
+                  <p className="mt-0.5 line-clamp-2 text-xs leading-5 text-muted">
+                    {activity.description}
+                  </p>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-white">{activity.title}</p>
-                  <p className="text-xs text-zinc-400 truncate mt-0.5">{activity.description}</p>
-                </div>
-                <span className="shrink-0 text-xs font-medium text-zinc-500">
-                  {new Date(activity.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-                </span>
-              </div>
+                <time
+                  dateTime={new Date(activity.timestamp).toISOString()}
+                  className="shrink-0 pt-0.5 text-xs text-muted"
+                >
+                  {formatDateShort(activity.timestamp, locale)}
+                </time>
+              </li>
             );
-          })
-        ) : (
-          <div className="flex flex-col items-center justify-center py-12 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/5 mb-3">
-              <MessageSquare className="h-6 w-6 text-zinc-500" />
-            </div>
-            <p className="text-sm font-medium text-white">No recent activity</p>
-            <p className="text-xs text-zinc-500 mt-1">Your actions will appear here.</p>
-          </div>
-        )}
-      </div>
-    </div>
+          })}
+        </ul>
+      )}
+    </section>
   );
 }

@@ -1,0 +1,284 @@
+{
+  "$description": "ZKR Estate — Atlantique Editorial design tokens (M1.1). Source of truth: discovery/m1-design/DESIGN-SYSTEM.md. Design artifact for Figma variables/styles only; not application CSS or runtime code. Values match the M1 contrast audit. Canvas sizes: 1440/768/390/320.",
+  "$extensions": {
+    "com.zkrestate.source": "discovery/m1-design/DESIGN-SYSTEM.md",
+    "com.zkrestate.phase": "M1.1"
+  },
+  "color": {
+    "neutral": {
+      "$type": "color",
+      "white": { "$value": "#FFFFFF", "$description": "Surface, inverse text on ink/terracotta. Ink on white 16.72:1; muted on white 6.43:1." },
+      "chalk": { "$value": "#F7F7F3", "$description": "Page background (cool chalk). Ink on chalk 15.57:1; muted on chalk 5.98:1." },
+      "mist": { "$value": "#EEF0EB", "$description": "Secondary surface, hover wash. Neutral badge text on mist 8.54:1." },
+      "stone200": { "$value": "#DFE3DC", "$description": "Decorative hairline/divider/card border only." },
+      "stone300": { "$value": "#C5CCC4", "$description": "Subtle divider on strong surfaces." },
+      "stone400": { "$value": "#8A9794", "$description": "Control border and icon default on light. 3.03:1 on white." },
+      "stone500": { "$value": "#56615E", "$description": "Secondary text and helper text. 5.98:1 on chalk; 6.43:1 on white." },
+      "stone600": { "$value": "#3B4643", "$description": "Strong secondary text and neutral badge text. 8.54:1 on mist." },
+      "ink900": { "$value": "#14201F", "$description": "Primary text and icon. 15.57:1 on chalk; 16.72:1 on white." }
+    },
+    "brand": {
+      "$type": "color",
+      "atlantique": { "$value": "#102A2E", "$description": "Masthead, footer, ink panels, dark surfaces." },
+      "terracotta": { "$value": "#B54E24", "$description": "Primary action, price signal, sale emphasis. White on terracotta 5.15:1." },
+      "zellige": { "$value": "#0E766E", "$description": "Links, active indicators, focus ring on light. 5.10:1 on chalk; 5.48:1 on white." }
+    },
+    "terracotta": {
+      "$type": "color",
+      "hover": { "$value": "#9E421E", "$description": "Primary hover; white 6.01:1." },
+      "active": { "$value": "#863718", "$description": "Primary active/pressed; white 8.16:1." },
+      "subtle": { "$value": "#F6E7DF", "$description": "Sale badge surface, selected filter wash." },
+      "deep": { "$value": "#8A3819", "$description": "Text/icon on terracotta subtle; 6.55:1." }
+    },
+    "zellige": {
+      "$type": "color",
+      "dark": { "$value": "#0A5A54", "$description": "Hover/active teal; text on teal subtle." },
+      "subtle": { "$value": "#E2F1EF", "$description": "Rent badge surface, info wash." },
+      "light": { "$value": "#7FD7CF", "$description": "Focus ring/highlight on ink/dark; 8.99:1 on #102A2E; 10.13:1 on #0D1F22." }
+    },
+    "semanticPrimitives": {
+      "$type": "color",
+      "success": { "$value": "#1F6B4B", "$description": "Success fill; white 6.44:1." },
+      "successSubtle": { "$value": "#E6F2EB", "$description": "Success soft surface." },
+      "successDeep": { "$value": "#13503A", "$description": "Text on success subtle; 8.17:1." },
+      "warning": { "$value": "#8A5600", "$description": "Warning fill; white 6.16:1." },
+      "warningSubtle": { "$value": "#FBF0DD", "$description": "Warning soft surface." },
+      "warningDeep": { "$value": "#6B4300", "$description": "Text on warning subtle; 7.66:1." },
+      "error": { "$value": "#A32B2B", "$description": "Error fill; white 7.15:1." },
+      "errorHover": { "$value": "#842020", "$description": "Destructive hover; white 9.51:1." },
+      "errorSubtle": { "$value": "#FBEAEA", "$description": "Error soft surface." },
+      "errorDeep": { "$value": "#842020", "$description": "Text on error subtle; 8.18:1." },
+      "info": { "$value": "#1C5D8A", "$description": "Info fill; white 7.04:1." },
+      "infoSubtle": { "$value": "#E8F2F8", "$description": "Info soft surface." },
+      "infoDeep": { "$value": "#164B70", "$description": "Text on info subtle; 8.13:1." }
+    },
+    "semantic": {
+      "light": {
+        "$type": "color",
+        "bg": {
+          "page": { "$value": "{color.neutral.chalk}", "$description": "App/page background." },
+          "surface": { "$value": "{color.neutral.white}", "$description": "Cards, panels, inputs." },
+          "subtle": { "$value": "{color.neutral.mist}", "$description": "Table header, skeleton base, quiet section." },
+          "ink": { "$value": "{color.brand.atlantique}", "$description": "Header, footer, ink sidebar, inverse panels." },
+          "overlay": { "$value": "#0B141899", "$description": "Modal/drawer scrim: ink at 60% alpha, no blur." }
+        },
+        "text": {
+          "primary": { "$value": "{color.neutral.ink900}", "$description": "Body and headings." },
+          "secondary": { "$value": "{color.neutral.stone500}", "$description": "Helper and meta copy." },
+          "onInk": { "$value": "#F5F4EF", "$description": "Text on ink; 13.69:1." },
+          "onInkMuted": { "$value": "#B8C4C1", "$description": "Secondary text on ink; 8.40:1." },
+          "link": { "$value": "{color.brand.zellige}", "$description": "Inline links (underlined); 5.10:1 on chalk." }
+        },
+        "border": {
+          "hairline": { "$value": "{color.neutral.stone200}", "$description": "Decorative card/dividers." },
+          "control": { "$value": "{color.neutral.stone400}", "$description": "Input and secondary-button boundary; 3.03:1." },
+          "inkSubtle": { "$value": "#F5F4EF29", "$description": "Divider on ink: #F5F4EF at 16% alpha." }
+        },
+        "action": {
+          "primary": { "$value": "{color.brand.terracotta}", "$description": "Primary buttons, price highlight." },
+          "primaryHover": { "$value": "{color.terracotta.hover}", "$description": "Primary hover." },
+          "primaryActive": { "$value": "{color.terracotta.active}", "$description": "Primary pressed." },
+          "primaryFg": { "$value": "{color.neutral.white}", "$description": "Text/icon on primary." },
+          "secondaryBg": { "$value": "{color.neutral.white}", "$description": "Secondary button surface." },
+          "secondaryFg": { "$value": "{color.neutral.ink900}", "$description": "Secondary button text." }
+        },
+        "focus": {
+          "ring": { "$value": "{color.brand.zellige}", "$description": "Focus ring on light surfaces." },
+          "offset": { "$value": "{color.neutral.chalk}", "$description": "Focus gap colour on page; use matching surface on cards." }
+        },
+        "status": {
+          "successFg": { "$value": "{color.semanticPrimitives.successDeep}", "$description": "Text on success soft." },
+          "successBg": { "$value": "{color.semanticPrimitives.successSubtle}", "$description": "Success soft surface." },
+          "warningFg": { "$value": "{color.semanticPrimitives.warningDeep}", "$description": "Text on warning soft." },
+          "warningBg": { "$value": "{color.semanticPrimitives.warningSubtle}", "$description": "Warning soft surface." },
+          "errorFg": { "$value": "{color.semanticPrimitives.errorDeep}", "$description": "Text on error soft." },
+          "errorBg": { "$value": "{color.semanticPrimitives.errorSubtle}", "$description": "Error soft surface." },
+          "infoFg": { "$value": "{color.semanticPrimitives.infoDeep}", "$description": "Text on info soft." },
+          "infoBg": { "$value": "{color.semanticPrimitives.infoSubtle}", "$description": "Info soft surface." },
+          "saleFg": { "$value": "{color.terracotta.deep}", "$description": "Sale badge text; 6.55:1 on sale surface." },
+          "saleBg": { "$value": "{color.terracotta.subtle}", "$description": "Sale badge surface." },
+          "rentFg": { "$value": "{color.zellige.dark}", "$description": "Rent badge text; 6.94:1 on rent surface." },
+          "rentBg": { "$value": "{color.zellige.subtle}", "$description": "Rent badge surface." },
+          "neutralFg": { "$value": "{color.neutral.stone600}", "$description": "Sold/rented/neutral badge text." },
+          "neutralBg": { "$value": "{color.neutral.mist}", "$description": "Sold/rented/neutral badge surface." }
+        }
+      },
+      "dark": {
+        "$type": "color",
+        "bg": {
+          "page": { "$value": "#0D1F22", "$description": "Dark page. Text #F5F4EF 15.43:1; muted #B8C4C1 9.47:1." },
+          "surface": { "$value": "#13292D", "$description": "Dark surface. Text 13.79:1; muted 8.46:1." },
+          "elevated": { "$value": "#1A3438", "$description": "Popovers and modals." }
+        },
+        "text": {
+          "primary": { "$value": "#F5F4EF", "$description": "Primary text on dark." },
+          "secondary": { "$value": "#B8C4C1", "$description": "Secondary text on dark." },
+          "link": { "$value": "{color.zellige.light}", "$description": "Links on dark; 10.13:1 on #0D1F22." }
+        },
+        "border": {
+          "hairline": { "$value": "#2D4447", "$description": "Decorative hairline on dark." },
+          "control": { "$value": "#6F8885", "$description": "Control border on dark; 4.00:1 on surface." }
+        },
+        "action": {
+          "primary": { "$value": "#E08A5C", "$description": "Dark primary fill; dark text 6.99:1." },
+          "primaryFg": { "$value": "#1A1210", "$description": "Text on dark primary." },
+          "primaryHover": { "$value": "#F2A57E", "$description": "Dark primary hover." }
+        },
+        "focus": {
+          "ring": { "$value": "{color.zellige.light}", "$description": "Focus ring on dark; 8.99:1 on ink; 10.13:1 on dark page." }
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "half": { "$value": "4px" },
+    "1": { "$value": "8px" },
+    "2": { "$value": "12px" },
+    "3": { "$value": "16px" },
+    "4": { "$value": "20px" },
+    "5": { "$value": "24px" },
+    "6": { "$value": "32px" },
+    "7": { "$value": "40px" },
+    "8": { "$value": "48px" },
+    "9": { "$value": "64px" },
+    "10": { "$value": "80px" },
+    "11": { "$value": "96px" },
+    "12": { "$value": "128px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "xs": { "$value": "2px", "$description": "Status badges/tags, image counters." },
+    "sm": { "$value": "4px", "$description": "Buttons, inputs, selects, chips, small thumbs." },
+    "md": { "$value": "6px", "$description": "Cards, panels, search panel." },
+    "lg": { "$value": "8px", "$description": "Modals, drawers, large media, auth card." },
+    "full": { "$value": "999px", "$description": "Avatar, toggle knob, indicator dot only." }
+  },
+  "borderWidth": {
+    "$type": "dimension",
+    "hairline": { "$value": "1px" },
+    "control": { "$value": "1px" },
+    "focus": { "$value": "2px" },
+    "focusOffset": { "$value": "2px" }
+  },
+  "dimension": {
+    "$type": "dimension",
+    "control": { "sm": { "$value": "36px" }, "md": { "$value": "44px" }, "lg": { "$value": "48px" }, "xl": { "$value": "52px" } },
+    "inputMobile": { "$value": "48px" },
+    "header": { "desktop": { "$value": "72px" }, "tablet": { "$value": "68px" }, "mobile": { "$value": "64px" } },
+    "sidebar": { "$value": "248px" },
+    "rail": { "$value": "80px" },
+    "container": { "$value": "1240px" },
+    "contentWorkspace": { "$value": "1120px" },
+    "contentReading": { "$value": "720px" },
+    "modal": { "sm": { "$value": "400px" }, "md": { "$value": "560px" }, "lg": { "$value": "720px" } },
+    "icon": { "sm": { "$value": "16px" }, "md": { "$value": "20px" }, "lg": { "$value": "24px" }, "xl": { "$value": "32px" }, "2xl": { "$value": "40px" } },
+    "avatar": { "xs": { "$value": "24px" }, "sm": { "$value": "32px" }, "md": { "$value": "40px" }, "lg": { "$value": "56px" }, "xl": { "$value": "96px" } },
+    "breakpoint": { "smallMobile": { "$value": "320px" }, "mobile": { "$value": "390px" }, "sm": { "$value": "480px" }, "tablet": { "$value": "768px" }, "lg": { "$value": "1024px" }, "xl": { "$value": "1280px" }, "desktop": { "$value": "1440px" } }
+  },
+  "fontFamily": {
+    "$type": "fontFamily",
+    "display": { "$value": "Fraunces", "$description": "Latin display: hero, page titles, section and property titles. Weights 400/500/600." },
+    "sans": { "$value": "Inter", "$description": "Latin UI/body. Weights 400/500/600/700." },
+    "displayArabic": { "$value": "Noto Naskh Arabic", "$description": "Arabic display: weights 500/600; no italic; no letter-spacing." },
+    "sansArabic": { "$value": "IBM Plex Sans Arabic", "$description": "Arabic UI/body: weights 400/500/600; no italic; no letter-spacing." }
+  },
+  "fontWeight": {
+    "$type": "fontWeight",
+    "regular": { "$value": 400 },
+    "medium": { "$value": 500 },
+    "semibold": { "$value": 600 },
+    "bold": { "$value": 700 }
+  },
+  "fontSize": {
+    "$type": "dimension",
+    "displayXl": { "mobile": { "$value": "36px" }, "tablet": { "$value": "48px" }, "desktop": { "$value": "64px" } },
+    "displayL": { "mobile": { "$value": "32px" }, "tablet": { "$value": "40px" }, "desktop": { "$value": "48px" } },
+    "h2": { "mobile": { "$value": "28px" }, "tablet": { "$value": "34px" }, "desktop": { "$value": "40px" } },
+    "h3": { "mobile": { "$value": "22px" }, "tablet": { "$value": "24px" }, "desktop": { "$value": "28px" } },
+    "uiTitle": { "$value": "18px" },
+    "bodyL": { "mobile": { "$value": "17px" }, "desktop": { "$value": "18px" } },
+    "bodyM": { "mobile": { "$value": "15px" }, "desktop": { "$value": "16px" } },
+    "uiBody": { "$value": "14px" },
+    "uiLabel": { "$value": "13px", "$description": "Arabic labels use 14px." },
+    "caption": { "$value": "12px", "$description": "Arabic captions use 13px; no UI text below 12px Latin / 13px Arabic." },
+    "priceCard": { "$value": "22px" },
+    "priceDetail": { "mobile": { "$value": "28px" }, "desktop": { "$value": "32px" } },
+    "priceCompact": { "$value": "16px" },
+    "buttonLabel": { "$value": "14px", "$description": "Large button uses 15px." }
+  },
+  "lineHeight": {
+    "$type": "number",
+    "displayXl": { "$value": 1.04 },
+    "displayL": { "$value": 1.1 },
+    "h2": { "$value": 1.12 },
+    "h3": { "$value": 1.18 },
+    "uiTitle": { "$value": 1.3 },
+    "bodyL": { "$value": 1.6 },
+    "bodyM": { "$value": 1.55 },
+    "uiBody": { "$value": 1.45 },
+    "uiLabel": { "$value": 1.35 },
+    "caption": { "$value": 1.4 },
+    "arabicDisplay": { "$value": 1.45, "$description": "Arabic headings 1.4–1.5." },
+    "arabicBody": { "$value": 1.7, "$description": "Arabic body 1.65–1.8." }
+  },
+  "letterSpacing": {
+    "$type": "dimension",
+    "displayXl": { "$value": "-0.02em" },
+    "displayL": { "$value": "-0.015em" },
+    "h2": { "$value": "-0.01em" },
+    "arabic": { "$value": "0em", "$description": "Never apply positive tracking to Arabic." }
+  },
+  "typography": {
+    "$type": "typography",
+    "$description": "Desktop Latin text styles; responsive sizes in fontSize and rules in DESIGN-SYSTEM.md section 1.2.",
+    "displayXl": { "$value": { "fontFamily": "{fontFamily.display}", "fontWeight": "{fontWeight.medium}", "fontSize": "{fontSize.displayXl.desktop}", "lineHeight": 1.04, "letterSpacing": "{letterSpacing.displayXl}" } },
+    "displayL": { "$value": { "fontFamily": "{fontFamily.display}", "fontWeight": "{fontWeight.medium}", "fontSize": "{fontSize.displayL.desktop}", "lineHeight": 1.1, "letterSpacing": "{letterSpacing.displayL}" } },
+    "h2": { "$value": { "fontFamily": "{fontFamily.display}", "fontWeight": "{fontWeight.medium}", "fontSize": "{fontSize.h2.desktop}", "lineHeight": 1.12, "letterSpacing": "{letterSpacing.h2}" } },
+    "h3": { "$value": { "fontFamily": "{fontFamily.display}", "fontWeight": "{fontWeight.medium}", "fontSize": "{fontSize.h3.desktop}", "lineHeight": 1.18, "letterSpacing": "0px" } },
+    "uiTitle": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": "{fontWeight.semibold}", "fontSize": "{fontSize.uiTitle}", "lineHeight": 1.3, "letterSpacing": "0px" } },
+    "bodyL": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": "{fontWeight.regular}", "fontSize": "{fontSize.bodyL.desktop}", "lineHeight": 1.6, "letterSpacing": "0px" } },
+    "bodyM": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": "{fontWeight.regular}", "fontSize": "{fontSize.bodyM.desktop}", "lineHeight": 1.55, "letterSpacing": "0px" } },
+    "uiBody": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": "{fontWeight.medium}", "fontSize": "{fontSize.uiBody}", "lineHeight": 1.45, "letterSpacing": "0px" } },
+    "uiLabel": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": "{fontWeight.semibold}", "fontSize": "{fontSize.uiLabel}", "lineHeight": 1.35, "letterSpacing": "0px" } },
+    "caption": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": "{fontWeight.medium}", "fontSize": "{fontSize.caption}", "lineHeight": 1.4, "letterSpacing": "0px" } },
+    "priceCard": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": "{fontWeight.semibold}", "fontSize": "{fontSize.priceCard}", "lineHeight": 1.2, "letterSpacing": "0px" } },
+    "priceDetail": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": "{fontWeight.semibold}", "fontSize": "{fontSize.priceDetail.desktop}", "lineHeight": 1.15, "letterSpacing": "0px" } },
+    "priceCompact": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": "{fontWeight.semibold}", "fontSize": "{fontSize.priceCompact}", "lineHeight": 1.3, "letterSpacing": "0px" } },
+    "buttonLabel": { "$value": { "fontFamily": "{fontFamily.sans}", "fontWeight": "{fontWeight.semibold}", "fontSize": "{fontSize.buttonLabel}", "lineHeight": 1.2, "letterSpacing": "0px" } },
+    "arabicDisplayL": { "$value": { "fontFamily": "{fontFamily.displayArabic}", "fontWeight": "{fontWeight.semibold}", "fontSize": "{fontSize.displayL.desktop}", "lineHeight": 1.45, "letterSpacing": "{letterSpacing.arabic}" } },
+    "arabicBody": { "$value": { "fontFamily": "{fontFamily.sansArabic}", "fontWeight": "{fontWeight.regular}", "fontSize": "{fontSize.bodyM.desktop}", "lineHeight": 1.7, "letterSpacing": "{letterSpacing.arabic}" } }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "xs": { "$value": { "color": "#0B141A0F", "offsetX": "0px", "offsetY": "1px", "blur": "2px", "spread": "0px" }, "$description": "Dropdown/menu. Ink at 6% alpha." },
+    "sm": { "$value": { "color": "#0B141A14", "offsetX": "0px", "offsetY": "4px", "blur": "12px", "spread": "0px" }, "$description": "Popover/sticky search overlap. Ink at 8% alpha." },
+    "md": { "$value": { "color": "#0B141A1F", "offsetX": "0px", "offsetY": "12px", "blur": "32px", "spread": "0px" }, "$description": "Modal/mobile sheet/sticky bar. Ink at 12% alpha." }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": { "$value": "120ms" },
+      "base": { "$value": "180ms" },
+      "media": { "$value": "240ms" }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": { "$value": [0.2, 0, 0, 1] },
+      "exit": { "$value": [0.4, 0, 1, 1] }
+    }
+  },
+  "zIndex": {
+    "$type": "number",
+    "base": { "$value": 0 },
+    "sticky": { "$value": 10 },
+    "header": { "$value": 20 },
+    "drawerScrim": { "$value": 30 },
+    "drawer": { "$value": 40 },
+    "modalScrim": { "$value": 50 },
+    "modal": { "$value": 55 },
+    "toast": { "$value": 60 },
+    "skipLink": { "$value": 70 }
+  }
+}
