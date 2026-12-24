@@ -3,7 +3,7 @@
 Date: 2026-12-24
 Branch: `m6/final-polish` (from `m5/typography-multilingual` @ `da05060`, not merged into `main`)
 Implementation commit: `a0cf7cf7e87bb93cdd7d2f21ebc8c167cd85a9bb` (`feat(m6): finalize branding, contact details and README`)
-Docs commit: recorded below after this file is committed; final branch HEAD is the follow-up commit that records the hashes.
+Docs commit: `19dfd57826dfcbba9cbbdec6fe9cc4ab3cccd070` (`docs(m6): add final polish, branding and README handoff report`). Final branch HEAD is the follow-up commit that records these hashes (reported in the handoff).
 `main` / `origin/main`: `c589c1c` (unchanged).
 
 ## 1. Repository safety
@@ -137,7 +137,7 @@ No full production redeploy, remote CI run or multi-browser test was performed.
 
 - Base: `m5/typography-multilingual` @ `da050607a7ea2394f5d2b401e245fb844d3e8527` (`origin/m5/typography-multilingual` same).
 - `a0cf7cf7e87bb93cdd7d2f21ebc8c167cd85a9bb` — `feat(m6): finalize branding, contact details and README` (implementation, screenshots, README, migration).
-- Docs commit (this file): recorded in the next commit message/update.
+- `19dfd57826dfcbba9cbbdec6fe9cc4ab3cccd070` — `docs(m6): add final polish, branding and README handoff report`.
 - `main` / `origin/main`: `c589c1c294b5681bc686c62930c4fc43dbe1e5de` — not merged.
 - Branch `m6/final-polish` is pushed to `origin` without force. Final HEAD hash and remote verification are in the handoff message and the final hash commit.
-- Remaining working-tree changes after M6: only the user-owned `D public/logo/zkr.jpg`, untracked `AGENTS.md`, and untracked `public/logo/ZKR-Monochrome Black.jpg` (the logo file is committed content, still untracked status because the user's working copy was preserved; it matches the committed blob).
+- Remaining working-tree changes after M6: only the user-owned `D public/logo/zkr.jpg` (unstaged) and untracked `AGENTS.md`. The official monochrome logo `public/logo/ZKR-Monochrome Black.jpg` was committed unchanged and is clean in Git.
