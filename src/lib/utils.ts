@@ -1,73 +1,96 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import type { Locale } from "@/lib/i18n";
+import { intlLocale, type Locale } from "@/lib/i18n";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-const priceNumberFormatter = new Intl.NumberFormat("fr-MA", {
-  maximumFractionDigits: 0
-});
+const numberFormatters = new Map<string, Intl.NumberFormat>();
+
+function numberFormatter(locale: Locale): Intl.NumberFormat {
+  // Arabic UI uses Western digits with Arabic grouping, matching Moroccan usage.
+  const key = locale === "ar" ? "ar-MA-u-nu-latn" : intlLocale(locale);
+  let formatter = numberFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(key, { maximumFractionDigits: 0 });
+    numberFormatters.set(key, formatter);
+  }
+  return formatter;
+}
+
+const RENT_SUFFIX: Record<Locale, string> = {
+  en: "/month",
+  fr: "/mois",
+  ar: "/شهر",
+  es: "/mes"
+};
 
 /**
- * Price display: "1 250 000 MAD" and "12 500 MAD/mois" for rentals.
- * Western digits are kept in both locales; callers isolate the result in
- * <bdi dir="ltr"> when it sits inside Arabic RTL text.
+ * Price display, e.g. "1,250,000 MAD" (en), "1 250 000 MAD" (fr),
+ * "1.250.000 MAD" (es). Callers isolate the result in <bdi dir="ltr">
+ * when it sits inside Arabic RTL text.
  */
 export function formatPrice(
   price: number,
   status?: string,
-  locale: Locale = "fr"
+  locale: Locale = "en"
 ): string {
   if (!Number.isFinite(price)) return "—";
-  const amount = `${priceNumberFormatter.format(price)}\u00A0MAD`;
+  const amount = `${numberFormatter(locale).format(price)}\u00A0MAD`;
   if (status === "FOR_RENT") {
-    return `${amount}${locale === "ar" ? "/شهر" : "/mois"}`;
+    return `${amount}${RENT_SUFFIX[locale]}`;
   }
   return amount;
 }
 
-export function formatSurface(area: number): string {
+export function formatSurface(area: number, locale: Locale = "en"): string {
   if (!Number.isFinite(area)) return "—";
-  return `${priceNumberFormatter.format(area)}\u00A0m²`;
+  return `${numberFormatter(locale).format(area)}\u00A0m²`;
+}
+
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
+
+function dateFormatter(
+  locale: Locale,
+  withTime: boolean,
+  short: boolean
+): Intl.DateTimeFormat {
+  const key = `${locale}:${withTime}:${short}`;
+  let formatter = dateFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(intlLocale(locale), {
+      year: "numeric",
+      month: short ? "short" : "long",
+      day: "numeric",
+      ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}),
+      timeZone: "Africa/Casablanca"
+    });
+    dateFormatters.set(key, formatter);
+  }
+  return formatter;
 }
 
 export function formatDate(
   date: Date | string,
-  locale: Locale = "fr",
+  locale: Locale = "en",
   withTime = true
 ): string {
   const value = typeof date === "string" ? new Date(date) : date;
   if (Number.isNaN(value.getTime())) return "—";
-  return new Intl.DateTimeFormat(
-    locale === "ar" ? "ar-MA-u-nu-latn-ca-gregory" : "fr-MA",
-    {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}),
-      timeZone: "Africa/Casablanca"
-    }
-  ).format(value);
+  return dateFormatter(locale, withTime, false).format(value);
 }
 
 export function formatDateShort(
   date: Date | string,
-  locale: Locale = "fr"
+  locale: Locale = "en"
 ): string {
   const value = typeof date === "string" ? new Date(date) : date;
   if (Number.isNaN(value.getTime())) return "—";
-  return new Intl.DateTimeFormat(
-    locale === "ar" ? "ar-MA-u-nu-latn-ca-gregory" : "fr-MA",
-    {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      timeZone: "Africa/Casablanca"
-    }
-  ).format(value);
+  return dateFormatter(locale, false, true).format(value);
 }
+
+/** BCP-47 tag for the document language, used by providers and tests. */
 
 export function getInitials(name: string): string {
   return (

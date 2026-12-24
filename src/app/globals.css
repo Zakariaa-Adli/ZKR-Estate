@@ -41,22 +41,43 @@
 
   body {
     @apply bg-page font-sans text-fg antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings: "kern" 1, "rlig" 1, "calt" 1;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
     overflow-wrap: break-word;
     overflow-x: clip;
+  }
+
+  .font-display {
+    font-optical-sizing: auto;
+    font-feature-settings: "kern" 1, "liga" 1, "lnum" 1;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   [dir="rtl"] body {
     font-family: var(--font-ar-sans), var(--font-sans), ui-sans-serif, system-ui,
       sans-serif;
-    line-height: 1.7;
+    line-height: 1.75;
+    letter-spacing: 0;
   }
 
   [dir="rtl"] .font-display {
     font-family: var(--font-ar-display), var(--font-display), ui-serif, Georgia,
       serif;
+    font-weight: 400;
     letter-spacing: 0 !important;
-    line-height: 1.45;
+    line-height: 1.4;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  [dir="rtl"] .italic,
+  [dir="rtl"] em {
+    font-style: normal;
   }
 
   [dir="rtl"] .uppercase {

@@ -16,7 +16,7 @@ export default async function MainLayout({
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="skip-link">
-        {t("Aller au contenu", "تخطَّ إلى المحتوى")}
+        {t("Skip to content", "Aller au contenu", "تخطَّ إلى المحتوى", "Saltar al contenido")}
       </a>
       <Navbar user={user ?? null} />
       <main id="main" tabIndex={-1} className="flex-1">

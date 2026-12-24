@@ -22,7 +22,7 @@ export default async function AuthLayout({
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-ink-deep text-on-ink">
       <a href="#main" className="skip-link">
-        {t("Aller au contenu", "تخطَّ إلى المحتوى")}
+        {t("Skip to content", "Aller au contenu", "تخطَّ إلى المحتوى", "Saltar al contenido")}
       </a>
 
       <Image
@@ -42,18 +42,18 @@ export default async function AuthLayout({
         <div className="mx-auto flex h-14 w-full max-w-content items-center justify-between gap-1 px-3 sm:h-16 sm:gap-3 sm:px-6 md:h-[72px] lg:px-8">
           <BrandLogo
             href="/"
-            label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")}
+            label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")}
             size={34}
           />
           <div className="flex items-center gap-0.5 sm:gap-1.5">
             <Link
               href="/"
-              aria-label={t("Retour au site", "العودة إلى الموقع")}
+              aria-label={t("Back to site", "Retour au site", "العودة إلى الموقع", "Volver al sitio")}
               className="inline-flex h-11 items-center gap-1.5 rounded-sm px-2.5 text-sm font-medium text-on-ink-muted transition-colors duration-fast hover:text-on-ink sm:px-3"
             >
               <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               <span className="hidden sm:inline">
-                {t("Retour au site", "العودة إلى الموقع")}
+                {t("Back to site", "Retour au site", "العودة إلى الموقع", "Volver al sitio")}
               </span>
             </Link>
             <LanguageSwitch onInk />
@@ -75,7 +75,7 @@ export default async function AuthLayout({
         </div>
         <p className="mt-2 text-center text-xs text-on-ink-muted sm:mt-5">
           © {year} ZKR Estate.{" "}
-          {t("Tous droits réservés.", "جميع الحقوق محفوظة.")}
+          {t("All rights reserved.", "Tous droits réservés.", "جميع الحقوق محفوظة.", "Todos los derechos reservados.")}
         </p>
       </main>
     </div>

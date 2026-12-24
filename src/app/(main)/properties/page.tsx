@@ -172,24 +172,24 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
   if (bedrooms !== null) {
     chips.push({
       key: "bedrooms",
-      label: `${bedrooms}+ ${t("chambres", "غرف")}`,
+      label: `${bedrooms}+ ${t("bedrooms", "chambres", "غرف", "dormitorios")}`,
       href: removeHref(["bedrooms"])
     });
   }
   if (bathrooms !== null) {
     chips.push({
       key: "bathrooms",
-      label: `${bathrooms}+ ${t("salles de bain", "حمامات")}`,
+      label: `${bathrooms}+ ${t("bathrooms", "salles de bain", "حمامات", "baños")}`,
       href: removeHref(["bathrooms"])
     });
   }
   if (minPrice !== null || maxPrice !== null) {
     const label =
       minPrice !== null && maxPrice !== null
-        ? `${t("Budget", "الميزانية")} : ${minPrice.toLocaleString("fr-MA")} – ${maxPrice.toLocaleString("fr-MA")} MAD`
+        ? `${t("Budget", "Budget", "الميزانية", "Presupuesto")} : ${minPrice.toLocaleString("fr-MA")} – ${maxPrice.toLocaleString("fr-MA")} MAD`
         : maxPrice !== null
-          ? `${t("Jusqu'à", "حتى")} ${maxPrice.toLocaleString("fr-MA")} MAD`
-          : `${t("À partir de", "ابتداءً من")} ${minPrice!.toLocaleString("fr-MA")} MAD`;
+          ? `${t("Up to", "Jusqu'à", "حتى", "Hasta")} ${maxPrice.toLocaleString("fr-MA")} MAD`
+          : `${t("From", "À partir de", "ابتداءً من", "Desde")} ${minPrice!.toLocaleString("fr-MA")} MAD`;
     chips.push({
       key: "price",
       label,
@@ -199,7 +199,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
   if (q) {
     chips.push({
       key: "q",
-      label: `${t("Recherche", "بحث")} : « ${q} »`,
+      label: `${t("Search", "Recherche", "بحث", "Búsqueda")} : « ${q} »`,
       href: removeHref(["q"])
     });
   }
@@ -207,28 +207,28 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
   return (
     <div className="section min-h-screen bg-page">
       <div className="container-app">
-        <nav aria-label={t("Fil d'Ariane", "مسار التنقل")} className="mb-5">
+        <nav aria-label={t("Breadcrumb", "Fil d'Ariane", "مسار التنقل", "Migas de pan")} className="mb-5">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
             <li>
               <Link
                 href="/"
                 className="inline-flex min-h-9 items-center underline-offset-4 hover:text-fg hover:underline"
               >
-                {t("Accueil", "الرئيسية")}
+                {t("Home", "Accueil", "الرئيسية", "Inicio")}
               </Link>
             </li>
             <li aria-hidden="true">
               <span className="rtl:rotate-180">/</span>
             </li>
             <li aria-current="page" className="text-fg">
-              {t("Biens", "العقارات")}
+              {t("Properties", "Biens", "العقارات", "Inmuebles")}
             </li>
           </ol>
         </nav>
 
         <div className="mb-7 border-b border-line pb-6 md:mb-9 md:pb-7">
-          <h1 className="font-display text-[2.25rem] font-medium leading-[1.05] tracking-[-0.015em] text-fg md:text-[3rem]">
-            {t("Biens au Maroc", "عقارات في المغرب")}
+          <h1 className="font-display text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.015em] text-fg md:text-[3rem]">
+            {t("Properties in Morocco", "Biens au Maroc", "عقارات في المغرب", "Inmuebles en Marruecos")}
           </h1>
           <p
             role="status"
@@ -236,22 +236,19 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
             className="mt-2.5 text-sm leading-relaxed text-muted md:text-base"
           >
             {dbError
-              ? t(
-                  "Impossible de charger les biens pour le moment.",
-                  "تعذّر تحميل العقارات حاليًا."
-                )
+              ? t("Could not load properties right now.", "Impossible de charger les biens pour le moment.", "تعذّر تحميل العقارات حاليًا.", "No se pudieron cargar los inmuebles en este momento.")
               : (
                 <>
                   <span className="tabular font-semibold text-fg">
                     <bdi dir="ltr">{properties.length}</bdi>{" "}
                     {properties.length === 1
-                      ? t("bien trouvé", "عقار موجود")
-                      : t("biens trouvés", "عقارات موجودة")}
+                      ? t("property found", "bien trouvé", "عقار موجود", "inmueble encontrado")
+                      : t("properties found", "biens trouvés", "عقارات موجودة", "inmuebles encontrados")}
                   </span>
                   {q ? (
                     <>
                       {" "}
-                      {t("pour", "عن")} « {q} »
+                      {t("about", "pour", "عن", "sobre")} « {q} »
                     </>
                   ) : null}
                 </>
@@ -266,19 +263,19 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
 
           <section aria-labelledby="results-heading" className="min-w-0">
             <h2 id="results-heading" className="sr-only">
-              {t("Résultats", "النتائج")}
+              {t("Results", "Résultats", "النتائج", "Resultados")}
             </h2>
 
             {chips.length > 0 ? (
               <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line pb-4">
                 <span className="text-xs font-semibold text-muted">
-                  {t("Filtres actifs", "عوامل التصفية النشطة")}
+                  {t("Active filters", "Filtres actifs", "عوامل التصفية النشطة", "Filtros activos")}
                 </span>
                 {chips.map((chip) => (
                   <Link
                     key={chip.key}
                     href={chip.href}
-                    aria-label={`${t("Retirer le filtre", "إزالة عامل التصفية")} ${chip.label}`}
+                    aria-label={`${t("Remove filter", "Retirer le filtre", "إزالة عامل التصفية", "Quitar filtro")} ${chip.label}`}
                     className="inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-line bg-surface px-2.5 text-xs font-medium text-fg transition-colors duration-fast hover:border-control hover:bg-subtle"
                   >
                     {chip.label}
@@ -289,7 +286,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
                   href="/properties"
                   className="inline-flex min-h-10 items-center px-2 text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
                 >
-                  {t("Tout effacer", "مسح الكل")}
+                  {t("Clear all", "Tout effacer", "مسح الكل", "Borrar todo")}
                 </Link>
               </div>
             ) : null}
@@ -297,39 +294,27 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
             {dbError ? (
               <Empty
                 icon={<SearchX className="h-6 w-6" />}
-                title={t(
-                  "Impossible de charger les biens.",
-                  "تعذّر تحميل العقارات."
-                )}
-                description={t(
-                  "La base de données n'est pas disponible pour le moment. Vos filtres sont conservés.",
-                  "قاعدة البيانات غير متاحة حاليًا. تم الاحتفاظ بعوامل التصفية."
-                )}
+                title={t("Could not load properties.", "Impossible de charger les biens.", "تعذّر تحميل العقارات.", "No se pudieron cargar los inmuebles.")}
+                description={t("The database is not available right now. Your filters are kept.", "La base de données n'est pas disponible pour le moment. Vos filtres sont conservés.", "قاعدة البيانات غير متاحة حاليًا. تم الاحتفاظ بعوامل التصفية.", "La base de datos no está disponible en este momento. Se han conservado tus filtros.")}
                 action={
                   <ButtonLink href={retryHref} variant="secondary">
-                    {t("Réessayer", "إعادة المحاولة")}
+                    {t("Try again", "Réessayer", "إعادة المحاولة", "Reintentar")}
                   </ButtonLink>
                 }
               />
             ) : properties.length === 0 ? (
               <Empty
                 icon={<SearchX className="h-6 w-6" />}
-                title={t(
-                  "Aucun bien ne correspond à votre recherche.",
-                  "لا يوجد عقار يطابق بحثك."
-                )}
-                description={t(
-                  "Modifiez ou retirez quelques filtres pour élargir les résultats.",
-                  "عدّل بعض عوامل التصفية أو أزلها لتوسيع النتائج."
-                )}
+                title={t("No property matches your search.", "Aucun bien ne correspond à votre recherche.", "لا يوجد عقار يطابق بحثك.", "Ningún inmueble coincide con tu búsqueda.")}
+                description={t("Adjust or remove some filters to widen the results.", "Modifiez ou retirez quelques filtres pour élargir les résultats.", "عدّل بعض عوامل التصفية أو أزلها لتوسيع النتائج.", "Ajusta o elimina algunos filtros para ampliar los resultados.")}
                 action={
                   chips.length > 0 ? (
                     <ButtonLink href="/properties">
-                      {t("Réinitialiser les filtres", "إعادة تعيين عوامل التصفية")}
+                      {t("Reset filters", "Réinitialiser les filtres", "إعادة تعيين عوامل التصفية", "Restablecer filtros")}
                     </ButtonLink>
                   ) : (
                     <ButtonLink href="/" variant="secondary">
-                      {t("Retour à l'accueil", "العودة إلى الرئيسية")}
+                      {t("Back to home", "Retour à l'accueil", "العودة إلى الرئيسية", "Volver al inicio")}
                     </ButtonLink>
                   )
                 }

@@ -26,7 +26,7 @@ export function PageHeader({
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="font-display text-[1.875rem] font-medium leading-[1.08] tracking-[-0.015em] text-fg md:text-[2.375rem]">
+          <h1 className="font-display text-[1.875rem] font-semibold leading-[1.08] tracking-[-0.015em] text-fg md:text-[2.375rem]">
             {title}
           </h1>
           {eyebrow || description ? (

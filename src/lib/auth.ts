@@ -54,6 +54,29 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.id = user.id;
         token.role = (user as any).role;
         token.avatar = (user as any).avatar;
+        token.refreshedAt = Date.now();
+        return token;
+      }
+      // Refresh role, name and avatar at most every 30 seconds so database-side
+      // changes reach an active session without waiting for a new sign-in.
+      const userId = token.id as string | undefined;
+      const refreshedAt = Number(token.refreshedAt ?? 0);
+      if (userId && Date.now() - refreshedAt > 30_000) {
+        try {
+          const current = await prisma.user.findUnique({
+            where: { id: userId },
+            select: { role: true, name: true, avatar: true, email: true }
+          });
+          if (current) {
+            token.role = current.role;
+            token.name = current.name;
+            token.avatar = current.avatar;
+            token.email = current.email;
+          }
+        } catch {
+          // Keep the existing claims if the lookup fails.
+        }
+        token.refreshedAt = Date.now();
       }
       return token;
     },

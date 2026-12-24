@@ -9,8 +9,8 @@ export function ThemeToggle({ onInk = false }: { onInk?: boolean }) {
   const { t } = useLocale();
   const label =
     resolvedTheme === "dark"
-      ? t("Passer au thème clair", "التبديل إلى الوضع الفاتح")
-      : t("Passer au thème sombre", "التبديل إلى الوضع الداكن");
+      ? t("Switch to light theme", "Passer au thème clair", "التبديل إلى الوضع الفاتح", "Cambiar al tema claro")
+      : t("Switch to dark theme", "Passer au thème sombre", "التبديل إلى الوضع الداكن", "Cambiar al tema oscuro");
 
   return (
     <button

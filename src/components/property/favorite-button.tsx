@@ -62,12 +62,16 @@ export function useFavorite({
       showToast(
         value
           ? t(
+              propertyTitle ? `Added to favorites: ${propertyTitle}` : "Added to favorites",
               propertyTitle ? `Ajouté aux favoris : ${propertyTitle}` : "Ajouté aux favoris",
-              propertyTitle ? `أُضيف إلى المفضلة: ${propertyTitle}` : "أُضيف إلى المفضلة"
+              propertyTitle ? `أُضيف إلى المفضلة: ${propertyTitle}` : "أُضيف إلى المفضلة",
+              propertyTitle ? `Añadido a favoritos: ${propertyTitle}` : "Añadido a favoritos"
             )
           : t(
+              propertyTitle ? `Removed from favorites: ${propertyTitle}` : "Removed from favorites",
               propertyTitle ? `Retiré des favoris : ${propertyTitle}` : "Retiré des favoris",
-              propertyTitle ? `أُزيل من المفضلة: ${propertyTitle}` : "أُزيل من المفضلة"
+              propertyTitle ? `أُزيل من المفضلة: ${propertyTitle}` : "أُزيل من المفضلة",
+              propertyTitle ? `Eliminado de favoritos: ${propertyTitle}` : "Eliminado de favoritos"
             ),
         "success"
       );
@@ -75,10 +79,7 @@ export function useFavorite({
     } catch {
       setFavorited(!next);
       showToast(
-        t(
-          "Impossible de mettre à jour les favoris. Réessayez.",
-          "تعذّر تحديث المفضلة. حاول مرة أخرى."
-        ),
+        t("Could not update favorites. Try again.", "Impossible de mettre à jour les favoris. Réessayez.", "تعذّر تحديث المفضلة. حاول مرة أخرى.", "No se pudieron actualizar los favoritos. Inténtalo de nuevo."),
         "error"
       );
     } finally {
@@ -112,12 +113,16 @@ export function FavoriteButton({
 
   const label = favorited
     ? t(
+        `Remove from favorites: ${propertyTitle}`,
         `Retirer des favoris : ${propertyTitle}`,
-        `إزالة من المفضلة: ${propertyTitle}`
+        `إزالة من المفضلة: ${propertyTitle}`,
+        `Quitar de favoritos: ${propertyTitle}`
       )
     : t(
+        `Add to favorites: ${propertyTitle}`,
         `Ajouter aux favoris : ${propertyTitle}`,
-        `إضافة إلى المفضلة: ${propertyTitle}`
+        `إضافة إلى المفضلة: ${propertyTitle}`,
+        `Añadir a favoritos: ${propertyTitle}`
       );
 
   if (variant === "inline") {
@@ -140,8 +145,8 @@ export function FavoriteButton({
           />
         )}
         {favorited
-          ? t("Retirer des favoris", "إزالة من المفضلة")
-          : t("Ajouter aux favoris", "إضافة إلى المفضلة")}
+          ? t("Remove from favorites", "Retirer des favoris", "إزالة من المفضلة", "Quitar de favoritos")
+          : t("Add to favorites", "Ajouter aux favoris", "إضافة إلى المفضلة", "Añadir a favoritos")}
       </button>
     );
   }

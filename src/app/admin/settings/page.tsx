@@ -54,17 +54,11 @@ export default function AdminSettingsPage() {
     setError(null);
     const nextErrors: { siteName?: string; supportEmail?: string } = {};
     if (settings.siteName.trim().length < 2) {
-      nextErrors.siteName = t(
-        "Le nom du site doit contenir au moins 2 caractères.",
-        "يجب أن يحتوي اسم الموقع على حرفين على الأقل."
-      );
+      nextErrors.siteName = t("Site name must be at least 2 characters.", "Le nom du site doit contenir au moins 2 caractères.", "يجب أن يحتوي اسم الموقع على حرفين على الأقل.", "El nombre del sitio debe tener al menos 2 caracteres.");
     }
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(settings.supportEmail.trim())) {
-      nextErrors.supportEmail = t(
-        "Saisissez une adresse e-mail valide.",
-        "أدخل بريدًا إلكترونيًا صحيحًا."
-      );
+      nextErrors.supportEmail = t("Enter a valid email address.", "Saisissez une adresse e-mail valide.", "أدخل بريدًا إلكترونيًا صحيحًا.", "Introduce un correo electrónico válido.");
     }
     setFieldErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -83,24 +77,15 @@ export default function AdminSettingsPage() {
       if (!res.ok) {
         setError(
           res.status === 401
-            ? t(
-                "Votre session n'autorise pas cette action. Reconnectez-vous.",
-                "جلستك لا تسمح بهذا الإجراء. أعد تسجيل الدخول."
-              )
-            : t(
-                "L'enregistrement des paramètres a échoué. Réessayez.",
-                "تعذّر حفظ الإعدادات. حاول مرة أخرى."
-              )
+            ? t("Your session does not allow this action. Sign in again.", "Votre session n'autorise pas cette action. Reconnectez-vous.", "جلستك لا تسمح بهذا الإجراء. أعد تسجيل الدخول.", "Tu sesión no permite esta acción. Vuelve a iniciar sesión.")
+            : t("Could not save settings. Try again.", "L'enregistrement des paramètres a échoué. Réessayez.", "تعذّر حفظ الإعدادات. حاول مرة أخرى.", "No se pudieron guardar los ajustes. Inténtalo de nuevo.")
         );
         return;
       }
-      showToast(t("Paramètres enregistrés.", "تم حفظ الإعدادات."), "success");
+      showToast(t("Settings saved.", "Paramètres enregistrés.", "تم حفظ الإعدادات.", "Ajustes guardados."), "success");
     } catch {
       setError(
-        t(
-          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
-          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
-        )
+        t("Connection problem. Check your network and try again.", "Problème de connexion. Vérifiez votre réseau puis réessayez.", "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى.", "Problema de conexión. Comprueba tu red e inténtalo de nuevo.")
       );
     } finally {
       setSaving(false);
@@ -110,17 +95,14 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={t("Administration", "الإدارة")}
-        title={t("Paramètres", "الإعدادات")}
-        description={t(
-          "Configuration générale enregistrée pour la plateforme.",
-          "الإعدادات العامة المحفوظة للمنصة."
-        )}
+        eyebrow={t("Administration", "Administration", "الإدارة", "Administración")}
+        title={t("Settings", "Paramètres", "الإعدادات", "Ajustes")}
+        description={t("General platform settings saved.", "Configuration générale enregistrée pour la plateforme.", "الإعدادات العامة المحفوظة للمنصة.", "Ajustes generales guardados para la plataforma.")}
       />
 
       {loading ? (
         <div className="surface-panel max-w-xl space-y-4 p-6" aria-busy="true">
-          <span className="sr-only">{t("Chargement des paramètres…", "جارٍ تحميل الإعدادات…")}</span>
+          <span className="sr-only">{t("Loading settings…", "Chargement des paramètres…", "جارٍ تحميل الإعدادات…", "Cargando ajustes…")}</span>
           <Skeleton className="h-16 w-full" />
           <Skeleton className="h-16 w-full" />
           <Skeleton className="h-16 w-full" />
@@ -128,19 +110,19 @@ export default function AdminSettingsPage() {
       ) : loadError || !settings ? (
         <Alert
           variant="error"
-          title={t("Impossible de charger les paramètres.", "تعذّر تحميل الإعدادات.")}
+          title={t("Could not load settings.", "Impossible de charger les paramètres.", "تعذّر تحميل الإعدادات.", "No se pudieron cargar los ajustes.")}
           action={
             <Button variant="secondary" size="sm" onClick={() => void load()}>
-              {t("Réessayer", "إعادة المحاولة")}
+              {t("Try again", "Réessayer", "إعادة المحاولة", "Reintentar")}
             </Button>
           }
         >
-          {t("Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.")}
+          {t("Check your connection and try again.", "Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.", "Comprueba tu conexión e inténtalo de nuevo.")}
         </Alert>
       ) : (
         <form onSubmit={onSave} className="surface-panel max-w-xl space-y-5 p-5 sm:p-6" noValidate>
           <Input
-            label={t("Nom du site", "اسم الموقع")}
+            label={t("Site name", "Nom du site", "اسم الموقع", "Nombre del sitio")}
             value={settings.siteName}
             onChange={(event) => {
               setSettings({ ...settings, siteName: event.target.value });
@@ -150,7 +132,7 @@ export default function AdminSettingsPage() {
             required
           />
           <Input
-            label={t("E-mail de support", "بريد الدعم")}
+            label={t("Support email", "E-mail de support", "بريد الدعم", "Correo de soporte")}
             type="email"
             inputMode="email"
             value={settings.supportEmail}
@@ -167,13 +149,10 @@ export default function AdminSettingsPage() {
           <div className="flex items-start justify-between gap-4 rounded-md border border-line bg-subtle px-4 py-3">
             <div className="min-w-0">
               <p id="maintenance-label" className="text-sm font-semibold text-fg">
-                {t("Mode maintenance", "وضع الصيانة")}
+                {t("Maintenance mode", "Mode maintenance", "وضع الصيانة", "Modo mantenimiento")}
               </p>
               <p className="mt-0.5 text-xs leading-relaxed text-muted">
-                {t(
-                  "Le réglage est enregistré, mais aucun écran de maintenance n'est encore appliqué automatiquement aux visiteurs.",
-                  "يتم حفظ الإعداد، لكن لا تُطبَّق أي شاشة صيانة تلقائيًا على الزوار بعد."
-                )}
+                {t("The setting is saved, but no maintenance screen is applied to visitors automatically yet.", "Le réglage est enregistré, mais aucun écran de maintenance n'est encore appliqué automatiquement aux visiteurs.", "يتم حفظ الإعداد، لكن لا تُطبَّق أي شاشة صيانة تلقائيًا على الزوار بعد.", "El ajuste se guarda, pero aún no se aplica automáticamente ninguna pantalla de mantenimiento a los visitantes.")}
               </p>
             </div>
             <button
@@ -203,7 +182,7 @@ export default function AdminSettingsPage() {
 
           <div className="border-t border-line pt-5">
             <Button type="submit" loading={saving} className="w-full sm:w-auto sm:min-w-44">
-              {t("Enregistrer les modifications", "حفظ التعديلات")}
+              {t("Save changes", "Enregistrer les modifications", "حفظ التعديلات", "Guardar cambios")}
             </Button>
           </div>
         </form>

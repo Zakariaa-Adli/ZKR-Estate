@@ -11,31 +11,31 @@ export function QuickActions({ isAgent }: { isAgent: boolean }) {
     {
       href: "/properties",
       icon: Search,
-      title: t("Parcourir les biens", "تصفح العقارات"),
-      description: t("Rechercher un bien au Maroc", "ابحث عن عقار في المغرب")
+      title: t("Browse properties", "Parcourir les biens", "تصفح العقارات", "Explorar inmuebles"),
+      description: t("Search for a property in Morocco", "Rechercher un bien au Maroc", "ابحث عن عقار في المغرب", "Buscar un inmueble en Marruecos")
     },
     ...(isAgent
       ? [
           {
             href: "/dashboard/properties",
             icon: Building2,
-            title: t("Gérer mes biens", "إدارة عقاراتي"),
-            description: t("Créer, modifier ou retirer une annonce", "إنشاء أو تعديل أو حذف إعلان")
+            title: t("Manage my properties", "Gérer mes biens", "إدارة عقاراتي", "Gestionar mis inmuebles"),
+            description: t("Create, edit or remove a listing", "Créer, modifier ou retirer une annonce", "إنشاء أو تعديل أو حذف إعلان", "Crear, editar o retirar un anuncio")
           }
         ]
       : []),
     {
       href: "/dashboard/profile",
       icon: UserRound,
-      title: t("Modifier mon profil", "تعديل ملفي الشخصي"),
-      description: t("Nom, téléphone et photo", "الاسم والهاتف والصورة")
+      title: t("Edit my profile", "Modifier mon profil", "تعديل ملفي الشخصي", "Editar mi perfil"),
+      description: t("Name, phone and photo", "Nom, téléphone et photo", "الاسم والهاتف والصورة", "Nombre, teléfono y foto")
     }
   ];
 
   return (
-    <section aria-label={t("Actions rapides", "إجراءات سريعة")} className="border-t-2 border-fg/80 pt-4">
-      <h3 className="font-display text-[1.375rem] font-medium leading-snug text-fg">
-        {t("Actions rapides", "إجراءات سريعة")}
+    <section aria-label={t("Quick actions", "Actions rapides", "إجراءات سريعة", "Acciones rápidas")} className="border-t-2 border-fg/80 pt-4">
+      <h3 className="font-display text-[1.375rem] font-semibold leading-snug text-fg">
+        {t("Quick actions", "Actions rapides", "إجراءات سريعة", "Acciones rápidas")}
       </h3>
       <ul className="mt-2 divide-y divide-line">
         {actions.map((action) => (

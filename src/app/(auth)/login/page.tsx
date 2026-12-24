@@ -45,19 +45,13 @@ function LoginForm() {
       });
       if (res?.error === "rate_limited") {
         setError(
-          t(
-            "Trop de tentatives de connexion. Réessayez dans quelques minutes.",
-            "محاولات دخول كثيرة. حاول مرة أخرى بعد بضع دقائق."
-          )
+          t("Too many sign-in attempts. Try again in a few minutes.", "Trop de tentatives de connexion. Réessayez dans quelques minutes.", "محاولات دخول كثيرة. حاول مرة أخرى بعد بضع دقائق.", "Demasiados intentos de inicio de sesión. Inténtalo de nuevo en unos minutos.")
         );
         return;
       }
       if (res?.error) {
         setError(
-          t(
-            "Adresse e-mail ou mot de passe incorrect.",
-            "البريد الإلكتروني أو كلمة المرور غير صحيحة."
-          )
+          t("Incorrect email or password.", "Adresse e-mail ou mot de passe incorrect.", "البريد الإلكتروني أو كلمة المرور غير صحيحة.", "Correo electrónico o contraseña incorrectos.")
         );
         return;
       }
@@ -65,10 +59,7 @@ function LoginForm() {
       router.refresh();
     } catch {
       setError(
-        t(
-          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
-          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
-        )
+        t("Connection problem. Check your network and try again.", "Problème de connexion. Vérifiez votre réseau puis réessayez.", "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى.", "Problema de conexión. Comprueba tu red e inténtalo de nuevo.")
       );
     } finally {
       setLoading(false);
@@ -78,27 +69,27 @@ function LoginForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <Input
-        label={t("Adresse e-mail", "البريد الإلكتروني")}
+        label={t("Email address", "Adresse e-mail", "البريد الإلكتروني", "Correo electrónico")}
         type="email"
         inputMode="email"
         autoComplete="email"
-        placeholder="vous@exemple.ma"
+        placeholder={t("you@example.com", "vous@exemple.ma", "name@example.com", "tu@ejemplo.com")}
         error={
           errors.email
-            ? t("Saisissez une adresse e-mail valide.", "أدخل بريدًا إلكترونيًا صحيحًا.")
+            ? t("Enter a valid email address.", "Saisissez une adresse e-mail valide.", "أدخل بريدًا إلكترونيًا صحيحًا.", "Introduce un correo electrónico válido.")
             : undefined
         }
         required
         {...register("email")}
       />
       <Input
-        label={t("Mot de passe", "كلمة المرور")}
+        label={t("Password", "Mot de passe", "كلمة المرور", "Contraseña")}
         type={showPassword ? "text" : "password"}
         autoComplete="current-password"
         placeholder="••••••••"
         error={
           errors.password
-            ? t("Le mot de passe est requis.", "كلمة المرور مطلوبة.")
+            ? t("Password is required.", "Le mot de passe est requis.", "كلمة المرور مطلوبة.", "La contraseña es obligatoria.")
             : undefined
         }
         required
@@ -108,8 +99,8 @@ function LoginForm() {
             onClick={() => setShowPassword((value) => !value)}
             aria-label={
               showPassword
-                ? t("Masquer le mot de passe", "إخفاء كلمة المرور")
-                : t("Afficher le mot de passe", "إظهار كلمة المرور")
+                ? t("Hide password", "Masquer le mot de passe", "إخفاء كلمة المرور", "Ocultar contraseña")
+                : t("Show password", "Afficher le mot de passe", "إظهار كلمة المرور", "Mostrar contraseña")
             }
             aria-pressed={showPassword}
             className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-muted transition-colors duration-fast hover:bg-subtle hover:text-fg"
@@ -126,8 +117,8 @@ function LoginForm() {
       {error ? <Alert variant="error">{error}</Alert> : null}
       <Button type="submit" className="w-full" size="lg" loading={loading}>
         {loading
-          ? t("Connexion…", "جارٍ تسجيل الدخول…")
-          : t("Se connecter", "تسجيل الدخول")}
+          ? t("Signing in…", "Connexion…", "جارٍ تسجيل الدخول…", "Iniciando sesión…")
+          : t("Sign in", "Se connecter", "تسجيل الدخول", "Iniciar sesión")}
       </Button>
     </form>
   );
@@ -140,16 +131,13 @@ export default function LoginPage() {
     <div>
       <p className="flex items-center gap-2 text-xs font-semibold text-zellige dark:text-zellige-light">
         <ZelligeStar className="h-3.5 w-3.5" />
-        {t("Connexion", "تسجيل الدخول")}
+        {t("Sign in", "Connexion", "تسجيل الدخول", "Iniciar sesión")}
       </p>
-      <h1 className="mt-2.5 font-display text-[1.5rem] font-medium leading-[1.08] tracking-[-0.015em] text-fg xs:mt-3 xs:text-[1.875rem] sm:text-[2.25rem]">
-        {t("Bon retour.", "مرحبًا بعودتك.")}
+      <h1 className="mt-2.5 font-display text-[1.5rem] font-semibold leading-[1.08] tracking-[-0.015em] text-fg xs:mt-3 xs:text-[1.875rem] sm:text-[2.25rem]">
+        {t("Welcome back.", "Bon retour.", "مرحبًا بعودتك.", "Bienvenido de nuevo.")}
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-muted">
-        {t(
-          "Connectez-vous pour retrouver votre tableau de bord, vos favoris et vos rendez-vous.",
-          "سجّل الدخول للوصول إلى لوحة التحكم ومفضلتك ومواعيدك."
-        )}
+        {t("Sign in to access your dashboard, favorites and appointments.", "Connectez-vous pour retrouver votre tableau de bord, vos favoris et vos rendez-vous.", "سجّل الدخول للوصول إلى لوحة التحكم ومفضلتك ومواعيدك.", "Inicia sesión para acceder a tu panel, tus favoritos y tus citas.")}
       </p>
 
       <div className="mt-6 border-t border-line pt-5">
@@ -167,12 +155,12 @@ export default function LoginPage() {
       </div>
 
       <p className="mt-4 border-t border-line pt-3.5 text-center text-[13px] text-muted xs:mt-5 xs:pt-4 xs:text-sm">
-        {t("Pas encore de compte ?", "ليس لديك حساب بعد؟")}{" "}
+        {t("No account yet?", "Pas encore de compte ?", "ليس لديك حساب بعد؟", "¿Aún no tienes cuenta?")}{" "}
         <Link
           href="/register"
           className="inline-flex min-h-11 items-center font-semibold text-zellige underline underline-offset-4 hover:text-fg dark:text-zellige-light"
         >
-          {t("Créer un compte", "إنشاء حساب")}
+          {t("Create an account", "Créer un compte", "إنشاء حساب", "Crear una cuenta")}
         </Link>
       </p>
     </div>

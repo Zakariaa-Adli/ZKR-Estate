@@ -104,6 +104,27 @@
       "source": "taylorwinfield/ux-ui-skills",
       "sourceType": "github"
     },
+    "rtl-ready": {
+      "commit": "42f803c5b6c60f95afa41a3c64609a039396f3ee",
+      "installMode": "copy",
+      "skillPath": "plugins/rtl-ready/skills/rtl-ready/SKILL.md",
+      "source": "essaadarbeh/rtl-ready",
+      "sourceType": "github"
+    },
+    "localize-design": {
+      "commit": "ea0ceaa95627363665681de8ac5f343e3c5b7873",
+      "installMode": "copy",
+      "skillPath": "skills/localize-design/SKILL.md",
+      "source": "wxrks-builders/localization-skills",
+      "sourceType": "github"
+    },
+    "localize-code": {
+      "commit": "ea0ceaa95627363665681de8ac5f343e3c5b7873",
+      "installMode": "copy",
+      "skillPath": "skills/localize-code/SKILL.md",
+      "source": "wxrks-builders/localization-skills",
+      "sourceType": "github"
+    },
     "web-design-guidelines": {
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",

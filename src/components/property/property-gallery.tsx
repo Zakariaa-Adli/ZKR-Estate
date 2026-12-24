@@ -53,13 +53,13 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
     return (
       <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-md border border-line bg-subtle text-muted sm:aspect-[16/10]">
         <Building2 className="h-8 w-8" aria-hidden="true" />
-        <p className="text-sm">{t("Photos indisponibles", "الصور غير متوفرة")}</p>
+        <p className="text-sm">{t("Photos unavailable", "Photos indisponibles", "الصور غير متوفرة", "Fotos no disponibles")}</p>
       </div>
     );
   }
 
   const current = Math.min(index, total - 1);
-  const altBase = `${title} — ${t("photo", "صورة")} ${current + 1} ${t("sur", "من")} ${total}`;
+  const altBase = `${title} — ${t("photo", "photo", "صورة", "foto")} ${current + 1} ${t("of", "sur", "من", "de")} ${total}`;
 
   const onTouchStart = (event: React.TouchEvent) => {
     setTouchStart(event.touches[0]?.clientX ?? null);
@@ -86,8 +86,10 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
           type="button"
           onClick={() => setLightboxOpen(true)}
           aria-label={t(
+            `View photo ${current + 1} of ${total} larger`,
             `Afficher la photo ${current + 1} sur ${total} en grand`,
-            `عرض الصورة ${current + 1} من ${total} بحجم أكبر`
+            `عرض الصورة ${current + 1} من ${total} بحجم أكبر`,
+            `Ver la foto ${current + 1} de ${total} en grande`
           )}
           className="absolute inset-0 block h-full w-full cursor-zoom-in"
         >
@@ -107,7 +109,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
               type="button"
               onClick={goPrev}
               disabled={current === 0}
-              aria-label={t("Photo précédente", "الصورة السابقة")}
+              aria-label={t("Previous photo", "Photo précédente", "الصورة السابقة", "Foto anterior")}
               className="absolute start-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface text-fg shadow-sm transition-colors duration-fast hover:bg-subtle disabled:opacity-40"
             >
               <ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
@@ -116,7 +118,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
               type="button"
               onClick={goNext}
               disabled={current === total - 1}
-              aria-label={t("Photo suivante", "الصورة التالية")}
+              aria-label={t("Next photo", "Photo suivante", "الصورة التالية", "Foto siguiente")}
               className="absolute end-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface text-fg shadow-sm transition-colors duration-fast hover:bg-subtle disabled:opacity-40"
             >
               <ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
@@ -131,7 +133,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
 
         <span className="pointer-events-none absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-xs bg-ink-atl px-2 py-1 text-xs font-semibold text-on-ink">
           <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-          {t("Agrandir", "تكبير")}
+          {t("Enlarge", "Agrandir", "تكبير", "Ampliar")}
         </span>
       </div>
 
@@ -145,8 +147,10 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-label={t(
+                  `View photo ${i + 1} of ${total}`,
                   `Afficher la photo ${i + 1} sur ${total}`,
-                  `عرض الصورة ${i + 1} من ${total}`
+                  `عرض الصورة ${i + 1} من ${total}`,
+                  `Ver la foto ${i + 1} de ${total}`
                 )}
                 aria-current={i === current ? "true" : undefined}
                 className={cn(
@@ -173,7 +177,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
       ) : null}
 
       <p className="sr-only" aria-live="polite">
-        {t("Photo", "صورة")} {current + 1} {t("sur", "من")} {total}
+        {t("Photo", "Photo", "صورة", "Foto")} {current + 1} {t("of", "sur", "من", "de")} {total}
       </p>
 
       {lightboxOpen ? (
@@ -181,7 +185,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
           ref={panelRef}
           role="dialog"
           aria-modal="true"
-          aria-label={t("Galerie photos", "معرض الصور")}
+          aria-label={t("Photo gallery", "Galerie photos", "معرض الصور", "Galería de fotos")}
           tabIndex={-1}
           className="fixed inset-0 z-50 flex flex-col bg-[rgba(11,20,24,0.95)] text-on-ink"
         >
@@ -195,7 +199,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
               type="button"
               data-lightbox-close="true"
               onClick={closeLightbox}
-              aria-label={t("Fermer la galerie", "إغلاق المعرض")}
+              aria-label={t("Close gallery", "Fermer la galerie", "إغلاق المعرض", "Cerrar galería")}
               className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-on-ink hover:bg-white/10"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -217,7 +221,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
                   type="button"
                   onClick={goPrev}
                   disabled={current === 0}
-                  aria-label={t("Photo précédente", "الصورة السابقة")}
+                  aria-label={t("Previous photo", "Photo précédente", "الصورة السابقة", "Foto anterior")}
                   className="absolute start-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/40 text-on-ink hover:bg-black/60 disabled:opacity-30 sm:start-5"
                 >
                   <ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
@@ -226,7 +230,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
                   type="button"
                   onClick={goNext}
                   disabled={current === total - 1}
-                  aria-label={t("Photo suivante", "الصورة التالية")}
+                  aria-label={t("Next photo", "Photo suivante", "الصورة التالية", "Foto siguiente")}
                   className="absolute end-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/40 text-on-ink hover:bg-black/60 disabled:opacity-30 sm:end-5"
                 >
                   <ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />

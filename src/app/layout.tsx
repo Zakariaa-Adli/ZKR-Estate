@@ -3,13 +3,13 @@ import {
   Fraunces,
   Inter,
   IBM_Plex_Sans_Arabic,
-  Noto_Naskh_Arabic
+  Lalezar
 } from "next/font/google";
 import { ThemeProvider, ThemeScript } from "@/components/providers/theme-provider";
 import { ToastProvider } from "@/components/providers/toast-provider";
 import { LocaleProvider } from "@/components/providers/locale-provider";
 import { getLocale } from "@/lib/i18n-server";
-import { dirFor } from "@/lib/i18n";
+import { dirFor, type Locale } from "@/lib/i18n";
 import "./globals.css";
 
 const inter = Inter({
@@ -21,30 +21,66 @@ const inter = Inter({
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
   style: ["normal", "italic"],
   display: "swap"
 });
 
+// Arabic families load from the stylesheet only; Latin pages do not preload them.
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   variable: "--font-ar-sans",
-  weight: ["400", "500", "600"],
-  display: "swap"
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: false
 });
 
-const naskhArabic = Noto_Naskh_Arabic({
+// Lalezar (SIL OFL) is a heavy Arabic/Persian display face for headlines.
+// It has one real weight (400); font-synthesis-weight is disabled globally.
+const lalezar = Lalezar({
   subsets: ["arabic"],
   variable: "--font-ar-display",
-  weight: ["500", "600"],
-  display: "swap"
+  weight: ["400"],
+  display: "swap",
+  preload: false
 });
 
-export const metadata: Metadata = {
-  title: "ZKR Estate — Immobilier au Maroc",
-  description:
-    "Appartements, villas et locaux à vendre ou à louer au Maroc. Contactez directement l'agent et demandez une visite."
+const META: Record<Locale, { title: string; description: string }> = {
+  en: {
+    title: "ZKR Estate — Real estate in Morocco",
+    description:
+      "Apartments, villas and commercial spaces for sale or rent in Morocco. Contact the agent directly and request a viewing."
+  },
+  fr: {
+    title: "ZKR Estate — Immobilier au Maroc",
+    description:
+      "Appartements, villas et locaux à vendre ou à louer au Maroc. Contactez directement l'agent et demandez une visite."
+  },
+  ar: {
+    title: "ZKR Estate — عقارات في المغرب",
+    description:
+      "شقق وفيلات ومحلات للبيع أو للكراء في المغرب. تواصل مباشرة مع الوكيل واطلب زيارة."
+  },
+  es: {
+    title: "ZKR Estate — Inmobiliaria en Marruecos",
+    description:
+      "Apartamentos, villas y locales en venta o alquiler en Marruecos. Contacta directamente con el agente y solicita una visita."
+  }
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const meta = META[locale];
+  return {
+    title: meta.title,
+    description: meta.description,
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      locale
+    }
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#F7F7F3"
@@ -63,7 +99,7 @@ export default async function RootLayout({
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={`${inter.variable} ${fraunces.variable} ${plexArabic.variable} ${naskhArabic.variable}`}
+      className={`${inter.variable} ${fraunces.variable} ${plexArabic.variable} ${lalezar.variable}`}
     >
       <head>
         <ThemeScript />

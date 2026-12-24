@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { useId, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { useDialogBehavior } from "@/components/ui/use-dialog";
+import { useLocale } from "@/components/providers/locale-provider";
 
 interface ModalProps {
   open: boolean;
@@ -34,6 +35,7 @@ export function Modal({
   className,
   initialFocusSelector
 }: ModalProps) {
+  const { t } = useLocale();
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -76,7 +78,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fermer"
+            aria-label={t("Close", "Fermer", "إغلاق", "Cerrar")}
             className="-me-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-muted hover:bg-subtle hover:text-fg"
           >
             <X className="h-5 w-5" aria-hidden="true" />

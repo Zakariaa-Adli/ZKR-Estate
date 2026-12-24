@@ -20,7 +20,7 @@ export function Empty({ title, description, icon, action, className }: EmptyProp
       <span className="mb-4 inline-flex text-muted" aria-hidden="true">
         {icon ?? <Inbox className="h-7 w-7" />}
       </span>
-      <h3 className="font-display text-[1.5rem] font-medium leading-snug tracking-[-0.01em] text-fg">
+      <h3 className="font-display text-[1.5rem] font-semibold leading-snug tracking-[-0.01em] text-fg">
         {title}
       </h3>
       {description ? (

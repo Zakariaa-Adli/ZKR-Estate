@@ -163,7 +163,7 @@ function ChartCard({
   return (
     <figure className="border-t-2 border-fg/80 pt-4">
       <figcaption>
-        <h3 className="font-display text-[1.375rem] font-medium leading-snug text-fg">
+        <h3 className="font-display text-[1.375rem] font-semibold leading-snug text-fg">
           {series.title}
         </h3>
         <p className="mt-1 text-sm leading-relaxed text-muted">{series.description}</p>
@@ -178,14 +178,14 @@ function ChartCard({
       </div>
 
       <p className="tabular mt-2 text-xs text-muted">
-        {t("Total sur 30 jours", "المجموع خلال 30 يومًا")} :{" "}
+        {t("Total over 30 days", "Total sur 30 jours", "المجموع خلال 30 يومًا", "Total en 30 días")} :{" "}
         <bdi dir="ltr" className="font-semibold text-fg">
           {summary.total}
         </bdi>
         {summary.peak > 0 && summary.peakIndex >= 0 ? (
           <>
             {" · "}
-            {t("Pic", "الذروة")} : <bdi dir="ltr">{summary.peak}</bdi> (
+            {t("Peak", "Pic", "الذروة", "Pico")} : <bdi dir="ltr">{summary.peak}</bdi> (
             {formatDateShort(dates[summary.peakIndex], locale)})
           </>
         ) : null}
@@ -199,8 +199,8 @@ function ChartCard({
         className="mt-3 inline-flex min-h-10 items-center text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
       >
         {showData
-          ? t("Masquer les données", "إخفاء البيانات")
-          : t("Afficher les données", "عرض البيانات")}
+          ? t("Hide data", "Masquer les données", "إخفاء البيانات", "Ocultar datos")
+          : t("Show data", "Afficher les données", "عرض البيانات", "Mostrar datos")}
       </button>
 
       {showData ? (
@@ -210,15 +210,15 @@ function ChartCard({
         >
           <table className="w-full text-xs">
             <caption className="sr-only">
-              {series.title} — {t("données par jour", "البيانات حسب اليوم")}
+              {series.title} — {t("data per day", "données par jour", "البيانات حسب اليوم", "datos por día")}
             </caption>
             <thead className="sticky top-0 bg-subtle">
               <tr>
                 <th scope="col" className="px-3 py-2 text-start font-semibold text-muted">
-                  {t("Date", "التاريخ")}
+                  {t("Date", "Date", "التاريخ", "Fecha")}
                 </th>
                 <th scope="col" className="px-3 py-2 text-end font-semibold text-muted">
-                  {t("Nombre", "العدد")}
+                  {t("Count", "Nombre", "العدد", "Cantidad")}
                 </th>
               </tr>
             </thead>

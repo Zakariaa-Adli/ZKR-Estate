@@ -42,27 +42,18 @@ export default async function HomePage() {
   const capabilities = [
     {
       icon: MessageSquare,
-      title: t("Messagerie directe", "مراسلة مباشرة"),
-      body: t(
-        "Écrivez à l'agent depuis la page du bien et suivez la conversation dans votre espace.",
-        "راسل الوكيل من صفحة العقار وتابع المحادثة من مساحتك."
-      )
+      title: t("Direct messaging", "Messagerie directe", "مراسلة مباشرة", "Mensajería directa"),
+      body: t("Message the agent from the property page and follow the conversation in your workspace.", "Écrivez à l'agent depuis la page du bien et suivez la conversation dans votre espace.", "راسل الوكيل من صفحة العقار وتابع المحادثة من مساحتك.", "Escribe al agente desde la página del inmueble y sigue la conversación en tu espacio.")
     },
     {
       icon: CalendarCheck,
-      title: t("Demande de visite", "طلب زيارة"),
-      body: t(
-        "Proposez une date et une heure de visite. L'agent confirme ou décline la demande.",
-        "اقترح تاريخًا ووقتًا للزيارة. يؤكد الوكيل الطلب أو يرفضه."
-      )
+      title: t("Viewing request", "Demande de visite", "طلب زيارة", "Solicitud de visita"),
+      body: t("Suggest a date and time for a viewing. The agent confirms or declines the request.", "Proposez une date et une heure de visite. L'agent confirme ou décline la demande.", "اقترح تاريخًا ووقتًا للزيارة. يؤكد الوكيل الطلب أو يرفضه.", "Propón una fecha y una hora para la visita. El agente confirma o rechaza la solicitud.")
     },
     {
       icon: Heart,
-      title: t("Favoris", "المفضلة"),
-      body: t(
-        "Enregistrez les biens qui vous intéressent et retrouvez-les dans votre tableau de bord.",
-        "احفظ العقارات التي تهمك واعثر عليها في لوحة التحكم."
-      )
+      title: t("Favorites", "Favoris", "المفضلة", "Favoritos"),
+      body: t("Save the properties you like and find them in your dashboard.", "Enregistrez les biens qui vous intéressent et retrouvez-les dans votre tableau de bord.", "احفظ العقارات التي تهمك واعثر عليها في لوحة التحكم.", "Guarda los inmuebles que te interesan y encuéntralos en tu panel.")
     }
   ];
 
@@ -85,16 +76,13 @@ export default async function HomePage() {
               </div>
               <h2
                 id="cities-heading"
-                className="font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.015em] text-fg md:text-[2.5rem]"
+                className="font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.015em] text-fg md:text-[2.5rem]"
               >
-                {t("Explorer par ville", "استكشاف حسب المدينة")}
+                {t("Explore by city", "Explorer par ville", "استكشاف حسب المدينة", "Explorar por ciudad")}
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted md:col-span-5 md:justify-self-end md:text-[15px]">
-              {t(
-                "Les villes où des biens sont publiés sur ZKR Estate.",
-                "المدن التي نُشرت فيها عقارات على ZKR Estate."
-              )}
+              {t("The cities where properties are published on ZKR Estate.", "Les villes où des biens sont publiés sur ZKR Estate.", "المدن التي نُشرت فيها عقارات على ZKR Estate.", "Las ciudades donde hay inmuebles publicados en ZKR Estate.")}
             </p>
           </div>
 
@@ -110,7 +98,7 @@ export default async function HomePage() {
                       className="h-[18px] w-[18px] shrink-0 text-muted transition-colors duration-fast group-hover:text-terra"
                       aria-hidden="true"
                     />
-                    <span className="truncate font-display text-[1.5rem] font-medium leading-tight tracking-[-0.01em] text-fg transition-colors duration-fast group-hover:text-terra-deep dark:group-hover:text-terra sm:text-[1.75rem]">
+                    <span className="truncate font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.01em] text-fg transition-colors duration-fast group-hover:text-terra-deep dark:group-hover:text-terra sm:text-[1.75rem]">
                       {item.city}
                     </span>
                   </span>
@@ -118,7 +106,7 @@ export default async function HomePage() {
                     {item.count !== null ? (
                       <span className="tabular">
                         <bdi dir="ltr">{item.count}</bdi>{" "}
-                        {item.count === 1 ? t("bien", "عقار") : t("biens", "عقارات")}
+                        {item.count === 1 ? t("property", "bien", "عقار", "inmueble") : t("properties", "biens", "عقارات", "inmuebles")}
                       </span>
                     ) : null}
                     <ArrowRight
@@ -143,12 +131,9 @@ export default async function HomePage() {
               </div>
               <h2
                 id="capabilities-heading"
-                className="max-w-md font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.015em] text-fg md:text-[2.5rem]"
+                className="max-w-md font-display text-[2rem] font-semibold leading-[1.08] tracking-[-0.015em] text-fg md:text-[2.5rem]"
               >
-                {t(
-                  "Ce que ZKR Estate met à votre disposition",
-                  "ما يوفره لك ZKR Estate"
-                )}
+                {t("What ZKR Estate offers you", "Ce que ZKR Estate met à votre disposition", "ما يوفره لك ZKR Estate", "Lo que ZKR Estate pone a tu disposición")}
               </h2>
             </div>
 
@@ -164,7 +149,7 @@ export default async function HomePage() {
                   >
                     <item.icon className="h-5 w-5" />
                   </span>
-                  <h3 className="font-display text-[1.375rem] font-medium leading-snug text-fg sm:text-[1.5rem]">
+                  <h3 className="font-display text-[1.375rem] font-semibold leading-snug text-fg sm:text-[1.5rem]">
                     {item.title}
                   </h3>
                   <p className="max-w-xl text-sm leading-relaxed text-muted sm:text-[15px]">

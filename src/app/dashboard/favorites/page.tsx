@@ -40,17 +40,14 @@ export default function FavoritesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={t("Mon espace", "مساحتي")}
-        title={t("Mes favoris", "مفضلتي")}
-        description={t(
-          "Les biens que vous avez enregistrés pour les retrouver plus tard.",
-          "العقارات التي حفظتها للعودة إليها لاحقًا."
-        )}
+        eyebrow={t("My workspace", "Mon espace", "مساحتي", "Mi espacio")}
+        title={t("My favorites", "Mes favoris", "مفضلتي", "Mis favoritos")}
+        description={t("The properties you saved to find them later.", "Les biens que vous avez enregistrés pour les retrouver plus tard.", "العقارات التي حفظتها للعودة إليها لاحقًا.", "Los inmuebles que has guardado para encontrarlos más tarde.")}
       />
 
       {loading ? (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
-          <span className="sr-only">{t("Chargement des favoris…", "جارٍ تحميل المفضلة…")}</span>
+          <span className="sr-only">{t("Loading favorites…", "Chargement des favoris…", "جارٍ تحميل المفضلة…", "Cargando favoritos…")}</span>
           <PropertyCardSkeleton />
           <PropertyCardSkeleton />
           <PropertyCardSkeleton />
@@ -58,29 +55,23 @@ export default function FavoritesPage() {
       ) : loadError ? (
         <Alert
           variant="error"
-          title={t("Impossible de charger vos favoris.", "تعذّر تحميل مفضلتك.")}
+          title={t("Could not load your favorites.", "Impossible de charger vos favoris.", "تعذّر تحميل مفضلتك.", "No se pudieron cargar tus favoritos.")}
           action={
             <Button variant="secondary" size="sm" onClick={() => void load()}>
-              {t("Réessayer", "إعادة المحاولة")}
+              {t("Try again", "Réessayer", "إعادة المحاولة", "Reintentar")}
             </Button>
           }
         >
-          {t(
-            "Vérifiez votre connexion puis réessayez.",
-            "تحقق من اتصالك ثم حاول مرة أخرى."
-          )}
+          {t("Check your connection and try again.", "Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.", "Comprueba tu conexión e inténtalo de nuevo.")}
         </Alert>
       ) : favorites.length === 0 ? (
         <Empty
           icon={<Heart className="h-6 w-6" />}
-          title={t("Aucun bien enregistré", "لا توجد عقارات محفوظة")}
-          description={t(
-            "Touchez le cœur sur une annonce pour l'enregistrer ici.",
-            "اضغط على القلب في أي إعلان لحفظه هنا."
-          )}
+          title={t("No saved properties", "Aucun bien enregistré", "لا توجد عقارات محفوظة", "No hay inmuebles guardados")}
+          description={t("Tap the heart on a listing to save it here.", "Touchez le cœur sur une annonce pour l'enregistrer ici.", "اضغط على القلب في أي إعلان لحفظه هنا.", "Pulsa el corazón en un anuncio para guardarlo aquí.")}
           action={
             <ButtonLink href="/properties">
-              {t("Parcourir les biens", "تصفح العقارات")}
+              {t("Browse properties", "Parcourir les biens", "تصفح العقارات", "Explorar inmuebles")}
             </ButtonLink>
           }
         />

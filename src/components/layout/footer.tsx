@@ -27,38 +27,35 @@ export function Footer() {
     <footer className="bg-ink-atl text-on-ink">
       <div className="container-app grid gap-10 py-12 md:grid-cols-2 md:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <BrandLogo href="/" label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")} />
+          <BrandLogo href="/" label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")} />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-on-ink-muted">
-            {t(
-              "Plateforme immobilière marocaine : appartements, villas et locaux à vendre ou à louer, avec contact direct de l'agent.",
-              "منصة عقارية مغربية: شقق وفيلات ومحلات للبيع أو الكراء، مع تواصل مباشر مع الوكيل."
-            )}
+            {t("Moroccan real estate platform: apartments, villas and commercial spaces for sale or rent, with direct contact with the agent.", "Plateforme immobilière marocaine : appartements, villas et locaux à vendre ou à louer, avec contact direct de l'agent.", "منصة عقارية مغربية: شقق وفيلات ومحلات للبيع أو الكراء، مع تواصل مباشر مع الوكيل.", "Plataforma inmobiliaria marroquí: apartamentos, villas y locales en venta o alquiler, con contacto directo con el agente.")}
           </p>
         </div>
 
         <div>
           <h2 className="text-sm font-semibold text-on-ink">
-            {t("Explorer", "استكشاف")}
+            {t("Explore", "Explorer", "استكشاف", "Explorar")}
           </h2>
           <ul className="mt-3 space-y-1 text-sm text-on-ink-muted">
             <li>
               <Link href="/" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
-                {t("Accueil", "الرئيسية")}
+                {t("Home", "Accueil", "الرئيسية", "Inicio")}
               </Link>
             </li>
             <li>
               <Link href="/properties" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
-                {t("Tous les biens", "كل العقارات")}
+                {t("All properties", "Tous les biens", "كل العقارات", "Todos los inmuebles")}
               </Link>
             </li>
             <li>
               <Link href="/properties?status=FOR_SALE" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
-                {t("Acheter", "شراء")}
+                {t("Buy", "Acheter", "شراء", "Comprar")}
               </Link>
             </li>
             <li>
               <Link href="/properties?status=FOR_RENT" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
-                {t("Louer", "كراء")}
+                {t("Rent", "Louer", "كراء", "Alquilar")}
               </Link>
             </li>
           </ul>
@@ -66,22 +63,22 @@ export function Footer() {
 
         <div>
           <h2 className="text-sm font-semibold text-on-ink">
-            {t("Compte", "الحساب")}
+            {t("Account", "Compte", "الحساب", "Cuenta")}
           </h2>
           <ul className="mt-3 space-y-1 text-sm text-on-ink-muted">
             <li>
               <Link href="/login" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
-                {t("Connexion", "تسجيل الدخول")}
+                {t("Sign in", "Connexion", "تسجيل الدخول", "Iniciar sesión")}
               </Link>
             </li>
             <li>
               <Link href="/register" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
-                {t("Créer un compte", "إنشاء حساب")}
+                {t("Create an account", "Créer un compte", "إنشاء حساب", "Crear una cuenta")}
               </Link>
             </li>
             <li>
               <Link href="/dashboard" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
-                {t("Tableau de bord", "لوحة التحكم")}
+                {t("Dashboard", "Tableau de bord", "لوحة التحكم", "Panel")}
               </Link>
             </li>
           </ul>
@@ -89,7 +86,7 @@ export function Footer() {
 
         <div>
           <h2 className="text-sm font-semibold text-on-ink">
-            {t("Contact", "اتصال")}
+            {t("Contact", "Contact", "اتصال", "Contacto")}
           </h2>
           <ul className="mt-3 space-y-1 text-sm text-on-ink-muted">
             <li>
@@ -138,13 +135,10 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-app flex flex-col gap-1 py-5 text-xs text-on-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {BRAND_NAME}. {t("Tous droits réservés.", "جميع الحقوق محفوظة.")}
+            © {year} {BRAND_NAME}. {t("All rights reserved.", "Tous droits réservés.", "جميع الحقوق محفوظة.", "Todos los derechos reservados.")}
           </p>
           <p>
-            {t(
-              "Immobilier au Maroc — Casablanca · Rabat · Marrakech · Tanger · Agadir",
-              "عقارات في المغرب — الدار البيضاء · الرباط · مراكش · طنجة · أكادير"
-            )}
+            {t("Real estate in Morocco — Casablanca · Rabat · Marrakech · Tangier · Agadir", "Immobilier au Maroc — Casablanca · Rabat · Marrakech · Tanger · Agadir", "عقارات في المغرب — الدار البيضاء · الرباط · مراكش · طنجة · أكادير", "Inmobiliaria en Marruecos — Casablanca · Rabat · Marrakech · Tánger · Agadir")}
           </p>
         </div>
       </div>

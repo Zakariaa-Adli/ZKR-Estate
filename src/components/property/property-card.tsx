@@ -28,7 +28,7 @@ export function PropertyCard({
 }: PropertyCardProps) {
   const { locale, t } = useLocale();
   const status = propertyStatusMeta(property.status);
-  const statusLabel = t(status.fr, status.ar);
+  const statusLabel = t(status.en, status.fr, status.ar, status.es);
   const cover = property.images?.find(Boolean);
   const title = property.title;
 
@@ -59,7 +59,7 @@ export function PropertyCard({
             className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted"
           >
             <Building2 className="h-8 w-8" aria-hidden="true" />
-            <span className="text-xs">{t("Photos indisponibles", "الصور غير متوفرة")}</span>
+            <span className="text-xs">{t("Photos unavailable", "Photos indisponibles", "الصور غير متوفرة", "Fotos no disponibles")}</span>
           </Link>
         )}
 
@@ -69,7 +69,7 @@ export function PropertyCard({
           </Badge>
           {property.featured ? (
             <Badge tone="feature" className="shadow-xs">
-              {t("Coup de cœur", "مختار")}
+              {t("Featured", "Coup de cœur", "مختار", "Destacado")}
             </Badge>
           ) : null}
         </div>
@@ -93,7 +93,7 @@ export function PropertyCard({
           </span>
         </p>
 
-        <h3 className="mt-1.5 font-display text-[1.25rem] font-medium leading-snug tracking-[-0.005em] text-fg sm:text-[1.3125rem]">
+        <h3 className="mt-1.5 font-display text-[1.25rem] font-semibold leading-snug tracking-[-0.005em] text-fg sm:text-[1.3125rem]">
           <Link
             href={`/properties/${property.id}`}
             className="line-clamp-2 rounded-xs decoration-1 underline-offset-4 group-hover:underline"
@@ -111,13 +111,13 @@ export function PropertyCard({
             <span className="inline-flex items-center gap-1.5">
               <BedDouble className="h-4 w-4" aria-hidden="true" />
               <span>
-                {property.bedrooms} {t("ch.", "غرف")}
+                {property.bedrooms} {t("bd.", "ch.", "غرف", "dorm.")}
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Bath className="h-4 w-4" aria-hidden="true" />
               <span>
-                {property.bathrooms} {t("sdb", "حمام")}
+                {property.bathrooms} {t("ba.", "sdb", "حمام", "baño")}
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5">

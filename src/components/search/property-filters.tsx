@@ -14,6 +14,7 @@ import {
   propertyTypeLabel
 } from "@/lib/labels";
 import { cn } from "@/lib/utils";
+import type { Translator } from "@/lib/i18n";
 
 export interface FilterValues {
   city: string;
@@ -30,7 +31,7 @@ interface FilterFieldsProps {
   values: FilterValues;
   onChange: (next: FilterValues) => void;
   rangeError: string | null;
-  t: (fr: string, ar: string) => string;
+  t: Translator;
 }
 
 function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
@@ -42,18 +43,18 @@ function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
     <div className="space-y-5">
       <div>
         <p className="mb-1.5 text-[13px] font-semibold leading-[18px] text-fg">
-          {t("Transaction", "نوع المعاملة")}
+          {t("Transaction", "Transaction", "نوع المعاملة", "Tipo de operación")}
         </p>
         <div
           role="group"
-          aria-label={t("Transaction", "نوع المعاملة")}
+          aria-label={t("Transaction", "Transaction", "نوع المعاملة", "Tipo de operación")}
           className="grid grid-cols-3 rounded-sm border border-line bg-subtle p-0.5"
         >
           {(
             [
-              { value: "", label: t("Tous", "الكل") },
-              { value: "FOR_SALE", label: t("Acheter", "شراء") },
-              { value: "FOR_RENT", label: t("Louer", "كراء") }
+              { value: "", label: t("All", "Tous", "الكل", "Todos") },
+              { value: "FOR_SALE", label: t("Buy", "Acheter", "شراء", "Comprar") },
+              { value: "FOR_RENT", label: t("Rent", "Louer", "كراء", "Alquilar") }
             ] as const
           ).map((option) => {
             const selected = values.status === option.value;
@@ -78,8 +79,8 @@ function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
       </div>
 
       <Input
-        label={t("Ville", "المدينة")}
-        placeholder={t("Casablanca, Rabat…", "الدار البيضاء، الرباط…")}
+        label={t("City", "Ville", "المدينة", "Ciudad")}
+        placeholder={t("Casablanca, Rabat…", "Casablanca, Rabat…", "الدار البيضاء، الرباط…", "Casablanca, Rabat…")}
         list={listId}
         value={values.city}
         onChange={(event) => set("city", event.target.value)}
@@ -92,11 +93,11 @@ function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
       </datalist>
 
       <Select
-        label={t("Type de bien", "نوع العقار")}
+        label={t("Property type", "Type de bien", "نوع العقار", "Tipo de inmueble")}
         value={values.type}
         onChange={(event) => set("type", event.target.value)}
         options={[
-          { value: "", label: t("Tous les types", "كل الأنواع") },
+          { value: "", label: t("All types", "Tous les types", "كل الأنواع", "Todos los tipos") },
           ...PROPERTY_TYPES_STORED.map((value) => ({
             value,
             label: propertyTypeLabel(value, t)
@@ -106,7 +107,7 @@ function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
 
       <div className="grid grid-cols-2 gap-3">
         <Input
-          label={t("Budget min (MAD)", "الميزانية الدنيا (MAD)")}
+          label={t("Min budget (MAD)", "Budget min (MAD)", "الميزانية الدنيا (MAD)", "Presupuesto mín. (MAD)")}
           type="number"
           dir="ltr"
           inputMode="numeric"
@@ -117,7 +118,7 @@ function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
           onChange={(event) => set("minPrice", event.target.value)}
         />
         <Input
-          label={t("Budget max (MAD)", "الميزانية القصوى (MAD)")}
+          label={t("Max budget (MAD)", "Budget max (MAD)", "الميزانية القصوى (MAD)", "Presupuesto máx. (MAD)")}
           type="number"
           dir="ltr"
           inputMode="numeric"
@@ -136,11 +137,11 @@ function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
 
       <div className="grid grid-cols-2 gap-3">
         <Select
-          label={t("Chambres", "الغرف")}
+          label={t("Bedrooms", "Chambres", "الغرف", "Dormitorios")}
           value={values.bedrooms}
           onChange={(event) => set("bedrooms", event.target.value)}
           options={[
-            { value: "", label: t("Indifférent", "الكل") },
+            { value: "", label: t("Any", "Indifférent", "الكل", "Indiferente") },
             { value: "1", label: "1+" },
             { value: "2", label: "2+" },
             { value: "3", label: "3+" },
@@ -149,11 +150,11 @@ function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
           ]}
         />
         <Select
-          label={t("Salles de bain", "الحمامات")}
+          label={t("Bathrooms", "Salles de bain", "الحمامات", "Baños")}
           value={values.bathrooms}
           onChange={(event) => set("bathrooms", event.target.value)}
           options={[
-            { value: "", label: t("Indifférent", "الكل") },
+            { value: "", label: t("Any", "Indifférent", "الكل", "Indiferente") },
             { value: "1", label: "1+" },
             { value: "2", label: "2+" },
             { value: "3", label: "3+" },
@@ -195,15 +196,12 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
       (min !== null && (Number.isNaN(min) || min < 0)) ||
       (max !== null && (Number.isNaN(max) || max < 0))
     ) {
-      setRangeError(t("Le budget doit être un nombre positif.", "يجب أن تكون الميزانية رقمًا موجبًا."));
+      setRangeError(t("Budget must be a positive number.", "Le budget doit être un nombre positif.", "يجب أن تكون الميزانية رقمًا موجبًا.", "El presupuesto debe ser un número positivo."));
       return false;
     }
     if (min !== null && max !== null && min > max) {
       setRangeError(
-        t(
-          "Le budget minimum ne peut pas dépasser le budget maximum.",
-          "لا يمكن أن تتجاوز الميزانية الدنيا الميزانية القصوى."
-        )
+        t("Minimum budget cannot exceed maximum budget.", "Le budget minimum ne peut pas dépasser le budget maximum.", "لا يمكن أن تتجاوز الميزانية الدنيا الميزانية القصوى.", "El presupuesto mínimo no puede superar el máximo.")
       );
       return false;
     }
@@ -250,11 +248,11 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
 
   return (
     <>
-      <aside aria-label={t("Filtres", "عوامل التصفية")} className="hidden lg:block">
+      <aside aria-label={t("Filters", "Filtres", "عوامل التصفية", "Filtros")} className="hidden lg:block">
         <div className="sticky top-24 border-t-2 border-fg/80 pt-4">
           <div className="mb-5 flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 font-display text-[1.375rem] font-medium leading-snug text-fg">
-              {t("Filtres", "عوامل التصفية")}
+            <h2 className="flex items-center gap-2 font-display text-[1.375rem] font-semibold leading-snug text-fg">
+              {t("Filters", "Filtres", "عوامل التصفية", "Filtros")}
             </h2>
             {activeCount > 0 ? (
               <button
@@ -263,7 +261,7 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-sm px-2 text-xs font-semibold text-zellige hover:bg-subtle dark:text-zellige-light"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                {t("Réinitialiser", "إعادة تعيين")}
+                {t("Reset", "Réinitialiser", "إعادة تعيين", "Restablecer")}
               </button>
             ) : null}
           </div>
@@ -275,7 +273,7 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
               t={t}
             />
             <Button type="submit" className="mt-5 w-full">
-              {t("Appliquer les filtres", "تطبيق عوامل التصفية")}
+              {t("Apply filters", "Appliquer les filtres", "تطبيق عوامل التصفية", "Aplicar filtros")}
             </Button>
           </form>
         </div>
@@ -288,7 +286,7 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
           className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-control bg-surface px-4 text-sm font-semibold text-fg hover:bg-subtle"
         >
           <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-          {t("Filtrer", "تصفية")}
+          {t("Filter", "Filtrer", "تصفية", "Filtrar")}
           {activeCount > 0 ? (
             <span className="tabular rounded-xs bg-terra-subtle px-1.5 py-0.5 text-xs font-semibold text-terra-deep">
               {activeCount}
@@ -299,7 +297,7 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
         <Modal
           open={sheetOpen}
           onClose={() => setSheetOpen(false)}
-          title={t("Filtrer les biens", "تصفية العقارات")}
+          title={t("Filter properties", "Filtrer les biens", "تصفية العقارات", "Filtrar inmuebles")}
           size="md"
         >
           <form onSubmit={apply} noValidate>
@@ -311,10 +309,10 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
             />
             <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
               <Button type="button" variant="secondary" onClick={reset}>
-                {t("Réinitialiser", "إعادة تعيين")}
+                {t("Reset", "Réinitialiser", "إعادة تعيين", "Restablecer")}
               </Button>
               <Button type="submit" className="sm:min-w-40">
-                {t("Appliquer", "تطبيق")}
+                {t("Apply", "Appliquer", "تطبيق", "Aplicar")}
               </Button>
             </div>
           </form>

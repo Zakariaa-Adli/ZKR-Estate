@@ -43,7 +43,7 @@ export function SectionHeader({
             </div>
             <h2
               id={id}
-              className="font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.015em] text-fg md:text-[2.5rem]"
+              className="font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.015em] text-fg md:text-[2.5rem]"
             >
               {title}
             </h2>
