@@ -300,7 +300,7 @@ export function AgentCard({
         <p className="tabular min-w-0 flex-1 font-display text-lg font-semibold leading-tight text-terra-deep dark:text-terra">
           <bdi dir="ltr" className="whitespace-nowrap">{priceParts.amount}</bdi>
           {priceParts.suffix ? (
-            <bdi dir="ltr" className="ml-1 text-sm font-semibold text-muted">
+            <bdi dir="ltr" className="ms-1 text-sm font-semibold text-muted">
               {priceParts.suffix}
             </bdi>
           ) : null}
