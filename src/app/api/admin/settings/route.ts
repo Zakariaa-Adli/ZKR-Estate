@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { siteSettingsSchema } from "@/lib/validations";
+import { CONTACT_EMAIL } from "@/lib/i18n";
 
 const SETTINGS_ID = "singleton";
 
@@ -20,7 +21,7 @@ export async function GET() {
       settings ?? {
         id: SETTINGS_ID,
         siteName: "ZKR Estate",
-        supportEmail: "support@zkrestate.com",
+        supportEmail: CONTACT_EMAIL,
         maintenanceMode: false
       }
     );

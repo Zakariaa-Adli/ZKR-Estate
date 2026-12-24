@@ -68,16 +68,34 @@ const META: Record<Locale, { title: string; description: string }> = {
   }
 };
 
+const OG_LOCALE: Record<Locale, string> = {
+  en: "en_US",
+  fr: "fr_FR",
+  ar: "ar_MA",
+  es: "es_ES"
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const meta = META[locale];
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
   return {
+    metadataBase: new URL(baseUrl),
+    applicationName: "ZKR Estate",
     title: meta.title,
     description: meta.description,
     openGraph: {
+      type: "website",
+      siteName: "ZKR Estate",
+      url: "/",
       title: meta.title,
       description: meta.description,
-      locale
+      locale: OG_LOCALE[locale]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description
     }
   };
 }

@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { getTranslator } from "@/lib/i18n-server";
+import { CONTACT_EMAIL } from "@/lib/i18n";
 import { Mail, Compass } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 
@@ -8,7 +9,7 @@ export default async function AdminHelpPage() {
   await auth();
   const { t } = await getTranslator();
 
-  let supportEmail = "support@zkrestate.com";
+  let supportEmail = CONTACT_EMAIL;
   try {
     const settings = await prisma.siteSettings.findUnique({
       where: { id: "singleton" }

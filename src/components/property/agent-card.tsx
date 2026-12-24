@@ -21,7 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useToast } from "@/components/providers/toast-provider";
 import { useFavorite } from "@/components/property/favorite-button";
-import { formatDate, formatPrice, toLocalDateTimeInput, cn } from "@/lib/utils";
+import { formatDate, formatPriceParts, toLocalDateTimeInput, cn } from "@/lib/utils";
 import { propertyStatusLabel } from "@/lib/labels";
 import type { SessionUser } from "@/types";
 
@@ -200,6 +200,8 @@ export function AgentCard({
     }
   };
 
+  const priceParts = formatPriceParts(price, status, locale);
+
   const favoriteLabel = favorited
     ? t("Remove from favorites", "Retirer des favoris", "إزالة من المفضلة", "Quitar de favoritos")
     : t("Add to favorites", "Ajouter aux favoris", "إضافة إلى المفضلة", "Añadir a favoritos");
@@ -213,8 +215,15 @@ export function AgentCard({
         >
           <div className="bg-ink-atl px-5 py-5 text-on-ink">
             <p className="text-xs font-semibold text-on-ink-muted">{t("Price", "Prix", "السعر", "Precio")}</p>
-            <p className="tabular mt-1.5 font-display text-[2rem] font-semibold leading-none tracking-[-0.01em] text-on-ink">
-              <bdi dir="ltr">{formatPrice(price, status, locale)}</bdi>
+            <p className="tabular mt-1.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 font-display font-semibold tracking-[-0.01em] text-on-ink">
+              <bdi dir="ltr" className="whitespace-nowrap text-[1.75rem] leading-none sm:text-[2rem]">
+                {priceParts.amount}
+              </bdi>
+              {priceParts.suffix ? (
+                <bdi dir="ltr" className="text-sm font-semibold leading-none text-on-ink-muted">
+                  {priceParts.suffix}
+                </bdi>
+              ) : null}
             </p>
             <p className="mt-2 text-xs text-on-ink-muted">
               {propertyStatusLabel(status, t)}
@@ -288,8 +297,13 @@ export function AgentCard({
 
       {/* Mobile sticky action bar */}
       <div className="stack-safe fixed inset-x-0 bottom-0 z-30 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line bg-surface px-4 pt-3 lg:hidden">
-        <p className="tabular min-w-0 flex-1 whitespace-nowrap font-display text-lg font-semibold leading-tight text-terra-deep dark:text-terra">
-          <bdi dir="ltr">{formatPrice(price, status, locale)}</bdi>
+        <p className="tabular min-w-0 flex-1 font-display text-lg font-semibold leading-tight text-terra-deep dark:text-terra">
+          <bdi dir="ltr" className="whitespace-nowrap">{priceParts.amount}</bdi>
+          {priceParts.suffix ? (
+            <bdi dir="ltr" className="ml-1 text-sm font-semibold text-muted">
+              {priceParts.suffix}
+            </bdi>
+          ) : null}
         </p>
         <button
           type="button"
