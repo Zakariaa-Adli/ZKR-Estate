@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="752" viewBox="0 0 1200 752" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">ZKR Estate application architecture</title>
+  <desc id="arch-desc">Browser goes through Next.js middleware to the App Router. The App Router calls API route handlers and server actions. API handlers use Auth.js, Zod validation and rate limits, and the Prisma Client. Prisma connects to PostgreSQL 16.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#56615E"/>
+    </marker>
+    <style>
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .sans { font-family: 'Segoe UI', Arial, sans-serif; }
+      .line { fill: none; stroke: #56615E; stroke-width: 1.75; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="752" fill="#F7F7F3"/>
+  <rect width="1200" height="8" fill="#B54E24"/>
+
+  <!-- Row 1: Browser -->
+  <rect x="450" y="34" width="300" height="62" rx="8" fill="#102A2E"/>
+  <text x="600" y="72" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="#F7F7F3">Browser</text>
+  <path d="M600 96 L600 132" class="line"/>
+
+  <!-- Row 2: Middleware -->
+  <rect x="390" y="136" width="420" height="68" rx="8" fill="#FFFFFF" stroke="#102A2E" stroke-width="1.6"/>
+  <text x="600" y="166" text-anchor="middle" class="serif" font-size="20" font-weight="700" fill="#102A2E">Next.js middleware</text>
+  <text x="600" y="187" text-anchor="middle" class="sans" font-size="13.5" fill="#56615E">route protection and session gate</text>
+  <path d="M600 204 L600 238" class="line"/>
+
+  <!-- Row 3: App Router -->
+  <rect x="300" y="242" width="600" height="76" rx="8" fill="#EEF0EB" stroke="#102A2E" stroke-width="1.6"/>
+  <rect x="300" y="242" width="7" height="76" rx="3" fill="#B54E24"/>
+  <text x="600" y="275" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#102A2E">App Router</text>
+  <text x="600" y="298" text-anchor="middle" class="sans" font-size="13.5" fill="#56615E">Server Components + Client views</text>
+
+  <!-- Split arrows to API and Server Actions -->
+  <path d="M600 318 L600 350 L380 350 L380 382" class="line"/>
+  <path d="M600 350 L940 350 L940 382" class="line"/>
+
+  <!-- Row 4 left: API Route Handlers -->
+  <rect x="90" y="386" width="580" height="122" rx="8" fill="#FFFFFF" stroke="#0E766E" stroke-width="1.8"/>
+  <text x="112" y="418" class="serif" font-size="20" font-weight="700" fill="#102A2E">API Route Handlers</text>
+  <text x="112" y="444" class="sans" font-size="13.5" fill="#3B4643">/api/auth · /api/properties · /api/properties/[id] · /api/users · /api/users/[id]</text>
+  <text x="112" y="466" class="sans" font-size="13.5" fill="#3B4643">/api/favorites · /api/appointments · /api/messages · /api/admin/settings</text>
+  <text x="112" y="488" class="sans" font-size="12.5" fill="#56615E">/api/health</text>
+
+  <!-- Row 4 right: Server Actions -->
+  <rect x="760" y="386" width="360" height="86" rx="8" fill="#FFFFFF" stroke="#B54E24" stroke-width="1.8"/>
+  <text x="940" y="420" text-anchor="middle" class="serif" font-size="20" font-weight="700" fill="#102A2E">Server Actions</text>
+  <text x="940" y="444" text-anchor="middle" class="sans" font-size="13.5" fill="#3B4643">sign out (src/actions/logout.ts)</text>
+
+  <!-- Connectors from API to supporting services -->
+  <path d="M160 508 L160 552" class="line"/>
+  <path d="M380 508 L380 552" class="line"/>
+  <path d="M580 508 L580 552" class="line"/>
+
+  <!-- Row 5: Auth, Validation, Prisma -->
+  <rect x="52" y="556" width="216" height="88" rx="8" fill="#FFFFFF" stroke="#102A2E" stroke-width="1.4"/>
+  <text x="160" y="586" text-anchor="middle" class="serif" font-size="18" font-weight="700" fill="#102A2E">Auth.js v5</text>
+  <text x="160" y="607" text-anchor="middle" class="sans" font-size="12.5" fill="#56615E">JWT sessions, role checks</text>
+  <text x="160" y="625" text-anchor="middle" class="sans" font-size="12.5" fill="#56615E">bcrypt passwords</text>
+
+  <rect x="284" y="556" width="204" height="88" rx="8" fill="#FFFFFF" stroke="#102A2E" stroke-width="1.4"/>
+  <text x="386" y="586" text-anchor="middle" class="serif" font-size="18" font-weight="700" fill="#102A2E">Zod + rate limits</text>
+  <text x="386" y="607" text-anchor="middle" class="sans" font-size="12.5" fill="#56615E">input validation</text>
+  <text x="386" y="625" text-anchor="middle" class="sans" font-size="12.5" fill="#56615E">PostgreSQL-backed counters</text>
+
+  <rect x="504" y="556" width="176" height="88" rx="8" fill="#FFFFFF" stroke="#102A2E" stroke-width="1.4"/>
+  <text x="592" y="586" text-anchor="middle" class="serif" font-size="18" font-weight="700" fill="#102A2E">Prisma Client</text>
+  <text x="592" y="607" text-anchor="middle" class="sans" font-size="12.5" fill="#56615E">typed data access</text>
+  <text x="592" y="625" text-anchor="middle" class="sans" font-size="12.5" fill="#56615E">5.18 ORM</text>
+
+  <!-- Data bus into PostgreSQL -->
+  <path d="M160 644 L160 658 L592 658 L592 664" class="line"/>
+  <path d="M386 644 L386 658" class="line" style="marker-end:none"/>
+  <path d="M592 644 L592 658" class="line" style="marker-end:none"/>
+
+  <!-- Row 6: PostgreSQL -->
+  <rect x="360" y="668" width="464" height="56" rx="8" fill="#0E766E"/>
+  <text x="592" y="702" text-anchor="middle" class="serif" font-size="20" font-weight="700" fill="#FFFFFF">PostgreSQL 16 · Prisma migrations</text>
+</svg>

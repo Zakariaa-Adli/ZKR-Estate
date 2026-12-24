@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://zkr-estate.vercel.app"><strong>Live demo: zkr-estate.vercel.app</strong></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Next.js-16.5-000000?logo=next.js&logoColor=white" alt="Next.js 16.5" />
   <img src="https://img.shields.io/badge/React-18.3-149ECA?logo=react&logoColor=white" alt="React 18.3" />
   <img src="https://img.shields.io/badge/TypeScript-5.5-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5.5" />
@@ -17,10 +21,11 @@
   <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 16" />
   <img src="https://img.shields.io/badge/Auth.js-v5-000000" alt="Auth.js v5" />
   <img src="https://img.shields.io/badge/Vitest-5.1-6E9F18?logo=vitest&logoColor=white" alt="Vitest 5.1" />
+  <a href="https://github.com/Zakariaa-Adli/ZKR-Estate/actions/workflows/ci.yml"><img src="https://github.com/Zakariaa-Adli/ZKR-Estate/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status on main" /></a>
 </p>
 
 <p align="center">
-  <a href="#screenshots--visual-evolution">Screenshots</a> ·
+  <a href="#application-screenshots">Screenshots</a> ·
   <a href="#features">Features</a> ·
   <a href="#tech-stack">Tech stack</a> ·
   <a href="#architecture">Architecture</a> ·
@@ -42,66 +47,47 @@ It ships as one Next.js application with:
 - a Prisma/PostgreSQL data layer with migrations, seeding, validation and rate limiting;
 - four languages — **English (default)**, **French**, **Arabic (RTL)** and **Spanish** — with localized formatting for prices, dates and numbers.
 
-There is **no hosted public demo** at this time. Run the project locally with the steps below.
+A **live demo** runs on Vercel at [zkr-estate.vercel.app](https://zkr-estate.vercel.app). It serves the English default with French, Arabic (RTL) and Spanish available from the language switch. Run the project locally with the steps below for a fresh seeded database.
 
 ---
 
-## Screenshots & visual evolution
+## Application Screenshots
 
-The images below are real captures from the repository's own history: the **Before** column comes from the original dark generic interface (`public/screens/`); the **After** column comes from the redesigned application (final M5/M6 build, English default, Lalezar Arabic display type).
+Real captures of the current ZKR Estate application — desktop and mobile, English and Arabic RTL, light and dark themes, and the role-based workspaces.
 
-### Homepage — Before / After (Desktop)
+### Discover & explore
 
-| Before | After |
+| Homepage | Property search |
 | --- | --- |
-| ![Old dark homepage with generic purple-blue gradient hero](docs/screenshots/before-home.jpg) | ![ZKR Estate homepage in the Atlantique Editorial style](docs/screenshots/after-home.jpg) |
-| Before — generic dark hero with placeholder stats | After — editorial hero, real search, Fraunces headings |
+| <img src="docs/screenshots/after-home.jpg" alt="ZKR Estate homepage with editorial hero and quick property search" /> | <img src="docs/screenshots/after-properties.jpg" alt="Property search with city, type, budget and bedroom filters" /> |
 
-### Property search — Before / After
-
-| Before | After |
+| Property detail | Dark mode |
 | --- | --- |
-| ![Old properties grid in dark mode](docs/screenshots/before-properties.jpg) | ![Property search and filters in English](docs/screenshots/after-properties.jpg) |
-| Before — dark cards, dollar prices, no working filters | After — filters, MAD pricing, property cards with specs |
+| <img src="docs/screenshots/after-property-detail.jpg" alt="Property detail page with gallery, key facts and agent contact card" /> | <img src="docs/screenshots/after-home-dark.jpg" alt="ZKR Estate homepage in dark mode showing featured listings" /> |
 
-### Authentication — Before / After
+### Mobile & Arabic RTL
 
-| Before | After — Sign in | After — Create account |
-| --- | --- | --- |
-| ![Old dark login screen](docs/screenshots/before-login.jpg) | ![New sign-in page with branded background](docs/screenshots/after-login.jpg) | ![New registration page](docs/screenshots/after-register.jpg) |
-| Before | After — Sign in | After — Register |
-
-### Dashboard — Before / After
-
-| Before | After — User workspace |
+| Desktop — Arabic RTL | Mobile — English (390 px) |
 | --- | --- |
-| ![Old dark dashboard with gradient cards and placeholder charts](docs/screenshots/before-dashboard.jpg) | ![User dashboard with overview, stats and activity](docs/screenshots/after-dashboard-user.jpg) |
-| Before — generic dark dashboard | After — role-aware workspace |
+| <img src="docs/screenshots/after-home-arabic.jpg" alt="Arabic RTL homepage with Lalezar display typography" /> | <img src="docs/screenshots/after-home-mobile.jpg" alt="English homepage on a 390 px mobile viewport" width="320" /> |
 
-### Arabic typography — Before / After
-
-| Before — Noto Naskh Arabic | After — Lalezar display headlines |
+| Mobile — Arabic RTL (390 px) | Admin — Arabic RTL, dark mode |
 | --- | --- |
-| ![Arabic homepage with Noto Naskh Arabic headings](docs/screenshots/before-arabic.jpg) | ![Arabic RTL homepage with Lalezar headlines](docs/screenshots/after-home-arabic.jpg) |
-| Before — lighter Naskh headings | After — bold Lalezar display face, IBM Plex Sans Arabic body |
+| <img src="docs/screenshots/after-home-arabic-mobile.jpg" alt="Arabic RTL homepage on a 390 px mobile viewport" width="320" /> | <img src="docs/screenshots/after-admin-arabic-dark.jpg" alt="Admin overview in Arabic RTL and dark mode" /> |
 
-| Arabic RTL — Mobile (390 px) | Admin — Arabic RTL, Dark mode |
+### Accounts & workspaces
+
+| Sign in | Create account |
 | --- | --- |
-| <img src="docs/screenshots/after-home-arabic-mobile.jpg" alt="Arabic RTL homepage on mobile" width="320" /> | <img src="docs/screenshots/after-admin-arabic-dark.jpg" alt="Arabic admin overview in dark mode" width="560" /> |
+| <img src="docs/screenshots/after-login.jpg" alt="Branded sign-in page" /> | <img src="docs/screenshots/after-register.jpg" alt="Branded registration page" /> |
 
-### More of the product
-
-| Property details | Agent workspace |
+| User workspace | Agent workspace |
 | --- | --- |
-| ![Property detail page with gallery, facts and agent card](docs/screenshots/after-property-detail.jpg) | ![Agent dashboard listing management](docs/screenshots/after-dashboard-agent.jpg) |
-| **Admin overview** | **Admin — RTL & Dark** |
-| ![Admin overview with real metrics](docs/screenshots/after-admin.jpg) | ![Admin overview in Arabic, dark mode](docs/screenshots/after-admin-arabic-dark.jpg) |
+| <img src="docs/screenshots/after-dashboard-user.jpg" alt="User workspace with overview, favorites, appointments and messages" /> | <img src="docs/screenshots/after-dashboard-agent.jpg" alt="Agent workspace with listing management" /> |
 
-| Homepage — Dark mode (Desktop) | Homepage — Mobile (390 px) |
-| --- | --- |
-| ![Homepage in dark mode](docs/screenshots/after-home-dark.jpg) | <img src="docs/screenshots/after-home-mobile.jpg" alt="Homepage on a 390 px mobile viewport" width="300" /> |
-
-More QA evidence (M2–M5 captures, reports and visual reviews) is kept under [`discovery/`](discovery/).
+<p align="center">
+  <img src="docs/screenshots/after-admin.jpg" alt="Admin overview with platform metrics and activity" width="880" />
+</p>
 
 ---
 
@@ -156,25 +142,21 @@ No email verification or password-reset flow, no transactional email delivery, n
 | **UI** | Lucide React icons, custom component library (`Button`, `Input`, `Modal`, `Badge`, `Alert`, …) |
 | **Testing** | Vitest **5.1** unit tests (30) and HTTP-level E2E suite (36) against a real PostgreSQL database |
 | **CI** | GitHub Actions workflow `.github/workflows/ci.yml` — typecheck, lint, unit, build, migrations check, seed, E2E |
-| **Deployment** | Not deployed. Any Node 22 host with PostgreSQL 16 can run the production build (`npm run build && npm run start`). |
+| **Deployment** | Deployed on **Vercel** at [zkr-estate.vercel.app](https://zkr-estate.vercel.app) with a PostgreSQL database; no deployment configuration file is committed to the repository. Any Node 22 host with PostgreSQL 16 can run `npm run build && npm run start`. |
 | **Tooling** | ESLint 9 (`eslint-config-next`), `tsx`, Prisma Studio, Docker Compose for local Postgres |
 
 ---
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  B[Browser] --> M["Next.js middleware<br/>(route protection)"]
-  M --> A["App Router<br/>Server Components + Client views"]
-  A --> H["API Route Handlers<br/>/api/auth, /api/properties,<br/>/api/favorites, /api/appointments,<br/>/api/messages, /api/users,<br/>/api/admin/settings"]
-  A --> S["Server Actions<br/>(auth logout, profile)"]
-  H --> L["Auth.js v5<br/>(JWT session, role checks)"]
-  H --> V["Zod validation + rate limits"]
-  H --> P["Prisma Client"]
-  A --> P
-  P --> D[(PostgreSQL)]
-```
+<p align="center">
+  <img src="docs/architecture.svg" alt="Architecture diagram: Browser to Next.js middleware to App Router, then API Route Handlers and Server Actions; API handlers use Auth.js v5, Zod and rate limits, and Prisma Client; Prisma connects to PostgreSQL 16" width="880" />
+</p>
+
+- **Browser** sends every request through **Next.js middleware** (`src/proxy.ts`), which redirects unauthenticated users away from `/dashboard` and `/admin`, blocks non-admin access to `/admin`, and sends signed-in users away from `/login` and `/register`.
+- **App Router** server components read data directly through **Prisma**; interactive views call the **API Route Handlers** (`/api/auth`, `/api/properties`, `/api/properties/[id]`, `/api/users`, `/api/users/[id]`, `/api/favorites`, `/api/appointments`, `/api/messages`, `/api/admin/settings`, `/api/health`).
+- **Server Actions** are used only for signing out (`src/actions/logout.ts`).
+- **Auth.js v5** runs credentials authentication with bcrypt and JWT sessions; role checks also run inside each page and route handler. **Zod** validates input and PostgreSQL-backed **rate limits** protect login, registration, messages, favorites and appointments.
 
 **Key modules**
 
@@ -187,7 +169,7 @@ flowchart LR
 - `src/lib/` — i18n (`t(en, fr, ar, es)` translator, locale constants), formatting, labels, validation, auth, authorization, rate limits, Prisma client.
 - `prisma/` — schema, SQL migrations and deterministic seed data (demo users, 9 properties).
 - `tests/` & `e2e/` — Vitest unit tests and HTTP E2E tests.
-- `discovery/` — milestone QA reports, before/after captures and design decisions.
+- `discovery/` — milestone QA reports, captures and design decisions.
 
 ---
 
@@ -297,7 +279,7 @@ The app expects `DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST` and `NEXT_PUBLI
 
 ## Quality & testing
 
-Latest locally verified results on the `m6/final-polish` branch (see [`discovery/m6/README.md`](discovery/m6/README.md) for exact commits and the M6 run):
+Verified on 2026-12-24 by the M7 independent audit of `main` at merge commit `3627cdd` (same tree as M6 head `d245553`); full evidence is in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md).
 
 | Check | Result |
 | --- | --- |
@@ -306,18 +288,21 @@ Latest locally verified results on the `m6/final-polish` branch (see [`discovery
 | `npm test` | 30/30 unit tests pass across 4 files (auth helpers, validations, rate limiting, four-language i18n coverage and formatting) |
 | `npm run test:e2e` | 36/36 HTTP E2E tests pass across 2 files (M0 platform/auth + M4 product QA and locale checks) against local PostgreSQL 16 |
 | `npm run build` | Pass (Next.js 16.5 production build) |
-| `prisma migrate diff` | No drift between migrations and schema |
-| `npm audit` (M5 run) | 0 vulnerabilities |
-| Browser QA (M5/M6) | Chromium at 1440, 768, 390 and 320 px; light/dark; EN/FR/AR/ES; Arabic RTL with Lalezar + IBM Plex Sans Arabic; no horizontal overflow on checked pages |
+| `prisma validate`, `migrate status`, `migrate diff` | Schema valid; 3 migrations applied; no drift between migrations and schema |
+| `npm audit` / `npm audit --omit=dev` | 0 vulnerabilities |
+| GitHub Actions CI | **Success** for M6 PR #3 head `d245553` (run `51627333811`) and `main` push `3627cdd` (run `51627360336`): `verify` and `e2e` jobs both pass |
+| Live production read-only smoke checks | `https://zkr-estate.vercel.app`: HTTP 200 on `/`, `/properties`, `/login`, `/register`; `/api/health` returns `{"status":"ok"}`; `/api/properties` lists 9 public listings; English default and Arabic `dir="rtl"` with Lalezar 400; favicon, Apple icon and Open Graph image return 200; footer shows `zakariaaadli@gmail.com` |
+| Browser QA | Chromium at 1440, 768, 390 and 320 px; light/dark; EN/FR/AR/ES; public pages, auth, user/agent/admin workspaces, navigation, footer, empty, 404 and validation states; no horizontal overflow on the 52 checked page/locale/viewport combinations; Arabic RTL with Lalezar + IBM Plex Sans Arabic |
 
-**What is not verified:** there is no production deployment or remote CI run recorded in this repository's evidence; automated E2E tests are HTTP-level, while visual and DOM checks were done manually in local Chromium only. Safari, Firefox, Edge, screen readers, Lighthouse/Core Web Vitals and real-device testing were not run.
+**What is not verified:** production was checked with read-only requests only; no authenticated production session, production write path, production database contents, admin settings or Vercel configuration was inspected or changed, and no production security or penetration audit was performed. Automated E2E tests are HTTP-level; visual and DOM checks were done in headless Chromium only. Safari, Firefox, Edge, screen readers, Lighthouse/Core Web Vitals and real-device testing were not run.
 
 ### Security notes
 
 - Passwords are hashed with bcrypt; Zod validates inputs; role checks run on server pages and API handlers.
 - Login, registration, favorites and appointment endpoints are rate-limited in PostgreSQL (fails open on database errors by design).
 - Security headers are set in `next.config.mjs`; the Content-Security-Policy is currently **report-only** (`Content-Security-Policy-Report-Only`) with `'unsafe-inline'` scripts/styles, so it observes but does not block. Enforcing it requires nonce/hash work in a staging deployment.
-- Known limitations and follow-ups are tracked in [`discovery/m6/README.md`](discovery/m6/README.md) and [`discovery/m5/ISSUE-REVIEW.md`](discovery/m5/ISSUE-REVIEW.md).
+- The seed script creates demo accounts with a shared password (`password123`) for **local development only**. Never run it against a public database. The live demo currently shows sample listings; the owner should confirm that no default demo accounts remain active on the deployment.
+- Known limitations and follow-ups are tracked in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md), [`discovery/m6/README.md`](discovery/m6/README.md) and [`discovery/m5/ISSUE-REVIEW.md`](discovery/m5/ISSUE-REVIEW.md).
 
 ---
 
@@ -326,7 +311,9 @@ Latest locally verified results on the `m6/final-polish` branch (see [`discovery
 ```text
 ZKR-Estate/
 ├── .github/workflows/ci.yml     # typecheck, lint, unit, build, migration check, E2E
-├── docs/screenshots/            # optimized README before/after images
+├── docs/
+│   ├── architecture.svg         # architecture diagram used in this README
+│   └── screenshots/             # optimized README product screenshots
 ├── discovery/                   # milestone QA reports, captures and design decisions
 ├── e2e/                         # HTTP E2E suites (M0, M4)
 ├── prisma/
@@ -337,7 +324,7 @@ ZKR-Estate/
 │   ├── images/hero/             # hero background
 │   ├── logo/                    # official ZKR monochrome logo
 │   ├── properties/              # seed listing photos
-│   └── screens/                 # original pre-redesign screenshots
+│   └── screens/                 # legacy screen assets
 ├── src/
 │   ├── app/                     # App Router: (main), (auth), dashboard, admin, api
 │   ├── components/              # brand, home, layout, property, providers, search, ui, dashboard
@@ -365,6 +352,6 @@ For project inquiries, use the email above. The public contact details shown in 
 
 ## Ownership & license
 
-© Zakariaa-Adli. All rights reserved. No open-source license file is included in this repository; the "MIT License" mention in earlier revisions of this README had no accompanying license file and is not granted here.
+© Zakariaa-Adli. All rights reserved. No open-source license is granted; this repository includes no license file.
 
 Brand assets (`public/logo/`) belong to ZKR Estate and must not be replaced or altered without the owner's approval. Typography uses Google Fonts under the SIL Open Font License (Fraunces, Inter, Lalezar, IBM Plex Sans Arabic). Third-party skill references under `.agents/skills/` keep their own licenses (see `.agents/skills/ATTRIBUTION.md`).
