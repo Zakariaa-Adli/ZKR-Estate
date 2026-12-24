@@ -15,11 +15,23 @@ import { ButtonLink } from "@/components/ui/button";
 import { propertyStatusLabel, propertyTypeLabel } from "@/lib/labels";
 import type { PropertyWithAgent, SessionUser } from "@/types";
 
-export const metadata: Metadata = {
-  title: "Biens immobiliers au Maroc | ZKR Estate",
-  description:
-    "Recherchez un appartement, une villa ou un local à vendre ou à louer au Maroc."
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTranslator();
+  return {
+    title: t(
+      "Properties in Morocco | ZKR Estate",
+      "Biens immobiliers au Maroc | ZKR Estate",
+      "عقارات للبيع والكراء في المغرب | ZKR Estate",
+      "Inmuebles en Marruecos | ZKR Estate"
+    ),
+    description: t(
+      "Search apartments, villas and commercial spaces for sale or rent in Morocco.",
+      "Recherchez un appartement, une villa ou un local à vendre ou à louer au Maroc.",
+      "ابحث عن شقق وفيلات ومحلات للبيع أو للكراء في المغرب.",
+      "Busca apartamentos, villas y locales en venta o alquiler en Marruecos."
+    )
+  };
+}
 
 interface PageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;

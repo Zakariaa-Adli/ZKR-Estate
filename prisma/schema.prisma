@@ -149,7 +149,7 @@ model RateLimit {
 model SiteSettings {
   id              String   @id @default("singleton")
   siteName        String   @default("ZKR Estate")
-  supportEmail    String   @default("support@zkrestate.com")
+  supportEmail    String   @default("zakariaaadli@gmail.com")
   maintenanceMode Boolean  @default(false)
   updatedAt       DateTime @updatedAt
 }

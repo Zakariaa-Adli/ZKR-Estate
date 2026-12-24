@@ -16,7 +16,7 @@ const socialLinks = [
   { href: "https://x.com/zkr_ad", label: "X (Twitter)", mark: "X" },
   { href: "https://instagram.com/zkr_ad", label: "Instagram", icon: Instagram },
   { href: CONTACT_WHATSAPP, label: "WhatsApp", icon: MessageCircle },
-  { href: "https://github.com/zr7791474-blip", label: "GitHub", icon: Github }
+  { href: "https://github.com/Zakariaa-Adli", label: "GitHub", icon: Github }
 ];
 
 export function Footer() {

@@ -58,5 +58,5 @@ export const BRAND_NAME = "ZKR Estate";
 export const LOGO_SRC = "/logo/ZKR-Monochrome%20Black.jpg";
 export const CONTACT_PHONE_DISPLAY = "+212 657-516301";
 export const CONTACT_PHONE_HREF = "tel:+212657516301";
-export const CONTACT_EMAIL = "zr7791474@gmail.com";
+export const CONTACT_EMAIL = "zakariaaadli@gmail.com";
 export const CONTACT_WHATSAPP = "https://wa.me/212657516301";

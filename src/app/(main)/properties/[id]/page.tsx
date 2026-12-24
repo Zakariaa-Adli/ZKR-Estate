@@ -42,7 +42,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   const property = await getProperty(id);
   if (!property) {
-    return { title: "Bien introuvable | ZKR Estate" };
+    const { t } = await getTranslator();
+    return {
+      title: t(
+        "Property not found | ZKR Estate",
+        "Bien introuvable | ZKR Estate",
+        "العقار غير موجود | ZKR Estate",
+        "Inmueble no encontrado | ZKR Estate"
+      )
+    };
   }
   return {
     title: `${property.title} — ${property.city} | ZKR Estate`,

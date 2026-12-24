@@ -31,17 +31,29 @@ const RENT_SUFFIX: Record<Locale, string> = {
  * "1.250.000 MAD" (es). Callers isolate the result in <bdi dir="ltr">
  * when it sits inside Arabic RTL text.
  */
+/**
+ * Price pieces for layouts that need to wrap the rent suffix cleanly:
+ * the amount stays together, the suffix can move to its own line.
+ */
+export function formatPriceParts(
+  price: number,
+  status?: string,
+  locale: Locale = "en"
+): { amount: string; suffix: string } {
+  if (!Number.isFinite(price)) return { amount: "—", suffix: "" };
+  return {
+    amount: `${numberFormatter(locale).format(price)}\u00A0MAD`,
+    suffix: status === "FOR_RENT" ? RENT_SUFFIX[locale] : ""
+  };
+}
+
 export function formatPrice(
   price: number,
   status?: string,
   locale: Locale = "en"
 ): string {
-  if (!Number.isFinite(price)) return "—";
-  const amount = `${numberFormatter(locale).format(price)}\u00A0MAD`;
-  if (status === "FOR_RENT") {
-    return `${amount}${RENT_SUFFIX[locale]}`;
-  }
-  return amount;
+  const { amount, suffix } = formatPriceParts(price, status, locale);
+  return `${amount}${suffix}`;
 }
 
 export function formatSurface(area: number, locale: Locale = "en"): string {
