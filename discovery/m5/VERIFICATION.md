@@ -4,7 +4,7 @@ Date: 2026-12-24
 Branch: `m5/typography-multilingual` (not merged into `main`)
 Base: `m4/full-product-qa` @ `7a936f9`
 Implementation commit: `e5f2d16f787321f34755195433e9dbafcccb30dc`
-Docs commit: recorded after this file is committed.
+Docs commit: `33f2d8f54216e7c6d9f261ee3cf7c4513a07cc7c` (`docs(m5): add typography, localization and issue-review reports`). Final branch HEAD is the follow-up commit that records these hashes (reported in the handoff).
 
 ## Checks run on the final implementation
 
