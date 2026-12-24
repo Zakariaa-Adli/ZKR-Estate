@@ -5,8 +5,9 @@ Branch: `m4/full-product-qa`
 Base: `m3/creative-redesign` @ `62cb39c` (`docs(m3): record report commit hash`)
 `main` / `origin/main`: `c589c1c` — unchanged, not merged.
 Implementation commit: `ae32960`
-Reports/captures commit: `PENDING_DOCS_COMMIT`
-Final branch HEAD: recorded in the follow-up docs commit after these hashes.
+Reports/captures commit: `3ab3646`
+Final branch HEAD: the follow-up commit `docs(m4): record QA commit hashes`
+parented on `3ab3646` (hash reported in the handoff).
 
 ## 1. Verification matrix (final state on this branch)
 
@@ -44,7 +45,7 @@ Implementation commit (`ae32960`):
 | `e2e/m0.e2e.test.ts` | Cleanup of rows created by each run (assertions unchanged) |
 | `e2e/m4.e2e.test.ts` | New 10-test M4 coverage |
 
-Reports/captures commit (`PENDING_DOCS_COMMIT`):
+Reports/captures commit (`3ab3646`):
 
 - `discovery/m4/ENVIRONMENT-SETUP.md`
 - `discovery/m4/FUNCTIONAL-AUDIT.md`
