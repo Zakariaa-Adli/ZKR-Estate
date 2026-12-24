@@ -3,12 +3,12 @@
 Date: 2026-12-24
 Branch: `m6/final-polish` (from `m5/typography-multilingual` @ `da05060`, not merged into `main`)
 Implementation commit: `a0cf7cf7e87bb93cdd7d2f21ebc8c167cd85a9bb` (`feat(m6): finalize branding, contact details and README`)
-Docs commit: `19dfd57826dfcbba9cbbdec6fe9cc4ab3cccd070` (`docs(m6): add final polish, branding and README handoff report`). Final branch HEAD is the follow-up commit that records these hashes (reported in the handoff).
-`main` / `origin/main`: `c589c1c` (unchanged).
+Docs commit: `19dfd57826dfcbba9cbbdec6fe9cc4ab3cccd070` (`docs(m6): add final polish, branding and README handoff report`). Follow-up commit `8776ca32f39d9fa6cdfc72d9f8db22c3a32c9014` records the hashes; the final branch HEAD is the small status-correction commit after it (reported in the handoff).
+`main` / `origin/main`: moved independently by the owner during M6 from `c589c1c` to `2ceb05c` (PR #2 merged `m5/typography-multilingual` into `main`). M6 is not merged into `main` and M6 did not modify `main`.
 
 ## 1. Repository safety
 
-Starting state verified before edits: branch `m5/typography-multilingual`, HEAD `da050607a7ea2394f5d2b401e245fb844d3e8527`, matching `origin/m5/typography-multilingual`; `origin/main` `c589c1c`.
+Starting state verified before edits: branch `m5/typography-multilingual`, HEAD `da050607a7ea2394f5d2b401e245fb844d3e8527`, matching `origin/m5/typography-multilingual`; `origin/main` was `c589c1c` at the start. During M6 the owner merged M5 into `main` through PR #2 (`2ceb05c`, merge commit by Zakariaa Adli); `origin/main` now contains M5 but not M6. This was an external owner action, not part of M6.
 
 User-owned uncommitted work (preserved, never reset or discarded):
 
@@ -138,6 +138,6 @@ No full production redeploy, remote CI run or multi-browser test was performed.
 - Base: `m5/typography-multilingual` @ `da050607a7ea2394f5d2b401e245fb844d3e8527` (`origin/m5/typography-multilingual` same).
 - `a0cf7cf7e87bb93cdd7d2f21ebc8c167cd85a9bb` — `feat(m6): finalize branding, contact details and README` (implementation, screenshots, README, migration).
 - `19dfd57826dfcbba9cbbdec6fe9cc4ab3cccd070` — `docs(m6): add final polish, branding and README handoff report`.
-- `main` / `origin/main`: `c589c1c294b5681bc686c62930c4fc43dbe1e5de` — not merged.
-- Branch `m6/final-polish` is pushed to `origin` without force. Final HEAD hash and remote verification are in the handoff message and the final hash commit.
+- `main` / `origin/main`: at M6 start `c589c1c294b5681bc686c62930c4fc43dbe1e5de`; now `2ceb05c1959a78fba7149e2217808e2b86a3a2d1` (`Merge pull request #2 from Zakariaa-Adli/m5/typography-multilingual`) after the owner merged M5 during M6. M6 is not merged into `main`; `main` was not pushed to or modified by M6.
+- Branch `m6/final-polish` is pushed to `origin` without force: `8776ca3` (hash record), plus the final status-correction commit. Final HEAD hash and remote verification are in the handoff message.
 - Remaining working-tree changes after M6: only the user-owned `D public/logo/zkr.jpg` (unstaged) and untracked `AGENTS.md`. The official monochrome logo `public/logo/ZKR-Monochrome Black.jpg` was committed unchanged and is clean in Git.
