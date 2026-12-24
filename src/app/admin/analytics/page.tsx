@@ -81,37 +81,36 @@ export default async function AdminAnalyticsPage() {
   return (
     <div className="space-y-6 md:space-y-8">
       <PageHeader
-        eyebrow={t("Administration", "الإدارة")}
-        title={t("Analytique", "التحليلات")}
-        description={t(
-          "Croissance et répartition sur la plateforme, sur les 30 derniers jours.",
-          "النمو والتوزيع على المنصة خلال آخر 30 يومًا."
-        )}
+        eyebrow={t("Administration", "Administration", "الإدارة", "Administración")}
+        title={t("Analytics", "Analytique", "التحليلات", "Analítica")}
+        description={t("Growth and distribution on the platform over the last 30 days.", "Croissance et répartition sur la plateforme, sur les 30 derniers jours.", "النمو والتوزيع على المنصة خلال آخر 30 يومًا.", "Crecimiento y distribución en la plataforma durante los últimos 30 días.")}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label={t("Nouveaux comptes (30 j)", "حسابات جديدة (30 يومًا)")}
+          label={t("New accounts (30 d)", "Nouveaux comptes (30 j)", "حسابات جديدة (30 يومًا)", "Nuevas cuentas (30 d)")}
           value={newUsers.length}
           icon={Users}
-          hint={t(`sur ${totalUsers} comptes au total`, `من أصل ${totalUsers} حسابًا`)}
+          hint={t(`out of ${totalUsers} accounts in total`, `sur ${totalUsers} comptes au total`, `من أصل ${totalUsers} حسابًا`, `de ${totalUsers} cuentas en total`)}
         />
         <StatCard
-          label={t("Nouveaux biens (30 j)", "عقارات جديدة (30 يومًا)")}
+          label={t("New properties (30 d)", "Nouveaux biens (30 j)", "عقارات جديدة (30 يومًا)", "Nuevos inmuebles (30 d)")}
           value={newProperties.length}
           icon={Building2}
           hint={t(
+            `out of ${totalProperties} properties in total`,
             `sur ${totalProperties} biens au total`,
-            `من أصل ${totalProperties} عقارًا`
+            `من أصل ${totalProperties} عقارًا`,
+            `de ${totalProperties} inmuebles en total`
           )}
         />
         <StatCard
-          label={t("Messages (30 j)", "رسائل (30 يومًا)")}
+          label={t("Messages (30 d)", "Messages (30 j)", "رسائل (30 يومًا)", "Mensajes (30 d)")}
           value={newMessages.length}
           icon={TrendingUp}
         />
         <StatCard
-          label={t("Rendez-vous (30 j)", "مواعيد (30 يومًا)")}
+          label={t("Appointments (30 d)", "Rendez-vous (30 j)", "مواعيد (30 يومًا)", "Citas (30 d)")}
           value={newAppointments.length}
           icon={TrendingUp}
         />
@@ -119,31 +118,25 @@ export default async function AdminAnalyticsPage() {
 
       <ChartsGrid
         primary={{
-          title: t("Nouveaux biens", "عقارات جديدة"),
-          description: t(
-            "Annonces publiées par jour sur 30 jours.",
-            "الإعلانات المنشورة يوميًا خلال 30 يومًا."
-          ),
+          title: t("New properties", "Nouveaux biens", "عقارات جديدة", "Nuevos inmuebles"),
+          description: t("Listings published per day over 30 days.", "Annonces publiées par jour sur 30 jours.", "الإعلانات المنشورة يوميًا خلال 30 يومًا.", "Anuncios publicados por día durante 30 días."),
           data: dailySeries(newProperties)
         }}
         secondary={{
-          title: t("Nouveaux comptes", "حسابات جديدة"),
-          description: t(
-            "Inscriptions par jour sur 30 jours.",
-            "التسجيلات يوميًا خلال 30 يومًا."
-          ),
+          title: t("New accounts", "Nouveaux comptes", "حسابات جديدة", "Nuevas cuentas"),
+          description: t("Sign-ups per day over 30 days.", "Inscriptions par jour sur 30 jours.", "التسجيلات يوميًا خلال 30 يومًا.", "Registros por día durante 30 días."),
           data: dailySeries(newUsers)
         }}
       />
 
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
         <section className="border-t-2 border-fg/80 pt-4" aria-labelledby="analytics-status">
-          <h2 id="analytics-status" className="font-display text-[1.375rem] font-medium leading-snug text-fg">
-            {t("Biens par statut", "العقارات حسب الحالة")}
+          <h2 id="analytics-status" className="font-display text-[1.375rem] font-semibold leading-snug text-fg">
+            {t("Properties by status", "Biens par statut", "العقارات حسب الحالة", "Inmuebles por estado")}
           </h2>
           {propertiesByStatus.length === 0 ? (
             <p className="mt-3 text-sm text-muted">
-              {t("Aucun bien publié pour le moment.", "لا توجد عقارات منشورة حاليًا.")}
+              {t("No published properties yet.", "Aucun bien publié pour le moment.", "لا توجد عقارات منشورة حاليًا.", "Aún no hay inmuebles publicados.")}
             </p>
           ) : (
             <ul className="mt-4 space-y-4">
@@ -179,12 +172,12 @@ export default async function AdminAnalyticsPage() {
         </section>
 
         <section className="border-t-2 border-fg/80 pt-4" aria-labelledby="analytics-cities">
-          <h2 id="analytics-cities" className="font-display text-[1.375rem] font-medium leading-snug text-fg">
-            {t("Principales villes par nombre de biens", "أهم المدن حسب عدد العقارات")}
+          <h2 id="analytics-cities" className="font-display text-[1.375rem] font-semibold leading-snug text-fg">
+            {t("Main cities by number of properties", "Principales villes par nombre de biens", "أهم المدن حسب عدد العقارات", "Principales ciudades por número de inmuebles")}
           </h2>
           {propertiesByCity.length === 0 ? (
             <p className="mt-3 text-sm text-muted">
-              {t("Aucun bien publié pour le moment.", "لا توجد عقارات منشورة حاليًا.")}
+              {t("No published properties yet.", "Aucun bien publié pour le moment.", "لا توجد عقارات منشورة حاليًا.", "Aún no hay inmuebles publicados.")}
             </p>
           ) : (
             <ul className="mt-4 space-y-4">

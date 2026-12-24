@@ -75,22 +75,22 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
   const facts = [
     {
       icon: BedDouble,
-      label: t("Chambres", "الغرف"),
+      label: t("Bedrooms", "Chambres", "الغرف", "Dormitorios"),
       value: <span className="tabular">{property.bedrooms}</span>
     },
     {
       icon: Bath,
-      label: t("Salles de bain", "الحمامات"),
+      label: t("Bathrooms", "Salles de bain", "الحمامات", "Baños"),
       value: <span className="tabular">{property.bathrooms}</span>
     },
     {
       icon: Ruler,
-      label: t("Surface", "المساحة"),
+      label: t("Surface area", "Surface", "المساحة", "Superficie"),
       value: <bdi dir="ltr">{formatSurface(property.area)}</bdi>
     },
     {
       icon: Building2,
-      label: t("Type", "النوع"),
+      label: t("Type", "Type", "النوع", "Tipo"),
       value: propertyTypeLabel(property.type, t)
     }
   ];
@@ -98,14 +98,14 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-page pb-28 lg:pb-16">
       <div className="container-app py-6 md:py-10">
-        <nav aria-label={t("Fil d'Ariane", "مسار التنقل")} className="mb-4">
+        <nav aria-label={t("Breadcrumb", "Fil d'Ariane", "مسار التنقل", "Migas de pan")} className="mb-4">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
             <li>
               <Link
                 href="/"
                 className="inline-flex min-h-9 items-center underline-offset-4 hover:text-fg hover:underline"
               >
-                {t("Accueil", "الرئيسية")}
+                {t("Home", "Accueil", "الرئيسية", "Inicio")}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -114,7 +114,7 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
                 href="/properties"
                 className="inline-flex min-h-9 items-center underline-offset-4 hover:text-fg hover:underline"
               >
-                {t("Biens", "العقارات")}
+                {t("Properties", "Biens", "العقارات", "Inmuebles")}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -137,17 +137,17 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
 
         <header className="mb-6">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone={status.tone}>{t(status.fr, status.ar)}</Badge>
+            <Badge tone={status.tone}>{t(status.en, status.fr, status.ar, status.es)}</Badge>
             {property.featured ? (
-              <Badge tone="feature">{t("Coup de cœur", "مختار")}</Badge>
+              <Badge tone="feature">{t("Featured", "Coup de cœur", "مختار", "Destacado")}</Badge>
             ) : null}
             <span className="inline-flex items-center gap-1.5 text-xs text-muted">
               <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-              {t("Publié le", "نُشر في")}{" "}
+              {t("Published on", "Publié le", "نُشر في", "Publicado el")}{" "}
               {formatDate(property.createdAt, locale, false)}
             </span>
           </div>
-          <h1 className="mt-3 font-display text-[2.25rem] font-medium leading-[1.05] tracking-[-0.015em] text-fg md:text-[3rem]">
+          <h1 className="mt-3 font-display text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.015em] text-fg md:text-[3rem]">
             {property.title}
           </h1>
           <p className="mt-2 flex items-center gap-1.5 text-base text-muted">
@@ -169,7 +169,7 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
                     <fact.icon className="h-4 w-4" aria-hidden="true" />
                     {fact.label}
                   </dt>
-                  <dd className="mt-2 font-display text-[1.625rem] font-medium leading-none tracking-[-0.01em] text-fg sm:text-[1.875rem]">
+                  <dd className="mt-2 font-display text-[1.625rem] font-semibold leading-none tracking-[-0.01em] text-fg sm:text-[1.875rem]">
                     {fact.value}
                   </dd>
                 </div>
@@ -183,19 +183,16 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
               </div>
               <h2
                 id="description-heading"
-                className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.01em] text-fg md:text-[2rem]"
+                className="font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.01em] text-fg md:text-[2rem]"
               >
-                {t("Description", "الوصف")}
+                {t("Description", "Description", "الوصف", "Descripción")}
               </h2>
               <p className="prose-copy mt-3">{property.description}</p>
             </section>
 
             <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              {t(
-                "Conseil : ne versez jamais d'argent avant d'avoir visité le bien et vérifié ses documents.",
-                "نصيحة: لا تدفع أي مبلغ قبل زيارة العقار والتحقق من وثائقه."
-              )}
+              {t("Tip: never send money before viewing the property and checking its documents.", "Conseil : ne versez jamais d'argent avant d'avoir visité le bien et vérifié ses documents.", "نصيحة: لا تدفع أي مبلغ قبل زيارة العقار والتحقق من وثائقه.", "Consejo: no envíes dinero antes de visitar el inmueble y comprobar sus documentos.")}
             </p>
           </div>
 

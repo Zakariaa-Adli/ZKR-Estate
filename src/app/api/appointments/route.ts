@@ -115,6 +115,19 @@ export async function PATCH(request: Request) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    const updateLimit = await checkRateLimit(
+      buildRateLimitKey("appointment-update:user", (session.user as any).id as string),
+      RATE_LIMITS.appointmentUpdateUser
+    );
+    if (!updateLimit.allowed) {
+      return NextResponse.json(
+        { error: "Too many appointment updates. Please try again later." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(updateLimit.retryAfterSeconds) }
+        }
+      );
+    }
     const body = await request.json();
     const parsed = appointmentUpdateSchema.safeParse(body);
     if (!parsed.success) {

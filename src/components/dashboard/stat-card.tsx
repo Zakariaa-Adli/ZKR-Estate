@@ -17,7 +17,7 @@ export function StatCard({ label, value, icon: Icon, hint, className }: StatCard
         <p className="text-[13px] font-semibold leading-5 text-muted">{label}</p>
         <Icon className="h-[18px] w-[18px] shrink-0 text-muted" aria-hidden="true" />
       </div>
-      <p className="tabular mt-3 font-display text-[2.5rem] font-medium leading-none tracking-[-0.015em] text-fg sm:text-[2.75rem]">
+      <p className="tabular mt-3 font-display text-[2.5rem] font-semibold leading-none tracking-[-0.015em] text-fg sm:text-[2.75rem]">
         <bdi dir="ltr">{value}</bdi>
       </p>
       {hint ? (

@@ -192,7 +192,7 @@ export default async function DashboardOverviewPage() {
       ...recentProperties.map((p) => ({
         id: p.id,
         type: "property" as const,
-        title: t("Bien publié", "عقار منشور"),
+        title: t("Property published", "Bien publié", "عقار منشور", "Inmueble publicado"),
         description: p.title,
         timestamp: p.createdAt
       })),
@@ -200,8 +200,8 @@ export default async function DashboardOverviewPage() {
         id: a.id,
         type: "appointment" as const,
         title: isAgent
-          ? t("Demande de visite", "طلب زيارة")
-          : t("Rendez-vous", "موعد"),
+          ? t("Viewing request", "Demande de visite", "طلب زيارة", "Solicitud de visita")
+          : t("Appointments", "Rendez-vous", "موعد", "Citas"),
         description: `${a.property.title} — ${formatDate(a.date, locale, true)}`,
         timestamp: a.createdAt
       })),
@@ -210,15 +210,15 @@ export default async function DashboardOverviewPage() {
         type: "message" as const,
         title:
           m.sender.name === user.name
-            ? t(`Message à ${m.receiver.name}`, `رسالة إلى ${m.receiver.name}`)
-            : t(`Message de ${m.sender.name}`, `رسالة من ${m.sender.name}`),
+            ? t(`Message to ${m.receiver.name}`, `Message à ${m.receiver.name}`, `رسالة إلى ${m.receiver.name}`, `Mensaje a ${m.receiver.name}`)
+            : t(`Message from ${m.sender.name}`, `Message de ${m.sender.name}`, `رسالة من ${m.sender.name}`, `Mensaje de ${m.sender.name}`),
         description: m.content.slice(0, 80),
         timestamp: m.createdAt
       })),
       ...recentFavorites.map((f) => ({
         id: f.id,
         type: "favorite" as const,
-        title: t("Bien ajouté aux favoris", "عقار أُضيف إلى المفضلة"),
+        title: t("Property added to favorites", "Bien ajouté aux favoris", "عقار أُضيف إلى المفضلة", "Inmueble añadido a favoritos"),
         description: f.property.title,
         timestamp: f.createdAt
       }))
@@ -243,22 +243,16 @@ export default async function DashboardOverviewPage() {
     <div className="space-y-6 md:space-y-8">
       <PageHeader
         eyebrow={formatDate(now, locale, false)}
-        title={t(`Bonjour, ${firstName}`, `مرحبًا، ${firstName}`)}
+        title={t(`Hello, ${firstName}`, `Bonjour, ${firstName}`, `مرحبًا، ${firstName}`, `Hola, ${firstName}`)}
         description={
           isAgent
-            ? t(
-                "Suivez vos annonces, les demandes de visite et vos échanges.",
-                "تابع إعلاناتك وطلبات الزيارة ومراسلاتك."
-              )
-            : t(
-                "Retrouvez vos favoris, vos rendez-vous et vos messages.",
-                "اعثر على مفضلتك ومواعيدك ورسائلك."
-              )
+            ? t("Track your listings, viewing requests and conversations.", "Suivez vos annonces, les demandes de visite et vos échanges.", "تابع إعلاناتك وطلبات الزيارة ومراسلاتك.", "Sigue tus anuncios, solicitudes de visita y conversaciones.")
+            : t("Find your favorites, appointments and messages.", "Retrouvez vos favoris, vos rendez-vous et vos messages.", "اعثر على مفضلتك ومواعيدك ورسائلك.", "Encuentra tus favoritos, tus citas y tus mensajes.")
         }
         action={
           isAdmin ? (
             <ButtonLink href="/admin" variant="secondary">
-              {t("Espace administrateur", "مساحة الإدارة")}
+              {t("Admin area", "Espace administrateur", "مساحة الإدارة", "Área de administración")}
               <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </ButtonLink>
           ) : undefined
@@ -268,17 +262,14 @@ export default async function DashboardOverviewPage() {
       {loadError ? (
         <Alert
           variant="error"
-          title={t("Impossible de charger votre tableau de bord.", "تعذّر تحميل لوحة التحكم.")}
+          title={t("Could not load your dashboard.", "Impossible de charger votre tableau de bord.", "تعذّر تحميل لوحة التحكم.", "No se pudo cargar tu panel.")}
           action={
             <ButtonLink href="/dashboard" variant="secondary" size="sm">
-              {t("Réessayer", "إعادة المحاولة")}
+              {t("Try again", "Réessayer", "إعادة المحاولة", "Reintentar")}
             </ButtonLink>
           }
         >
-          {t(
-            "La base de données n'est pas disponible pour le moment. Réessayez dans quelques instants.",
-            "قاعدة البيانات غير متاحة حاليًا. أعد المحاولة بعد قليل."
-          )}
+          {t("The database is not available right now. Try again in a moment.", "La base de données n'est pas disponible pour le moment. Réessayez dans quelques instants.", "قاعدة البيانات غير متاحة حاليًا. أعد المحاولة بعد قليل.", "La base de datos no está disponible en este momento. Inténtalo de nuevo en unos instantes.")}
         </Alert>
       ) : (
         <>
@@ -286,58 +277,64 @@ export default async function DashboardOverviewPage() {
             {isAgent ? (
               <>
                 <StatCard
-                  label={t("Mes biens", "عقاراتي")}
+                  label={t("My properties", "Mes biens", "عقاراتي", "Mis inmuebles")}
                   value={propertiesCount}
                   icon={Building2}
                   hint={t(
+                    `${activePropertiesCount} for sale or rent`,
                     `${activePropertiesCount} en vente ou location`,
-                    `${activePropertiesCount} للبيع أو الكراء`
+                    `${activePropertiesCount} للبيع أو الكراء`,
+                    `${activePropertiesCount} en venta o alquiler`
                   )}
                 />
                 <StatCard
-                  label={t("Demandes de visite", "طلبات الزيارة")}
+                  label={t("Viewing requests", "Demandes de visite", "طلبات الزيارة", "Solicitudes de visita")}
                   value={appointmentsCount}
                   icon={CalendarDays}
                   hint={t(
+                    `${pendingAppointments} pending`,
                     `${pendingAppointments} en attente`,
-                    `${pendingAppointments} قيد الانتظار`
+                    `${pendingAppointments} قيد الانتظار`,
+                    `${pendingAppointments} pendientes`
                   )}
                 />
                 <StatCard
-                  label={t("Messages", "الرسائل")}
+                  label={t("Messages", "Messages", "الرسائل", "Mensajes")}
                   value={messagesCount}
                   icon={MessageSquare}
-                  hint={t("Envoyés et reçus", "مرسلة ومستلمة")}
+                  hint={t("Sent and received", "Envoyés et reçus", "مرسلة ومستلمة", "Enviados y recibidos")}
                 />
                 <StatCard
-                  label={t("Favoris", "المفضلة")}
+                  label={t("Favorites", "Favoris", "المفضلة", "Favoritos")}
                   value={favoritesCount}
                   icon={Heart}
-                  hint={t("Biens enregistrés", "عقارات محفوظة")}
+                  hint={t("Saved properties", "Biens enregistrés", "عقارات محفوظة", "Inmuebles guardados")}
                 />
               </>
             ) : (
               <>
                 <StatCard
-                  label={t("Favoris", "المفضلة")}
+                  label={t("Favorites", "Favoris", "المفضلة", "Favoritos")}
                   value={favoritesCount}
                   icon={Heart}
-                  hint={t("Biens enregistrés", "عقارات محفوظة")}
+                  hint={t("Saved properties", "Biens enregistrés", "عقارات محفوظة", "Inmuebles guardados")}
                 />
                 <StatCard
-                  label={t("Rendez-vous", "المواعيد")}
+                  label={t("Appointments", "Rendez-vous", "المواعيد", "Citas")}
                   value={appointmentsCount}
                   icon={CalendarDays}
                   hint={t(
+                    `${pendingAppointments} pending`,
                     `${pendingAppointments} en attente`,
-                    `${pendingAppointments} قيد الانتظار`
+                    `${pendingAppointments} قيد الانتظار`,
+                    `${pendingAppointments} pendientes`
                   )}
                 />
                 <StatCard
-                  label={t("Messages", "الرسائل")}
+                  label={t("Messages", "Messages", "الرسائل", "Mensajes")}
                   value={messagesCount}
                   icon={MessageSquare}
-                  hint={t("Envoyés et reçus", "مرسلة ومستلمة")}
+                  hint={t("Sent and received", "Envoyés et reçus", "مرسلة ومستلمة", "Enviados y recibidos")}
                 />
               </>
             )}
@@ -345,14 +342,14 @@ export default async function DashboardOverviewPage() {
 
           {nextAppointment && nextAppointmentMeta ? (
             <section
-              aria-label={t("Prochain rendez-vous", "الموعد القادم")}
+              aria-label={t("Next appointment", "Prochain rendez-vous", "الموعد القادم", "Próxima cita")}
               className="flex flex-col gap-3 border-s-[3px] border-s-terra bg-ink-atl p-5 text-on-ink sm:flex-row sm:items-center sm:justify-between sm:px-6"
             >
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-on-ink-muted">
-                  {t("Prochaine visite", "الزيارة القادمة")}
+                  {t("Next viewing", "Prochaine visite", "الزيارة القادمة", "Próxima visita")}
                 </p>
-                <p className="mt-1 truncate font-display text-xl font-medium text-on-ink">
+                <p className="mt-1 truncate font-display text-xl font-semibold text-on-ink">
                   {nextAppointment.property.title}
                 </p>
                 <p className="mt-0.5 text-sm text-on-ink-muted">
@@ -362,13 +359,13 @@ export default async function DashboardOverviewPage() {
               </div>
               <div className="flex shrink-0 items-center gap-3">
                 <Badge tone={nextAppointmentMeta.tone}>
-                  {t(nextAppointmentMeta.fr, nextAppointmentMeta.ar)}
+                  {t(nextAppointmentMeta.en, nextAppointmentMeta.fr, nextAppointmentMeta.ar, nextAppointmentMeta.es)}
                 </Badge>
                 <Link
                   href="/dashboard/appointments"
                   className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-on-ink underline decoration-on-ink/40 underline-offset-4 hover:decoration-on-ink"
                 >
-                  {t("Voir", "عرض")}
+                  {t("View", "Voir", "عرض", "Ver")}
                   <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 </Link>
               </div>
@@ -379,38 +376,26 @@ export default async function DashboardOverviewPage() {
             primary={
               isAgent
                 ? {
-                    title: t("Biens publiés", "العقارات المنشورة"),
-                    description: t(
-                      "Vos nouvelles annonces sur les 30 derniers jours.",
-                      "إعلاناتك الجديدة خلال آخر 30 يومًا."
-                    ),
+                    title: t("Published properties", "Biens publiés", "العقارات المنشورة", "Inmuebles publicados"),
+                    description: t("Your new listings in the last 30 days.", "Vos nouvelles annonces sur les 30 derniers jours.", "إعلاناتك الجديدة خلال آخر 30 يومًا.", "Tus nuevos anuncios en los últimos 30 días."),
                     data: primarySeries
                   }
                 : {
-                    title: t("Favoris ajoutés", "المفضلة المضافة"),
-                    description: t(
-                      "Biens enregistrés sur les 30 derniers jours.",
-                      "العقارات المحفوظة خلال آخر 30 يومًا."
-                    ),
+                    title: t("Added favorites", "Favoris ajoutés", "المفضلة المضافة", "Favoritos añadidos"),
+                    description: t("Saved properties in the last 30 days.", "Biens enregistrés sur les 30 derniers jours.", "العقارات المحفوظة خلال آخر 30 يومًا.", "Inmuebles guardados en los últimos 30 días."),
                     data: primarySeries
                   }
             }
             secondary={
               isAgent
                 ? {
-                    title: t("Demandes de visite", "طلبات الزيارة"),
-                    description: t(
-                      "Demandes reçues sur les 30 derniers jours.",
-                      "الطلبات المستلمة خلال آخر 30 يومًا."
-                    ),
+                    title: t("Viewing requests", "Demandes de visite", "طلبات الزيارة", "Solicitudes de visita"),
+                    description: t("Requests received in the last 30 days.", "Demandes reçues sur les 30 derniers jours.", "الطلبات المستلمة خلال آخر 30 يومًا.", "Solicitudes recibidas en los últimos 30 días."),
                     data: secondarySeries
                   }
                 : {
-                    title: t("Rendez-vous demandés", "المواعيد المطلوبة"),
-                    description: t(
-                      "Demandes de visite sur les 30 derniers jours.",
-                      "طلبات الزيارة خلال آخر 30 يومًا."
-                    ),
+                    title: t("Requested appointments", "Rendez-vous demandés", "المواعيد المطلوبة", "Citas solicitadas"),
+                    description: t("Viewing requests in the last 30 days.", "Demandes de visite sur les 30 derniers jours.", "طلبات الزيارة خلال آخر 30 يومًا.", "Solicitudes de visita en los últimos 30 días."),
                     data: secondarySeries
                   }
             }
@@ -420,11 +405,8 @@ export default async function DashboardOverviewPage() {
             <div className="lg:col-span-2">
               <ActivityFeed
                 activities={activities}
-                emptyTitle={t("Aucune activité récente", "لا يوجد نشاط حديث")}
-                emptyDescription={t(
-                  "Vos actions et celles liées à vos biens apparaîtront ici.",
-                  "ستظهر هنا إجراءاتك والإجراءات المرتبطة بعقاراتك."
-                )}
+                emptyTitle={t("No recent activity", "Aucune activité récente", "لا يوجد نشاط حديث", "Sin actividad reciente")}
+                emptyDescription={t("Your actions and those related to your properties will appear here.", "Vos actions et celles liées à vos biens apparaîtront ici.", "ستظهر هنا إجراءاتك والإجراءات المرتبطة بعقاراتك.", "Tus acciones y las relacionadas con tus inmuebles aparecerán aquí.")}
               />
             </div>
             <div className="space-y-4 lg:space-y-5">

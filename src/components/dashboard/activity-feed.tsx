@@ -37,14 +37,14 @@ export function ActivityFeed({
 
   return (
     <section
-      aria-label={t("Activité récente", "النشاط الأخير")}
+      aria-label={t("Recent activity", "Activité récente", "النشاط الأخير", "Actividad reciente")}
       className={
         className ??
         "flex h-full flex-col border-t-2 border-fg/80 pt-4"
       }
     >
-      <h3 className="font-display text-[1.375rem] font-medium leading-snug text-fg">
-        {t("Activité récente", "النشاط الأخير")}
+      <h3 className="font-display text-[1.375rem] font-semibold leading-snug text-fg">
+        {t("Recent activity", "Activité récente", "النشاط الأخير", "Actividad reciente")}
       </h3>
 
       {activities.length === 0 ? (

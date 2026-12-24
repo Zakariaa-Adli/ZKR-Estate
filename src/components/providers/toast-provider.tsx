@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useState } from "react";
 import { CheckCircle2, XCircle, Info, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/components/providers/locale-provider";
 
 type ToastVariant = "success" | "error" | "info";
 
@@ -40,6 +41,7 @@ const variantStyles: Record<
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
+  const { t } = useLocale();
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   const dismiss = useCallback((id: string) => {
@@ -62,7 +64,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={{ showToast }}>
       {children}
       <div
-        aria-label="Notifications"
+        aria-label={t("Notifications", "Notifications", "الإشعارات", "Notificaciones")}
         className="pointer-events-none fixed inset-x-4 top-4 z-[60] flex flex-col gap-2 sm:inset-x-auto sm:bottom-6 sm:end-6 sm:top-auto sm:w-full sm:max-w-sm"
       >
         {toasts.map((toast) => {
@@ -85,7 +87,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => dismiss(toast.id)}
                 className="-m-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-muted hover:bg-subtle hover:text-fg"
-                aria-label="Fermer la notification"
+                aria-label={t("Dismiss notification", "Fermer la notification", "إغلاق الإشعار", "Cerrar la notificación")}
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

@@ -103,17 +103,14 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
       if (!res.ok) throw new Error("Request failed");
       showToast(
         status === "CONFIRMED"
-          ? t("Rendez-vous confirmé.", "تم تأكيد الموعد.")
-          : t("Rendez-vous annulé.", "تم إلغاء الموعد."),
+          ? t("Appointment confirmed.", "Rendez-vous confirmé.", "تم تأكيد الموعد.", "Cita confirmada.")
+          : t("Appointment cancelled.", "Rendez-vous annulé.", "تم إلغاء الموعد.", "Cita cancelada."),
         status === "CONFIRMED" ? "success" : "info"
       );
       await refresh();
     } catch {
       showToast(
-        t(
-          "La mise à jour du rendez-vous a échoué. Réessayez.",
-          "تعذّر تحديث الموعد. حاول مرة أخرى."
-        ),
+        t("Appointment update failed. Try again.", "La mise à jour du rendez-vous a échoué. Réessayez.", "تعذّر تحديث الموعد. حاول مرة أخرى.", "No se pudo actualizar la cita. Inténtalo de nuevo."),
         "error"
       );
     } finally {
@@ -141,49 +138,40 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={mode === "admin" ? t("Administration", "الإدارة") : t("Mon espace", "مساحتي")}
-        title={mode === "admin" ? t("Rendez-vous", "المواعيد") : t("Mes rendez-vous", "مواعيدي")}
+        eyebrow={mode === "admin" ? t("Administration", "Administration", "الإدارة", "Administración") : t("My workspace", "Mon espace", "مساحتي", "Mi espacio")}
+        title={mode === "admin" ? t("Appointments", "Rendez-vous", "المواعيد", "Citas") : t("My appointments", "Mes rendez-vous", "مواعيدي", "Mis citas")}
         description={
           mode === "admin"
-            ? t(
-                "Toutes les demandes de visite de la plateforme.",
-                "جميع طلبات الزيارة على المنصة."
-              )
+            ? t("All viewing requests on the platform.", "Toutes les demandes de visite de la plateforme.", "جميع طلبات الزيارة على المنصة.", "Todas las solicitudes de visita de la plataforma.")
             : canManage
-              ? t(
-                  "Gérez les demandes de visite pour vos biens.",
-                  "أدر طلبات الزيارة لعقاراتك."
-                )
-              : t(
-                  "Suivez vos demandes de visite et leur statut.",
-                  "تابع طلبات زيارتك وحالتها."
-                )
+              ? t("Manage viewing requests for your properties.", "Gérez les demandes de visite pour vos biens.", "أدر طلبات الزيارة لعقاراتك.", "Gestiona las solicitudes de visita de tus inmuebles.")
+              : t("Track your viewing requests and their status.", "Suivez vos demandes de visite et leur statut.", "تابع طلبات زيارتك وحالتها.", "Sigue tus solicitudes de visita y su estado.")
         }
       />
 
       {!loading && !loadError && appointments.length > 0 ? (
         <Tabs
-          label={t("Filtrer les rendez-vous", "تصفية المواعيد")}
+          label={t("Filter appointments", "Filtrer les rendez-vous", "تصفية المواعيد", "Filtrar citas")}
           active={tab}
           onChange={setTab}
           tabs={[
-            { id: "upcoming", label: t("À venir", "القادمة"), count: upcoming.length },
-            { id: "past", label: t("Passés et annulés", "السابقة والملغاة"), count: past.length },
-            { id: "all", label: t("Tous", "الكل"), count: appointments.length }
+            { id: "upcoming", label: t("Upcoming", "À venir", "القادمة", "Próximas"), count: upcoming.length },
+            { id: "past", label: t("Past and cancelled", "Passés et annulés", "السابقة والملغاة", "Pasadas y canceladas"), count: past.length },
+            { id: "all", label: t("All", "Tous", "الكل", "Todos"), count: appointments.length }
           ]}
         />
       ) : null}
 
       {loading ? (
         <div className="space-y-3" aria-busy="true">
-          <span className="sr-only">{t("Chargement des rendez-vous…", "جارٍ تحميل المواعيد…")}</span>
+          <span className="sr-only">{t("Loading appointments…", "Chargement des rendez-vous…", "جارٍ تحميل المواعيد…", "Cargando citas…")}</span>
           <Skeleton className="h-36 w-full" />
           <Skeleton className="h-36 w-full" />
         </div>
       ) : loadError ? (
         <Alert
           variant="error"
-          title={t("Impossible de charger les rendez-vous.", "تعذّر تحميل المواعيد.")}
+          title={t("Could not load appointments.", "Impossible de charger les rendez-vous.", "تعذّر تحميل المواعيد.", "No se pudieron cargar las citas.")}
           action={
             <Button
               variant="secondary"
@@ -193,32 +181,29 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
                 void refresh().finally(() => setLoading(false));
               }}
             >
-              {t("Réessayer", "إعادة المحاولة")}
+              {t("Try again", "Réessayer", "إعادة المحاولة", "Reintentar")}
             </Button>
           }
         >
-          {t("Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.")}
+          {t("Check your connection and try again.", "Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.", "Comprueba tu conexión e inténtalo de nuevo.")}
         </Alert>
       ) : visible.length === 0 ? (
         <Empty
           icon={<CalendarDays className="h-6 w-6" />}
           title={
             appointments.length === 0
-              ? t("Aucun rendez-vous pour le moment", "لا توجد مواعيد حاليًا")
-              : t("Aucun rendez-vous dans cette vue", "لا توجد مواعيد في هذا العرض")
+              ? t("No appointments yet", "Aucun rendez-vous pour le moment", "لا توجد مواعيد حاليًا", "Aún no hay citas")
+              : t("No appointments in this view", "Aucun rendez-vous dans cette vue", "لا توجد مواعيد في هذا العرض", "No hay citas en esta vista")
           }
           description={
             appointments.length === 0
-              ? t(
-                  "Demandez une visite depuis la page d'un bien pour la retrouver ici.",
-                  "اطلب زيارة من صفحة أي عقار لتجدها هنا."
-                )
-              : t("Changez d'onglet pour voir les autres rendez-vous.", "جرّب تبويبًا آخر لعرض بقية المواعيد.")
+              ? t("Request a viewing from a property page to find it here.", "Demandez une visite depuis la page d'un bien pour la retrouver ici.", "اطلب زيارة من صفحة أي عقار لتجدها هنا.", "Solicita una visita desde la página de un inmueble para encontrarla aquí.")
+              : t("Switch tabs to see the other appointments.", "Changez d'onglet pour voir les autres rendez-vous.", "جرّب تبويبًا آخر لعرض بقية المواعيد.", "Cambia de pestaña para ver las demás citas.")
           }
           action={
             appointments.length === 0 ? (
               <ButtonLink href="/properties">
-                {t("Parcourir les biens", "تصفح العقارات")}
+                {t("Browse properties", "Parcourir les biens", "تصفح العقارات", "Explorar inmuebles")}
               </ButtonLink>
             ) : undefined
           }
@@ -235,7 +220,7 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
               <li key={appointment.id} className="border-b border-line py-5 last:border-b-0">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <h2 className="font-display text-lg font-medium leading-snug text-fg">
+                    <h2 className="font-display text-lg font-semibold leading-snug text-fg">
                       <Link
                         href={`/properties/${appointment.property.id}`}
                         className="underline-offset-4 hover:underline"
@@ -256,16 +241,16 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
                       <UserRound className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       {canManage
-                        ? `${t("Demandé par", "طلب من طرف")} ${appointment.user.name}`
-                        : `${t("Agent", "الوكيل")} : ${appointment.property.agent.name}`}
+                        ? `${t("Requested by", "Demandé par", "طلب من طرف", "Solicitado por")} ${appointment.user.name}`
+                        : `${t("Agent", "Agent", "الوكيل", "Agente")} : ${appointment.property.agent.name}`}
                     </p>
                   </div>
-                  <Badge tone={meta.tone}>{t(meta.fr, meta.ar)}</Badge>
+                  <Badge tone={meta.tone}>{t(meta.en, meta.fr, meta.ar, meta.es)}</Badge>
                 </div>
 
                 {appointment.notes ? (
                   <p className="mt-3 rounded-sm bg-subtle px-3 py-2 text-sm leading-relaxed text-fg">
-                    <span className="font-semibold">{t("Notes", "ملاحظات")} : </span>
+                    <span className="font-semibold">{t("Notes", "Notes", "ملاحظات", "Notas")} : </span>
                     {appointment.notes}
                   </p>
                 ) : null}
@@ -279,7 +264,7 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
                         onClick={() => void updateStatus(appointment, "CONFIRMED")}
                       >
                         <Check className="h-4 w-4" aria-hidden="true" />
-                        {t("Confirmer", "تأكيد")}
+                        {t("Confirm", "Confirmer", "تأكيد", "Confirmar")}
                       </Button>
                       <Button
                         size="sm"
@@ -290,7 +275,7 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
                         }
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
-                        {t("Refuser", "رفض")}
+                        {t("Decline", "Refuser", "رفض", "Rechazar")}
                       </Button>
                     </>
                   ) : null}
@@ -304,7 +289,7 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
                         setConfirmAction({ appointment, nextStatus: "CANCELLED" })
                       }
                     >
-                      {t("Annuler le rendez-vous", "إلغاء الموعد")}
+                      {t("Cancel the appointment", "Annuler le rendez-vous", "إلغاء الموعد", "Cancelar la cita")}
                     </Button>
                   ) : null}
 
@@ -317,7 +302,7 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
                         setConfirmAction({ appointment, nextStatus: "CANCELLED" })
                       }
                     >
-                      {t("Annuler le rendez-vous", "إلغاء الموعد")}
+                      {t("Cancel the appointment", "Annuler le rendez-vous", "إلغاء الموعد", "Cancelar la cita")}
                     </Button>
                   ) : null}
                 </div>
@@ -329,17 +314,19 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
 
       <ConfirmDialog
         open={Boolean(confirmAction)}
-        title={t("Annuler ce rendez-vous ?", "إلغاء هذا الموعد؟")}
+        title={t("Cancel this appointment?", "Annuler ce rendez-vous ?", "إلغاء هذا الموعد؟", "¿Cancelar esta cita?")}
         description={
           confirmAction
             ? t(
+                `The viewing of “${confirmAction.appointment.property.title}” will be cancelled. This action is permanent.`,
                 `La visite de « ${confirmAction.appointment.property.title} » sera annulée. Cette action est définitive.`,
-                `سيتم إلغاء زيارة « ${confirmAction.appointment.property.title} ». لا يمكن التراجع عن هذا الإجراء.`
+                `سيتم إلغاء زيارة « ${confirmAction.appointment.property.title} ». لا يمكن التراجع عن هذا الإجراء.`,
+                `La visita de «${confirmAction.appointment.property.title}» se cancelará. Esta acción es definitiva.`
               )
             : ""
         }
-        confirmLabel={t("Annuler le rendez-vous", "إلغاء الموعد")}
-        cancelLabel={t("Retour", "رجوع")}
+        confirmLabel={t("Cancel the appointment", "Annuler le rendez-vous", "إلغاء الموعد", "Cancelar la cita")}
+        cancelLabel={t("Back", "Retour", "رجوع", "Volver")}
         destructive
         loading={updatingId !== null}
         onCancel={() => {

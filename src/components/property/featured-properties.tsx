@@ -45,17 +45,14 @@ export async function FeaturedProperties() {
       <div className="container-app">
         <SectionHeader
           id="featured-heading"
-          title={t("Sélection du moment", "مختاراتنا الحالية")}
-          description={t(
-            "Une sélection de biens mis en avant par leurs agents.",
-            "مجموعة من العقارات التي أبرزها وكلاؤها."
-          )}
+          title={t("Current selection", "Sélection du moment", "مختاراتنا الحالية", "Selección del momento")}
+          description={t("A selection of properties featured by their agents.", "Une sélection de biens mis en avant par leurs agents.", "مجموعة من العقارات التي أبرزها وكلاؤها.", "Una selección de inmuebles destacados por sus agentes.")}
           action={
             <Link
               href="/properties"
               className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-zellige underline-offset-4 hover:underline dark:text-zellige-light"
             >
-              {t("Voir tous les biens", "عرض كل العقارات")}
+              {t("View all properties", "Voir tous les biens", "عرض كل العقارات", "Ver todos los inmuebles")}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
           }
@@ -64,32 +61,26 @@ export async function FeaturedProperties() {
         {failed ? (
           <div className="flex flex-col items-start gap-3 border-t border-line py-8 text-sm text-muted">
             <p className="max-w-prose leading-relaxed">
-              {t(
-                "Impossible de charger les biens pour le moment. Vérifiez votre connexion puis réessayez.",
-                "تعذّر تحميل العقارات حاليًا. تحقق من اتصالك ثم حاول مرة أخرى."
-              )}
+              {t("Could not load properties right now. Check your connection and try again.", "Impossible de charger les biens pour le moment. Vérifiez votre connexion puis réessayez.", "تعذّر تحميل العقارات حاليًا. تحقق من اتصالك ثم حاول مرة أخرى.", "No se pudieron cargar los inmuebles en este momento. Comprueba tu conexión e inténtalo de nuevo.")}
             </p>
             <Link
               href="/properties"
               className="inline-flex min-h-11 items-center text-sm font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
             >
-              {t("Voir les biens", "عرض العقارات")}
+              {t("View properties", "Voir les biens", "عرض العقارات", "Ver inmuebles")}
             </Link>
           </div>
         ) : properties.length === 0 ? (
           <div className="flex flex-col items-start gap-2 border-t border-line py-8">
             <Building2 className="h-6 w-6 text-muted" aria-hidden="true" />
             <p className="max-w-prose text-sm leading-relaxed text-muted">
-              {t(
-                "Aucun bien mis en avant pour le moment. Consultez tous les biens disponibles.",
-                "لا توجد عقارات مميزة حاليًا. تصفح جميع العقارات المتاحة."
-              )}
+              {t("No featured properties yet. Browse all available properties.", "Aucun bien mis en avant pour le moment. Consultez tous les biens disponibles.", "لا توجد عقارات مميزة حاليًا. تصفح جميع العقارات المتاحة.", "Aún no hay inmuebles destacados. Consulta todos los inmuebles disponibles.")}
             </p>
             <Link
               href="/properties"
               className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
             >
-              {t("Explorer les biens", "استكشاف العقارات")}
+              {t("Explore properties", "Explorer les biens", "استكشاف العقارات", "Explorar inmuebles")}
             </Link>
           </div>
         ) : (

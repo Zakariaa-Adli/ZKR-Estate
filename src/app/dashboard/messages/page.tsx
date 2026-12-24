@@ -118,7 +118,7 @@ export default function MessagesPage() {
     if (!selected || !me || sending) return;
     const content = draft.trim();
     if (!content) {
-      setSendError(t("Écrivez un message avant l'envoi.", "اكتب رسالة قبل الإرسال."));
+      setSendError(t("Write a message before sending.", "Écrivez un message avant l'envoi.", "اكتب رسالة قبل الإرسال.", "Escribe un mensaje antes de enviar."));
       return;
     }
     setSendError(null);
@@ -132,14 +132,8 @@ export default function MessagesPage() {
       if (!res.ok) {
         setSendError(
           res.status === 429
-            ? t(
-                "Trop de messages envoyés. Patientez un instant avant de réessayer.",
-                "أرسلت رسائل كثيرة. انتظر قليلًا قبل المحاولة مرة أخرى."
-              )
-            : t(
-                "Le message n'a pas pu être envoyé. Réessayez.",
-                "تعذّر إرسال الرسالة. حاول مرة أخرى."
-              )
+            ? t("Too many messages sent. Wait a moment before trying again.", "Trop de messages envoyés. Patientez un instant avant de réessayer.", "أرسلت رسائل كثيرة. انتظر قليلًا قبل المحاولة مرة أخرى.", "Demasiados mensajes enviados. Espera un momento antes de intentarlo de nuevo.")
+            : t("The message could not be sent. Try again.", "Le message n'a pas pu être envoyé. Réessayez.", "تعذّر إرسال الرسالة. حاول مرة أخرى.", "No se pudo enviar el mensaje. Inténtalo de nuevo.")
         );
         return;
       }
@@ -152,10 +146,7 @@ export default function MessagesPage() {
       setDraft("");
     } catch {
       setSendError(
-        t(
-          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
-          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
-        )
+        t("Connection problem. Check your network and try again.", "Problème de connexion. Vérifiez votre réseau puis réessayez.", "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى.", "Problema de conexión. Comprueba tu red e inténtalo de nuevo.")
       );
     } finally {
       setSending(false);
@@ -165,17 +156,14 @@ export default function MessagesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={t("Mon espace", "مساحتي")}
-        title={t("Messages", "الرسائل")}
-        description={t(
-          "Vos échanges avec les agents et les utilisateurs.",
-          "مراسلاتك مع الوكلاء والمستخدمين."
-        )}
+        eyebrow={t("My workspace", "Mon espace", "مساحتي", "Mi espacio")}
+        title={t("Messages", "Messages", "الرسائل", "Mensajes")}
+        description={t("Your conversations with agents and users.", "Vos échanges avec les agents et les utilisateurs.", "مراسلاتك مع الوكلاء والمستخدمين.", "Tus conversaciones con agentes y usuarios.")}
       />
 
       {loading ? (
         <div className="surface-panel space-y-3 p-5" aria-busy="true">
-          <span className="sr-only">{t("Chargement des messages…", "جارٍ تحميل الرسائل…")}</span>
+          <span className="sr-only">{t("Loading messages…", "Chargement des messages…", "جارٍ تحميل الرسائل…", "Cargando mensajes…")}</span>
           <Skeleton className="h-14 w-full" />
           <Skeleton className="h-14 w-full" />
           <Skeleton className="h-14 w-full" />
@@ -183,7 +171,7 @@ export default function MessagesPage() {
       ) : loadError ? (
         <Alert
           variant="error"
-          title={t("Impossible de charger vos messages.", "تعذّر تحميل رسائلك.")}
+          title={t("Could not load your messages.", "Impossible de charger vos messages.", "تعذّر تحميل رسائلك.", "No se pudieron cargar tus mensajes.")}
           action={
             <Button
               variant="secondary"
@@ -193,23 +181,20 @@ export default function MessagesPage() {
                 void load().finally(() => setLoading(false));
               }}
             >
-              {t("Réessayer", "إعادة المحاولة")}
+              {t("Try again", "Réessayer", "إعادة المحاولة", "Reintentar")}
             </Button>
           }
         >
-          {t("Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.")}
+          {t("Check your connection and try again.", "Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.", "Comprueba tu conexión e inténtalo de nuevo.")}
         </Alert>
       ) : conversations.length === 0 ? (
         <Empty
           icon={<MessageSquare className="h-6 w-6" />}
-          title={t("Aucun message pour le moment", "لا توجد رسائل حاليًا")}
-          description={t(
-            "Contactez un agent depuis la page d'un bien pour démarrer une conversation.",
-            "راسل وكيلًا من صفحة أي عقار لبدء محادثة."
-          )}
+          title={t("No messages yet", "Aucun message pour le moment", "لا توجد رسائل حاليًا", "Aún no hay mensajes")}
+          description={t("Contact an agent from a property page to start a conversation.", "Contactez un agent depuis la page d'un bien pour démarrer une conversation.", "راسل وكيلًا من صفحة أي عقار لبدء محادثة.", "Contacta con un agente desde la página de un inmueble para iniciar una conversación.")}
           action={
             <ButtonLink href="/properties">
-              {t("Parcourir les biens", "تصفح العقارات")}
+              {t("Browse properties", "Parcourir les biens", "تصفح العقارات", "Explorar inmuebles")}
             </ButtonLink>
           }
         />
@@ -222,7 +207,7 @@ export default function MessagesPage() {
             )}
           >
             <h2 className="border-b border-line bg-subtle px-4 py-3 text-xs font-semibold text-muted">
-              {t("Conversations", "المحادثات")}{" "}
+              {t("Conversations", "Conversations", "المحادثات", "Conversaciones")}{" "}
               <span className="tabular">({conversations.length})</span>
             </h2>
             <ul className="max-h-[560px] overflow-y-auto">
@@ -261,7 +246,7 @@ export default function MessagesPage() {
                         </span>
                         <span className="mt-0.5 block truncate text-xs text-muted">
                           {conversation.last.sender.id === me?.id
-                            ? `${t("Vous", "أنت")} : `
+                            ? `${t("You", "Vous", "أنت", "Tú")} : `
                             : ""}
                           {conversation.last.content}
                         </span>
@@ -285,7 +270,7 @@ export default function MessagesPage() {
                   <button
                     type="button"
                     onClick={() => setSelected(null)}
-                    aria-label={t("Retour aux conversations", "العودة إلى المحادثات")}
+                    aria-label={t("Back to conversations", "Retour aux conversations", "العودة إلى المحادثات", "Volver a las conversaciones")}
                     className="-ms-1 inline-flex h-11 w-11 items-center justify-center rounded-sm text-muted hover:bg-subtle hover:text-fg md:hidden"
                   >
                     <ArrowLeft className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
@@ -300,7 +285,7 @@ export default function MessagesPage() {
                       {activeConversation.partner.name}
                     </h2>
                     <p className="text-xs text-muted">
-                      {t("Conversation", "محادثة")}
+                      {t("Conversation", "Conversation", "محادثة", "Conversación")}
                     </p>
                   </div>
                 </div>
@@ -348,8 +333,8 @@ export default function MessagesPage() {
                     </div>
                   ) : null}
                   <Textarea
-                    aria-label={t("Votre message", "رسالتك")}
-                    placeholder={t("Écrire un message…", "اكتب رسالة…")}
+                    aria-label={t("Your message", "Votre message", "رسالتك", "Tu mensaje")}
+                    placeholder={t("Write a message…", "Écrire un message…", "اكتب رسالة…", "Escribe un mensaje…")}
                     value={draft}
                     onChange={(event) => {
                       setDraft(event.target.value);
@@ -367,14 +352,14 @@ export default function MessagesPage() {
                   />
                   <div className="mt-2 flex items-center justify-between gap-3">
                     <p className="tabular text-xs text-muted">
-                      {t("Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne", "Enter للإرسال · Shift+Enter لسطر جديد")}{" "}
+                      {t("Enter to send · Shift+Enter for a new line", "Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne", "Enter للإرسال · Shift+Enter لسطر جديد", "Enter para enviar · Mayús+Enter para una nueva línea")}{" "}
                       <span className="hidden sm:inline">
                         ({draft.length}/2000)
                       </span>
                     </p>
                     <Button type="submit" loading={sending} disabled={!draft.trim()}>
                       <Send className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                      {t("Envoyer", "إرسال")}
+                      {t("Send", "Envoyer", "إرسال", "Enviar")}
                     </Button>
                   </div>
                 </form>
@@ -383,16 +368,13 @@ export default function MessagesPage() {
               <div className="hidden flex-1 flex-col items-center justify-center gap-2 p-8 text-center md:flex">
                 <MessageSquare className="h-7 w-7 text-muted" aria-hidden="true" />
                 <p className="text-sm font-medium text-fg">
-                  {t("Sélectionnez une conversation", "اختر محادثة")}
+                  {t("Select a conversation", "Sélectionnez une conversation", "اختر محادثة", "Selecciona una conversación")}
                 </p>
                 <p className="max-w-xs text-xs leading-relaxed text-muted">
-                  {t(
-                    "Choisissez un contact dans la liste pour lire et poursuivre l'échange.",
-                    "اختر جهة اتصال من القائمة لقراءة المحادثة ومتابعتها."
-                  )}
+                  {t("Choose a contact from the list to read and continue the conversation.", "Choisissez un contact dans la liste pour lire et poursuivre l'échange.", "اختر جهة اتصال من القائمة لقراءة المحادثة ومتابعتها.", "Elige un contacto de la lista para leer y continuar la conversación.")}
                 </p>
                 <Link href="/properties" className="mt-2 text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light">
-                  {t("Parcourir les biens", "تصفح العقارات")}
+                  {t("Browse properties", "Parcourir les biens", "تصفح العقارات", "Explorar inmuebles")}
                 </Link>
               </div>
             )}

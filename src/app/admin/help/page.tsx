@@ -20,70 +20,37 @@ export default async function AdminHelpPage() {
 
   const faqs = [
     {
-      q: t(
-        "Comment attribuer le rôle Agent ou Admin à un utilisateur ?",
-        "كيف أمنح دور وكيل أو مسؤول لمستخدم؟"
-      ),
-      a: t(
-        "La modification des rôles n'est pas disponible dans l'interface d'administration. Elle se fait directement dans la base de données (champ role). L'utilisateur doit se reconnecter pour obtenir une nouvelle session avec le rôle mis à jour.",
-        "تعديل الأدوار غير متاح في واجهة الإدارة. يتم مباشرة في قاعدة البيانات (حقل role). يجب على المستخدم إعادة تسجيل الدخول للحصول على جلسة جديدة بالدور المحدّث."
-      )
+      q: t("How do I give a user the Agent or Admin role?", "Comment attribuer le rôle Agent ou Admin à un utilisateur ?", "كيف أمنح دور وكيل أو مسؤول لمستخدم؟", "¿Cómo asigno el rol de Agente o Administrador a un usuario?"),
+      a: t("Role changes are not available in the admin interface. They are made directly in the database (role field). The user must sign in again to get a new session with the updated role.", "La modification des rôles n'est pas disponible dans l'interface d'administration. Elle se fait directement dans la base de données (champ role). L'utilisateur doit se reconnecter pour obtenir une nouvelle session avec le rôle mis à jour.", "تعديل الأدوار غير متاح في واجهة الإدارة. يتم مباشرة في قاعدة البيانات (حقل role). يجب على المستخدم إعادة تسجيل الدخول للحصول على جلسة جديدة بالدور المحدّث.", "El cambio de roles no está disponible en la interfaz de administración. Se realiza directamente en la base de datos (campo role). El usuario debe volver a iniciar sesión para obtener una sesión nueva con el rol actualizado.")
     },
     {
-      q: t(
-        "Une annonce semble incorrecte ou inappropriée, que faire ?",
-        "يبدو أن إعلانًا غير صحيح أو غير مناسب، ماذا أفعل؟"
-      ),
-      a: t(
-        "Ouvrez Biens, retrouvez l'annonce puis supprimez-la. Cette action est définitive : l'agent devra recréer l'annonce si nécessaire.",
-        "افتح العقارات، واعثر على الإعلان ثم احذفه. هذا الإجراء نهائي: سيضطر الوكيل إلى إعادة إنشاء الإعلان عند الحاجة."
-      )
+      q: t("A listing seems incorrect or inappropriate, what should I do?", "Une annonce semble incorrecte ou inappropriée, que faire ?", "يبدو أن إعلانًا غير صحيح أو غير مناسب، ماذا أفعل؟", "Un anuncio parece incorrecto o inapropiado, ¿qué debo hacer?"),
+      a: t("Open Properties, find the listing and delete it. This action is permanent: the agent will have to recreate the listing if needed.", "Ouvrez Biens, retrouvez l'annonce puis supprimez-la. Cette action est définitive : l'agent devra recréer l'annonce si nécessaire.", "افتح العقارات، واعثر على الإعلان ثم احذفه. هذا الإجراء نهائي: سيضطر الوكيل إلى إعادة إنشاء الإعلان عند الحاجة.", "Abre Inmuebles, encuentra el anuncio y elimínalo. Esta acción es definitiva: el agente tendrá que volver a crear el anuncio si es necesario.")
     },
     {
-      q: t(
-        "Où voir l'activité et les chiffres de la plateforme ?",
-        "أين أرى النشاط وأرقام المنصة؟"
-      ),
-      a: t(
-        "La Vue d'ensemble affiche les totaux réels et une activité récente limitée à 30 jours. Analytique détaille les nouveaux comptes et biens sur 30 jours, la répartition par statut et les principales villes.",
-        "تعرض النظرة العامة الإجماليات الحقيقية والنشاط الأخير خلال 30 يومًا. تفصّل التحليلات الحسابات والعقارات الجديدة خلال 30 يومًا، والتوزيع حسب الحالة وأهم المدن."
-      )
+      q: t("Where can I see platform activity and figures?", "Où voir l'activité et les chiffres de la plateforme ?", "أين أرى النشاط وأرقام المنصة؟", "¿Dónde puedo ver la actividad y las cifras de la plataforma?"),
+      a: t("Overview shows real totals and recent activity limited to 30 days. Analytics details new accounts and properties over 30 days, the status breakdown and the main cities.", "La Vue d'ensemble affiche les totaux réels et une activité récente limitée à 30 jours. Analytique détaille les nouveaux comptes et biens sur 30 jours, la répartition par statut et les principales villes.", "تعرض النظرة العامة الإجماليات الحقيقية والنشاط الأخير خلال 30 يومًا. تفصّل التحليلات الحسابات والعقارات الجديدة خلال 30 يومًا، والتوزيع حسب الحالة وأهم المدن.", "La vista general muestra los totales reales y la actividad reciente limitada a 30 días. Analítica detalla las cuentas e inmuebles nuevos durante 30 días, el desglose por estado y las principales ciudades.")
     },
     {
-      q: t(
-        "Comment traiter les demandes de visite ?",
-        "كيف أتعامل مع طلبات الزيارة؟"
-      ),
-      a: t(
-        "Dans Rendez-vous, chaque demande en attente peut être confirmée ou annulée. Un rendez-vous confirmé à venir peut aussi être annulé.",
-        "في المواعيد، يمكن تأكيد كل طلب قيد الانتظار أو إلغاؤه. كما يمكن إلغاء موعد مؤكد قادم."
-      )
+      q: t("How do I handle viewing requests?", "Comment traiter les demandes de visite ?", "كيف أتعامل مع طلبات الزيارة؟", "¿Cómo gestiono las solicitudes de visita?"),
+      a: t("In Appointments, each pending request can be confirmed or cancelled. An upcoming confirmed appointment can also be cancelled.", "Dans Rendez-vous, chaque demande en attente peut être confirmée ou annulée. Un rendez-vous confirmé à venir peut aussi être annulé.", "في المواعيد، يمكن تأكيد كل طلب قيد الانتظار أو إلغاؤه. كما يمكن إلغاء موعد مؤكد قادم.", "En Citas, cada solicitud pendiente se puede confirmar o cancelar. Una cita confirmada próxima también se puede cancelar.")
     },
     {
-      q: t(
-        "Le mode maintenance est-il actif pour les visiteurs ?",
-        "هل وضع الصيانة مفعّل للزوار؟"
-      ),
-      a: t(
-        "Le réglage est enregistré dans Paramètres, mais aucun écran de maintenance n'est encore appliqué automatiquement aux visiteurs. Ne comptez pas sur cette option pour fermer le site pour le moment.",
-        "يتم حفظ الإعداد في الإعدادات، لكن لا تُطبَّق أي شاشة صيانة تلقائيًا على الزوار بعد. لا تعتمد على هذا الخيار لإغلاق الموقع حاليًا."
-      )
+      q: t("Is maintenance mode active for visitors?", "Le mode maintenance est-il actif pour les visiteurs ?", "هل وضع الصيانة مفعّل للزوار؟", "¿Está activo el modo mantenimiento para los visitantes?"),
+      a: t("The setting is saved in Settings, but no maintenance screen is applied to visitors automatically yet. Do not rely on this option to close the site for now.", "Le réglage est enregistré dans Paramètres, mais aucun écran de maintenance n'est encore appliqué automatiquement aux visiteurs. Ne comptez pas sur cette option pour fermer le site pour le moment.", "يتم حفظ الإعداد في الإعدادات، لكن لا تُطبَّق أي شاشة صيانة تلقائيًا على الزوار بعد. لا تعتمد على هذا الخيار لإغلاق الموقع حاليًا.", "El ajuste se guarda en Ajustes, pero aún no se aplica automáticamente ninguna pantalla de mantenimiento a los visitantes. No uses esta opción para cerrar el sitio por ahora.")
     }
   ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={t("Administration", "الإدارة")}
-        title={t("Aide et support", "المساعدة والدعم")}
-        description={t(
-          "Réponses aux questions courantes sur les fonctions réellement disponibles.",
-          "أجوبة عن الأسئلة الشائعة حول الوظائف المتاحة فعليًا."
-        )}
+        eyebrow={t("Administration", "Administration", "الإدارة", "Administración")}
+        title={t("Help and support", "Aide et support", "المساعدة والدعم", "Ayuda y soporte")}
+        description={t("Answers to common questions about the features that are actually available.", "Réponses aux questions courantes sur les fonctions réellement disponibles.", "أجوبة عن الأسئلة الشائعة حول الوظائف المتاحة فعليًا.", "Respuestas a preguntas frecuentes sobre las funciones realmente disponibles.")}
       />
 
       <div className="grid items-start gap-5 lg:grid-cols-3">
-        <section aria-label={t("Questions fréquentes", "الأسئلة الشائعة")} className="border-t-2 border-fg/80 lg:col-span-2">
+        <section aria-label={t("Frequently asked questions", "Questions fréquentes", "الأسئلة الشائعة", "Preguntas frecuentes")} className="border-t-2 border-fg/80 lg:col-span-2">
           {faqs.map((faq) => (
             <details
               key={faq.q}
@@ -107,13 +74,10 @@ export default async function AdminHelpPage() {
           <section className="border-t-2 border-fg/80 pt-4">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
               <Mail className="h-4 w-4 text-zellige-dark dark:text-zellige-light" aria-hidden="true" />
-              {t("Besoin de plus d'aide ?", "تحتاج مزيدًا من المساعدة؟")}
+              {t("Need more help?", "Besoin de plus d'aide ?", "تحتاج مزيدًا من المساعدة؟", "¿Necesitas más ayuda?")}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              {t(
-                "Adressez-vous à l'adresse de support configurée dans les paramètres du site.",
-                "تواصل مع عنوان الدعم المُعدّ في إعدادات الموقع."
-              )}
+              {t("Contact the support address set in the site settings.", "Adressez-vous à l'adresse de support configurée dans les paramètres du site.", "تواصل مع عنوان الدعم المُعدّ في إعدادات الموقع.", "Escriba a la dirección de soporte configurada en los ajustes del sitio.")}
             </p>
             <a
               href={`mailto:${supportEmail}`}
@@ -126,24 +90,24 @@ export default async function AdminHelpPage() {
           <section className="border-t-2 border-fg/80 pt-4">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
               <Compass className="h-4 w-4 text-zellige-dark dark:text-zellige-light" aria-hidden="true" />
-              {t("Où trouver quoi", "أين تجد كل شيء")}
+              {t("Where to find what", "Où trouver quoi", "أين تجد كل شيء", "Dónde encontrar cada cosa")}
             </h2>
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
               <li>
-                {t("Annonces et modération", "الإعلانات والإشراف")} →{" "}
-                <span className="font-medium text-fg">{t("Biens", "العقارات")}</span>
+                {t("Listings and moderation", "Annonces et modération", "الإعلانات والإشراف", "Anuncios y moderación")} →{" "}
+                <span className="font-medium text-fg">{t("Properties", "Biens", "العقارات", "Inmuebles")}</span>
               </li>
               <li>
-                {t("Comptes et rôles", "الحسابات والأدوار")} →{" "}
-                <span className="font-medium text-fg">{t("Utilisateurs", "المستخدمون")}</span>
+                {t("Accounts and roles", "Comptes et rôles", "الحسابات والأدوار", "Cuentas y roles")} →{" "}
+                <span className="font-medium text-fg">{t("Users", "Utilisateurs", "المستخدمون", "Usuarios")}</span>
               </li>
               <li>
-                {t("Comptes agents", "حسابات الوكلاء")} →{" "}
-                <span className="font-medium text-fg">{t("Agents", "الوكلاء")}</span>
+                {t("Agent accounts", "Comptes agents", "حسابات الوكلاء", "Cuentas de agentes")} →{" "}
+                <span className="font-medium text-fg">{t("Agents", "Agents", "الوكلاء", "Agentes")}</span>
               </li>
               <li>
-                {t("Configuration du site", "إعدادات الموقع")} →{" "}
-                <span className="font-medium text-fg">{t("Paramètres", "الإعدادات")}</span>
+                {t("Site settings", "Configuration du site", "إعدادات الموقع", "Ajustes del sitio")} →{" "}
+                <span className="font-medium text-fg">{t("Settings", "Paramètres", "الإعدادات", "Ajustes")}</span>
               </li>
             </ul>
           </section>

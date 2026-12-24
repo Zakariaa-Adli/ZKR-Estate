@@ -245,12 +245,14 @@ describe("M4 public journeys", () => {
     const res = await client.request("/");
     expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain("Sélection du moment");
+    expect(html).toContain('lang="en"');
+    expect(html).toContain('dir="ltr"');
+    expect(html).toContain("Current selection");
     expect(html).toContain("Modern Urban Studio Plus");
-    expect(html).toContain("Explorer par ville");
+    expect(html).toContain("Explore by city");
     expect(html).toContain("Casablanca");
     expect(html).not.toMatch(/\$2[aby]\$/);
-    expect(html).not.toContain("Impossible de charger les biens");
+    expect(html).not.toContain("Could not load properties");
   });
 
   it("filters public search by city, status, keyword, bedrooms and price, with safe clamp and swap", async () => {
@@ -288,7 +290,7 @@ describe("M4 public journeys", () => {
     expect(unknownStatus).toContain("Skyline Luxury Penthouse");
 
     const noMatch = await get("q=zzzz-no-such-listing-zzzz");
-    expect(noMatch).toContain("Aucun bien ne correspond à votre recherche.");
+    expect(noMatch).toContain("No property matches your search.");
   });
 
   it("renders property details with price, facts and agent, and returns 404 for unknown ids", async () => {
@@ -297,16 +299,39 @@ describe("M4 public journeys", () => {
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain("Skyline Luxury Penthouse");
-    expect(html).toMatch(/3[.\s\u00A0\u202F]200[.\s\u00A0\u202F]000/);
+    expect(html).toMatch(/3[, .\u00A0\u202F]200[, .\u00A0\u202F]000/);
     expect(html).toContain("Description");
     expect(html).toContain("Zakaria Estate Agent");
-    expect(html).toContain("Demander une visite");
-    expect(html).toContain("Contacter");
+    expect(html).toContain("Request a viewing");
+    expect(html).toContain("Contact the agent");
     expect(html).not.toMatch(/\$2[aby]\$/);
 
     const missing = await client.request("/properties/m4-missing-property-id");
     expect(missing.status).toBe(404);
-    expect(await missing.text()).toContain("Page introuvable");
+    expect(await missing.text()).toContain("Page not found");
+  });
+
+  it("serves the four locales with the right lang, direction and copy", async () => {
+    const client = new HttpClient();
+    const es = await client.request("/", { headers: { Cookie: "zkr-locale=es" } });
+    expect(es.status).toBe(200);
+    const esHtml = await es.text();
+    expect(esHtml).toContain('lang="es"');
+    expect(esHtml).toContain('dir="ltr"');
+    expect(esHtml).toContain("Explorar por ciudad");
+
+    const fr = await client.request("/properties", { headers: { Cookie: "zkr-locale=fr" } });
+    const frHtml = await fr.text();
+    expect(frHtml).toContain('lang="fr"');
+    expect(frHtml).toContain("Biens au Maroc");
+    expect(frHtml).toContain("Tous les biens");
+
+    const ar = await client.request("/properties", { headers: { Cookie: "zkr-locale=ar" } });
+    const arHtml = await ar.text();
+    expect(arHtml).toContain('lang="ar"');
+    expect(arHtml).toContain('dir="rtl"');
+    expect(arHtml).toContain("عقارات في المغرب");
+    expect(arHtml).toContain("كل العقارات");
   });
 });
 

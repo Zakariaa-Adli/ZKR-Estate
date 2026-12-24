@@ -83,16 +83,16 @@ export function Navbar({ user }: NavbarProps) {
   };
 
   const navLinks = [
-    { href: "/", label: t("Accueil", "الرئيسية") },
-    { href: "/properties", label: t("Biens", "العقارات") },
-    { href: "/properties?status=FOR_SALE", label: t("Acheter", "شراء") },
-    { href: "/properties?status=FOR_RENT", label: t("Louer", "كراء") }
+    { href: "/", label: t("Home", "Accueil", "الرئيسية", "Inicio") },
+    { href: "/properties", label: t("Properties", "Biens", "العقارات", "Inmuebles") },
+    { href: "/properties?status=FOR_SALE", label: t("Buy", "Acheter", "شراء", "Comprar") },
+    { href: "/properties?status=FOR_RENT", label: t("Rent", "Louer", "كراء", "Alquilar") }
   ];
 
   const accountLinks = [
-    { href: "/dashboard", label: t("Tableau de bord", "لوحة التحكم"), icon: LayoutDashboard },
-    { href: "/dashboard/profile", label: t("Profil", "الملف الشخصي"), icon: UserIcon },
-    { href: "/dashboard/favorites", label: t("Favoris", "المفضلة"), icon: Heart }
+    { href: "/dashboard", label: t("Dashboard", "Tableau de bord", "لوحة التحكم", "Panel"), icon: LayoutDashboard },
+    { href: "/dashboard/profile", label: t("Profile", "Profil", "الملف الشخصي", "Perfil"), icon: UserIcon },
+    { href: "/dashboard/favorites", label: t("Favorites", "Favoris", "المفضلة", "Favoritos"), icon: Heart }
   ];
 
   const isActive = (href: string) => {
@@ -114,10 +114,10 @@ export function Navbar({ user }: NavbarProps) {
     <>
       <header className="sticky top-0 z-20 w-full border-b border-white/10 bg-ink-atl text-on-ink">
         <div className="container-app flex h-16 items-center gap-3 md:h-[68px] lg:h-[72px] lg:gap-6">
-          <BrandLogo href="/" label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")} />
+          <BrandLogo href="/" label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")} />
 
           <nav
-            aria-label={t("Navigation principale", "التنقل الرئيسي")}
+            aria-label={t("Main navigation", "Navigation principale", "التنقل الرئيسي", "Navegación principal")}
             className="hidden items-center gap-1 lg:flex"
           >
             {navLinks.map((link) => {
@@ -143,11 +143,11 @@ export function Navbar({ user }: NavbarProps) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label={t("Rechercher un bien", "البحث عن عقار")}
+              aria-label={t("Search for a property", "Rechercher un bien", "البحث عن عقار", "Buscar un inmueble")}
               className="hidden h-11 items-center gap-2 rounded-sm border border-white/20 px-3 text-sm text-on-ink-muted transition-colors duration-fast hover:border-white/40 hover:text-on-ink md:inline-flex"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
-              <span className="lg:hidden xl:inline">{t("Rechercher", "بحث")}</span>
+              <span className="lg:hidden xl:inline">{t("Search", "Rechercher", "بحث", "Buscar")}</span>
               <kbd className="hidden rounded-xs border border-white/20 px-1.5 py-0.5 font-sans text-xs text-on-ink-muted lg:inline">
                 Ctrl K
               </kbd>
@@ -155,7 +155,7 @@ export function Navbar({ user }: NavbarProps) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label={t("Rechercher un bien", "البحث عن عقار")}
+              aria-label={t("Search for a property", "Rechercher un bien", "البحث عن عقار", "Buscar un inmueble")}
               className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-on-ink-muted hover:bg-white/10 hover:text-on-ink md:hidden"
             >
               <Search className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -185,7 +185,7 @@ export function Navbar({ user }: NavbarProps) {
                 {profileOpen ? (
                   <div
                     role="menu"
-                    aria-label={t("Menu du compte", "قائمة الحساب")}
+                    aria-label={t("Account menu", "Menu du compte", "قائمة الحساب", "Menú de la cuenta")}
                     className="absolute end-0 z-50 mt-2 w-64 rounded-md border border-line bg-surface p-1.5 text-fg shadow-md"
                   >
                     <div className="border-b border-line px-3 py-2">
@@ -215,7 +215,7 @@ export function Navbar({ user }: NavbarProps) {
                       className="flex min-h-11 w-full items-center gap-2 rounded-sm px-3 text-sm text-danger-text hover:bg-danger-soft"
                     >
                       <LogOut className="h-4 w-4" aria-hidden="true" />
-                      {t("Se déconnecter", "تسجيل الخروج")}
+                      {t("Sign out", "Se déconnecter", "تسجيل الخروج", "Cerrar sesión")}
                     </button>
                   </div>
                 ) : null}
@@ -226,13 +226,13 @@ export function Navbar({ user }: NavbarProps) {
                   href="/login"
                   className="inline-flex min-h-11 items-center rounded-sm px-3 text-sm font-semibold text-on-ink hover:bg-white/10"
                 >
-                  {t("Connexion", "تسجيل الدخول")}
+                  {t("Sign in", "Connexion", "تسجيل الدخول", "Iniciar sesión")}
                 </Link>
                 <Link
                   href="/register"
                   className="inline-flex min-h-10 items-center rounded-sm bg-terra px-3.5 text-sm font-semibold text-white hover:bg-terra-hover"
                 >
-                  {t("Créer un compte", "إنشاء حساب")}
+                  {t("Create an account", "Créer un compte", "إنشاء حساب", "Crear una cuenta")}
                 </Link>
               </div>
             )}
@@ -240,7 +240,7 @@ export function Navbar({ user }: NavbarProps) {
             {user ? (
               <Link
                 href="/dashboard"
-                aria-label={t("Tableau de bord", "لوحة التحكم")}
+                aria-label={t("Dashboard", "Tableau de bord", "لوحة التحكم", "Panel")}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-zellige text-xs font-bold text-white md:hidden"
               >
                 {getInitials(user.name)}
@@ -248,7 +248,7 @@ export function Navbar({ user }: NavbarProps) {
             ) : (
               <Link
                 href="/login"
-                aria-label={t("Connexion", "تسجيل الدخول")}
+                aria-label={t("Sign in", "Connexion", "تسجيل الدخول", "Iniciar sesión")}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-on-ink-muted hover:bg-white/10 hover:text-on-ink md:hidden"
               >
                 <UserIcon className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -258,7 +258,7 @@ export function Navbar({ user }: NavbarProps) {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              aria-label={t("Ouvrir le menu", "فتح القائمة")}
+              aria-label={t("Open menu", "Ouvrir le menu", "فتح القائمة", "Abrir menú")}
               className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-on-ink hover:bg-white/10 lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
@@ -278,29 +278,26 @@ export function Navbar({ user }: NavbarProps) {
             ref={searchRef}
             role="dialog"
             aria-modal="true"
-            aria-label={t("Recherche globale", "البحث الشامل")}
+            aria-label={t("Global search", "Recherche globale", "البحث الشامل", "Búsqueda global")}
             tabIndex={-1}
             className="relative z-10 w-full max-w-xl overflow-hidden rounded-lg border border-line bg-surface text-fg shadow-md"
           >
             <form onSubmit={submitSearch} className="flex items-center gap-3 border-b border-line px-4">
               <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
               <label htmlFor="site-search-input" className="sr-only">
-                {t("Rechercher un bien", "البحث عن عقار")}
+                {t("Search for a property", "Rechercher un bien", "البحث عن عقار", "Buscar un inmueble")}
               </label>
               <input
                 id="site-search-input"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder={t(
-                  "Ville, titre ou type de bien…",
-                  "مدينة، عنوان أو نوع العقار…"
-                )}
+                placeholder={t("City, title or property type…", "Ville, titre ou type de bien…", "مدينة، عنوان أو نوع العقار…", "Ciudad, título o tipo de inmueble…")}
                 className="h-14 min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                aria-label={t("Fermer la recherche", "إغلاق البحث")}
+                aria-label={t("Close search", "Fermer la recherche", "إغلاق البحث", "Cerrar búsqueda")}
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-muted hover:bg-subtle hover:text-fg"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -308,14 +305,14 @@ export function Navbar({ user }: NavbarProps) {
             </form>
             <div className="flex items-center justify-between gap-3 px-4 py-3">
               <p className="text-xs text-muted">
-                {t("Appuyez sur Entrée pour rechercher dans tous les biens.", "اضغط Enter للبحث في جميع العقارات.")}
+                {t("Press Enter to search across all properties.", "Appuyez sur Entrée pour rechercher dans tous les biens.", "اضغط Enter للبحث في جميع العقارات.", "Pulsa Enter para buscar en todos los inmuebles.")}
               </p>
               <button
                 type="button"
                 onClick={(event) => submitSearch(event)}
                 className="inline-flex min-h-9 items-center rounded-sm bg-terra px-3 text-xs font-semibold text-white hover:bg-terra-hover"
               >
-                {t("Rechercher", "بحث")}
+                {t("Search", "Rechercher", "بحث", "Buscar")}
               </button>
             </div>
           </div>
@@ -333,7 +330,7 @@ export function Navbar({ user }: NavbarProps) {
             ref={drawerRef}
             role="dialog"
             aria-modal="true"
-            aria-label={t("Menu de navigation", "قائمة التنقل")}
+            aria-label={t("Navigation menu", "Menu de navigation", "قائمة التنقل", "Menú de navegación")}
             tabIndex={-1}
             className="absolute inset-y-0 start-0 flex w-[min(320px,88vw)] flex-col overflow-y-auto bg-surface p-4 text-fg shadow-md"
           >
@@ -341,14 +338,14 @@ export function Navbar({ user }: NavbarProps) {
               <BrandLogo
                 href="/"
                 tone="light"
-                label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")}
+                label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")}
                 size={32}
               />
               <button
                 type="button"
                 data-drawer-close="true"
                 onClick={() => setMobileOpen(false)}
-                aria-label={t("Fermer le menu", "إغلاق القائمة")}
+                aria-label={t("Close menu", "Fermer le menu", "إغلاق القائمة", "Cerrar menú")}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-muted hover:bg-subtle hover:text-fg"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -356,7 +353,7 @@ export function Navbar({ user }: NavbarProps) {
             </div>
 
             <nav
-              aria-label={t("Navigation mobile", "تنقل الجوال")}
+              aria-label={t("Mobile navigation", "Navigation mobile", "تنقل الجوال", "Navegación móvil")}
               className="mt-4 flex flex-col"
             >
               {navLinks.map((link) => (
@@ -405,7 +402,7 @@ export function Navbar({ user }: NavbarProps) {
                     className="flex min-h-12 w-full items-center gap-3 rounded-sm px-2 text-[15px] font-medium text-danger-text hover:bg-danger-soft"
                   >
                     <LogOut className="h-4 w-4" aria-hidden="true" />
-                    {t("Se déconnecter", "تسجيل الخروج")}
+                    {t("Sign out", "Se déconnecter", "تسجيل الخروج", "Cerrar sesión")}
                   </button>
                 </>
               ) : (
@@ -415,14 +412,14 @@ export function Navbar({ user }: NavbarProps) {
                     onClick={closeAll}
                     className="inline-flex min-h-12 items-center justify-center rounded-sm border border-control bg-surface px-4 text-sm font-semibold text-fg hover:bg-subtle"
                   >
-                    {t("Connexion", "تسجيل الدخول")}
+                    {t("Sign in", "Connexion", "تسجيل الدخول", "Iniciar sesión")}
                   </Link>
                   <Link
                     href="/register"
                     onClick={closeAll}
                     className="inline-flex min-h-12 items-center justify-center rounded-sm bg-terra px-4 text-sm font-semibold text-white hover:bg-terra-hover"
                   >
-                    {t("Créer un compte", "إنشاء حساب")}
+                    {t("Create an account", "Créer un compte", "إنشاء حساب", "Crear una cuenta")}
                   </Link>
                 </div>
               )}

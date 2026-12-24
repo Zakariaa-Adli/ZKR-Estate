@@ -13,6 +13,7 @@ import {
   dirFor,
   LOCALE_COOKIE,
   LOCALE_STORAGE_KEY,
+  LOCALES,
   translator,
   type Locale,
   type Translator
@@ -27,6 +28,29 @@ interface LocaleContextType {
 }
 
 const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
+
+const TITLES: Record<Locale, { title: string; description: string }> = {
+  en: {
+    title: "ZKR Estate — Real estate in Morocco",
+    description:
+      "Apartments, villas and commercial spaces for sale or rent in Morocco. Contact the agent directly and request a viewing."
+  },
+  fr: {
+    title: "ZKR Estate — Immobilier au Maroc",
+    description:
+      "Appartements, villas et locaux à vendre ou à louer au Maroc. Contactez directement l'agent et demandez une visite."
+  },
+  ar: {
+    title: "ZKR Estate — عقارات في المغرب",
+    description:
+      "شقق وفيلات ومحلات للبيع أو للكراء في المغرب. تواصل مباشرة مع الوكيل واطلب زيارة."
+  },
+  es: {
+    title: "ZKR Estate — Inmobiliaria en Marruecos",
+    description:
+      "Apartamentos, villas y locales en venta o alquiler en Marruecos. Contacta directamente con el agente y solicita una visita."
+  }
+};
 
 export function LocaleProvider({
   initialLocale,
@@ -46,6 +70,10 @@ export function LocaleProvider({
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = dir;
+    const meta = TITLES[locale];
+    document.title = meta.title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute("content", meta.description);
   }, [locale, dir]);
 
   const setLocale = useCallback(
@@ -68,7 +96,10 @@ export function LocaleProvider({
       dir,
       t: translator(locale),
       setLocale,
-      toggleLocale: () => setLocale(locale === "ar" ? "fr" : "ar")
+      toggleLocale: () => {
+        const index = LOCALES.indexOf(locale);
+        setLocale(LOCALES[(index + 1) % LOCALES.length]);
+      }
     }),
     [locale, dir, setLocale]
   );

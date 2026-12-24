@@ -55,26 +55,26 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
   const isAgent = user.role === "AGENT" || isAdmin;
 
   const mainLinks: NavItem[] = [
-    { href: "/dashboard", label: t("Vue d'ensemble", "نظرة عامة"), icon: LayoutDashboard },
+    { href: "/dashboard", label: t("Overview", "Vue d'ensemble", "نظرة عامة", "Vista general"), icon: LayoutDashboard },
     ...(isAgent
-      ? [{ href: "/dashboard/properties", label: t("Mes biens", "عقاراتي"), icon: Building2 }]
+      ? [{ href: "/dashboard/properties", label: t("My properties", "Mes biens", "عقاراتي", "Mis inmuebles"), icon: Building2 }]
       : []),
-    { href: "/dashboard/favorites", label: t("Favoris", "المفضلة"), icon: Heart },
-    { href: "/dashboard/appointments", label: t("Rendez-vous", "المواعيد"), icon: CalendarDays },
-    { href: "/dashboard/messages", label: t("Messages", "الرسائل"), icon: MessageSquare },
-    { href: "/dashboard/profile", label: t("Profil", "الملف الشخصي"), icon: UserRound }
+    { href: "/dashboard/favorites", label: t("Favorites", "Favoris", "المفضلة", "Favoritos"), icon: Heart },
+    { href: "/dashboard/appointments", label: t("Appointments", "Rendez-vous", "المواعيد", "Citas"), icon: CalendarDays },
+    { href: "/dashboard/messages", label: t("Messages", "Messages", "الرسائل", "Mensajes"), icon: MessageSquare },
+    { href: "/dashboard/profile", label: t("Profile", "Profil", "الملف الشخصي", "Perfil"), icon: UserRound }
   ];
 
   const adminLinks: NavItem[] = [
-    { href: "/admin", label: t("Vue d'ensemble", "نظرة عامة"), icon: LayoutDashboard },
-    { href: "/admin/users", label: t("Utilisateurs", "المستخدمون"), icon: Users },
-    { href: "/admin/properties", label: t("Biens", "العقارات"), icon: Building2 },
-    { href: "/admin/appointments", label: t("Rendez-vous", "المواعيد"), icon: CalendarDays },
-    { href: "/admin/agents", label: t("Agents", "الوكلاء"), icon: UserCog },
-    { href: "/admin/messages", label: t("Messages", "الرسائل"), icon: MessageSquare },
-    { href: "/admin/analytics", label: t("Analytique", "التحليلات"), icon: BarChart3 },
-    { href: "/admin/help", label: t("Aide", "المساعدة"), icon: LifeBuoy },
-    { href: "/admin/settings", label: t("Paramètres", "الإعدادات"), icon: Settings }
+    { href: "/admin", label: t("Overview", "Vue d'ensemble", "نظرة عامة", "Vista general"), icon: LayoutDashboard },
+    { href: "/admin/users", label: t("Users", "Utilisateurs", "المستخدمون", "Usuarios"), icon: Users },
+    { href: "/admin/properties", label: t("Properties", "Biens", "العقارات", "Inmuebles"), icon: Building2 },
+    { href: "/admin/appointments", label: t("Appointments", "Rendez-vous", "المواعيد", "Citas"), icon: CalendarDays },
+    { href: "/admin/agents", label: t("Agents", "Agents", "الوكلاء", "Agentes"), icon: UserCog },
+    { href: "/admin/messages", label: t("Messages", "Messages", "الرسائل", "Mensajes"), icon: MessageSquare },
+    { href: "/admin/analytics", label: t("Analytics", "Analytique", "التحليلات", "Analítica"), icon: BarChart3 },
+    { href: "/admin/help", label: t("Help", "Aide", "المساعدة", "Ayuda"), icon: LifeBuoy },
+    { href: "/admin/settings", label: t("Settings", "Paramètres", "الإعدادات", "Ajustes"), icon: Settings }
   ];
 
   const isActive = (href: string) => {
@@ -98,12 +98,12 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
     return (
     <>
       <nav
-        aria-label={t("Navigation de l'espace", "تنقل المساحة")}
+        aria-label={t("Workspace navigation", "Navigation de l'espace", "تنقل المساحة", "Navegación del espacio")}
         className="flex-1 space-y-5 overflow-y-auto px-3 py-5"
       >
         <div>
           <p className={cn("mb-1.5 px-3 text-xs font-semibold text-on-ink-muted", showBlock)}>
-            {t("Mon espace", "مساحتي")}
+            {t("My workspace", "Mon espace", "مساحتي", "Mi espacio")}
           </p>
           <ul className="space-y-0.5">
             {mainLinks.map((link) => (
@@ -133,7 +133,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
         {isAdmin ? (
           <div>
             <p className={cn("mb-1.5 px-3 text-xs font-semibold text-on-ink-muted", showBlock)}>
-              {t("Administration", "الإدارة")}
+              {t("Administration", "Administration", "الإدارة", "Administración")}
             </p>
             <div className={cn("mx-3 mb-2 h-px bg-white/10", showBlock)} aria-hidden="true" />
             <ul className="space-y-0.5">
@@ -179,16 +179,16 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
         <button
           type="button"
           onClick={handleLogout}
-          title={t("Se déconnecter", "تسجيل الخروج")}
+          title={t("Sign out", "Se déconnecter", "تسجيل الخروج", "Cerrar sesión")}
           className={cn(
             "mt-1 flex min-h-11 w-full items-center gap-3 rounded-sm px-3 text-sm text-on-ink-muted transition-colors duration-fast hover:bg-white/5 hover:text-on-ink",
             alignRow
           )}
         >
           <LogOut className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-          <span className={showText}>{t("Se déconnecter", "تسجيل الخروج")}</span>
+          <span className={showText}>{t("Sign out", "Se déconnecter", "تسجيل الخروج", "Cerrar sesión")}</span>
           {expanded ? null : (
-            <span className="sr-only lg:hidden">{t("Se déconnecter", "تسجيل الخروج")}</span>
+            <span className="sr-only lg:hidden">{t("Sign out", "Se déconnecter", "تسجيل الخروج", "Cerrar sesión")}</span>
           )}
         </button>
       </div>
@@ -199,16 +199,16 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
   return (
     <div className="flex min-h-dvh bg-page">
       <a href="#main" className="skip-link">
-        {t("Aller au contenu", "تخطَّ إلى المحتوى")}
+        {t("Skip to content", "Aller au contenu", "تخطَّ إلى المحتوى", "Saltar al contenido")}
       </a>
 
       <aside className="sticky top-0 hidden h-dvh shrink-0 flex-col bg-ink-atl text-on-ink md:flex md:w-[76px] lg:w-[248px]">
         <div className="flex h-16 items-center justify-center border-b border-white/10 px-3 lg:justify-start lg:px-5">
           <span className="lg:hidden">
-            <BrandLogo href="/" label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")} size={34} />
+            <BrandLogo href="/" label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")} size={34} />
           </span>
           <span className="hidden lg:inline-flex">
-            <BrandLogo href="/" label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")} size={34} />
+            <BrandLogo href="/" label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")} size={34} />
           </span>
         </div>
         {renderNav()}
@@ -225,17 +225,17 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
             ref={drawerRef}
             role="dialog"
             aria-modal="true"
-            aria-label={t("Menu de navigation", "قائمة التنقل")}
+            aria-label={t("Navigation menu", "Menu de navigation", "قائمة التنقل", "Menú de navegación")}
             tabIndex={-1}
             className="absolute inset-y-0 start-0 flex w-[min(300px,86vw)] flex-col bg-ink-atl text-on-ink shadow-md"
           >
             <div className="flex h-16 items-center justify-between gap-2 border-b border-white/10 px-4">
-              <BrandLogo href="/" label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")} size={34} />
+              <BrandLogo href="/" label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")} size={34} />
               <button
                 type="button"
                 data-drawer-close="true"
                 onClick={() => setMobileOpen(false)}
-                aria-label={t("Fermer le menu", "إغلاق القائمة")}
+                aria-label={t("Close menu", "Fermer le menu", "إغلاق القائمة", "Cerrar menú")}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-on-ink-muted hover:bg-white/10 hover:text-on-ink"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -251,7 +251,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            aria-label={t("Ouvrir le menu", "فتح القائمة")}
+            aria-label={t("Open menu", "Ouvrir le menu", "فتح القائمة", "Abrir menú")}
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-fg hover:bg-subtle md:hidden"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
@@ -260,7 +260,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
             <BrandLogo
               href="/"
               tone="light"
-              label={t("ZKR Estate — Accueil", "ZKR Estate — الرئيسية")}
+              label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")}
               size={30}
               textClassName="hidden"
             />
@@ -272,14 +272,14 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
               className="inline-flex min-h-11 items-center gap-2 rounded-sm px-2.5 text-sm font-medium text-muted hover:bg-subtle hover:text-fg"
             >
               <Home className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">{t("Retour au site", "العودة إلى الموقع")}</span>
-              <span className="sr-only sm:hidden">{t("Retour au site", "العودة إلى الموقع")}</span>
+              <span className="hidden sm:inline">{t("Back to site", "Retour au site", "العودة إلى الموقع", "Volver al sitio")}</span>
+              <span className="sr-only sm:hidden">{t("Back to site", "Retour au site", "العودة إلى الموقع", "Volver al sitio")}</span>
             </Link>
             <LanguageSwitch />
             <ThemeToggle />
             <Link
               href="/dashboard/profile"
-              aria-label={t("Mon profil", "ملفي الشخصي")}
+              aria-label={t("My profile", "Mon profil", "ملفي الشخصي", "Mi perfil")}
               className="ms-1 inline-flex h-11 w-11 items-center justify-center rounded-full"
             >
               <Avatar name={user.name} src={user.avatar} size={32} />

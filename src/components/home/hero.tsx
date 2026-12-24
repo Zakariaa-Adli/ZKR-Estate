@@ -41,26 +41,23 @@ export function Hero({ t, user }: HeroProps) {
         <div className="mx-auto max-w-4xl text-center">
           <p className="flex items-center justify-center gap-2 text-[13px] font-semibold text-zellige-light sm:text-sm">
             <ZelligeStar className="text-zellige-light" />
-            {t("Immobilier au Maroc", "عقارات في المغرب")}
+            {t("Real estate in Morocco", "Immobilier au Maroc", "عقارات في المغرب", "Inmobiliaria en Marruecos")}
           </p>
 
           <h1
             id="hero-heading"
-            className="mt-5 font-display text-[2.25rem] font-medium leading-[1.1] tracking-[-0.015em] text-on-ink xs:text-[2.625rem] sm:text-[3.25rem] sm:leading-[1.05] lg:text-[4rem] xl:text-[4.5rem]"
+            className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.1] tracking-[-0.015em] text-on-ink xs:text-[2.625rem] sm:text-[3.25rem] sm:leading-[1.05] lg:text-[4rem] xl:text-[4.5rem]"
           >
             <span className="block">
-              {t("Find a place you'll love to", "اعثر على مكان تحب")}
+              {t("Find a place you'll love to", "Trouvez un lieu que vous aimerez", "اعثر على مكان تحب", "Encuentra un lugar que te encante")}
             </span>
             <span className="mt-1 block font-normal italic text-[#F2B594] rtl:not-italic">
-              {t("call home", "أن تسميه وطنًا")}
+              {t("call home", "appeler maison", "أن تسميه وطنًا", "a la que llamarás hogar")}
             </span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-on-ink/90 sm:mt-6 sm:text-[18px] lg:text-[19px]">
-            {t(
-              "Discover thousands of properties for sale and rent. Connect directly with verified agents and book viewings in minutes.",
-              "اكتشف آلاف العقارات للبيع والكراء. تواصل مباشرة مع وكلاء موثوقين واحجز زياراتك في دقائق."
-            )}
+            {t("Discover thousands of properties for sale and rent. Connect directly with verified agents and book viewings in minutes.", "Découvrez des milliers de biens à vendre ou à louer. Contactez directement des agents vérifiés et réservez vos visites en quelques minutes.", "اكتشف آلاف العقارات للبيع والكراء. تواصل مباشرة مع وكلاء موثوقين واحجز زياراتك في دقائق.", "Descubre miles de inmuebles en venta y alquiler. Contacta directamente con agentes verificados y reserva visitas en minutos.")}
           </p>
 
           <div className="mx-auto mt-7 flex w-full max-w-xs flex-col items-stretch gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
@@ -72,7 +69,7 @@ export function Hero({ t, user }: HeroProps) {
                 "min-h-12 w-full px-6 sm:w-auto"
               )}
             >
-              {t("Browse properties", "تصفح العقارات")}
+              {t("Browse properties", "Voir les biens", "تصفح العقارات", "Ver inmuebles")}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
             <Link
@@ -83,7 +80,7 @@ export function Hero({ t, user }: HeroProps) {
               )}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
-              {t("List your property", "اعرض عقارك")}
+              {t("List your property", "Publiez votre bien", "اعرض عقارك", "Publica tu inmueble")}
             </Link>
           </div>
         </div>

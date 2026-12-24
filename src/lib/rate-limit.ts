@@ -17,7 +17,9 @@ export const RATE_LIMITS = {
   registerIp: { limit: 5, windowSeconds: 60 * 60 },
   // Authenticated writes: limits spam and booking abuse per user.
   messageUser: { limit: 30, windowSeconds: 5 * 60 },
-  appointmentUser: { limit: 10, windowSeconds: 60 * 60 }
+  appointmentUser: { limit: 10, windowSeconds: 60 * 60 },
+  appointmentUpdateUser: { limit: 30, windowSeconds: 5 * 60 },
+  favoriteUser: { limit: 60, windowSeconds: 5 * 60 }
 } satisfies Record<string, RateLimitPolicy>;
 
 export interface RateLimitResult {

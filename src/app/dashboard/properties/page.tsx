@@ -167,36 +167,24 @@ export default function MyPropertiesPage() {
       if (!res.ok) {
         setFormError(
           res.status === 401 || res.status === 403
-            ? t(
-                "Votre session ne permet pas cette action. Reconnectez-vous avec un compte agent.",
-                "جلستك لا تسمح بهذا الإجراء. أعد تسجيل الدخول بحساب وكيل."
-              )
+            ? t("Your session does not allow this action. Sign in again with an agent account.", "Votre session ne permet pas cette action. Reconnectez-vous avec un compte agent.", "جلستك لا تسمح بهذا الإجراء. أعد تسجيل الدخول بحساب وكيل.", "Tu sesión no permite esta acción. Vuelve a iniciar sesión con una cuenta de agente.")
             : res.status === 400
-              ? t(
-                  "Certaines informations sont invalides. Vérifiez les champs du formulaire.",
-                  "بعض المعلومات غير صالحة. تحقق من حقول النموذج."
-                )
-              : t(
-                  "L'enregistrement du bien a échoué. Réessayez.",
-                  "تعذّر حفظ العقار. حاول مرة أخرى."
-                )
+              ? t("Some information is invalid. Check the form fields.", "Certaines informations sont invalides. Vérifiez les champs du formulaire.", "بعض المعلومات غير صالحة. تحقق من حقول النموذج.", "Algunos datos no son válidos. Revisa los campos del formulario.")
+              : t("Could not save property. Try again.", "L'enregistrement du bien a échoué. Réessayez.", "تعذّر حفظ العقار. حاول مرة أخرى.", "No se pudo guardar el inmueble. Inténtalo de nuevo.")
         );
         return;
       }
       setModalOpen(false);
       showToast(
         editing
-          ? t("Bien mis à jour.", "تم تحديث العقار.")
-          : t("Bien créé.", "تم إنشاء العقار."),
+          ? t("Property updated.", "Bien mis à jour.", "تم تحديث العقار.", "Inmueble actualizado.")
+          : t("Property created.", "Bien créé.", "تم إنشاء العقار.", "Inmueble creado."),
         "success"
       );
       await load();
     } catch {
       setFormError(
-        t(
-          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
-          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
-        )
+        t("Connection problem. Check your network and try again.", "Problème de connexion. Vérifiez votre réseau puis réessayez.", "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى.", "Problema de conexión. Comprueba tu red e inténtalo de nuevo.")
       );
     } finally {
       setSubmitting(false);
@@ -212,23 +200,17 @@ export default function MyPropertiesPage() {
       });
       if (!res.ok) {
         showToast(
-          t(
-            "La suppression du bien a échoué. Réessayez.",
-            "تعذّر حذف العقار. حاول مرة أخرى."
-          ),
+          t("Could not delete property. Try again.", "La suppression du bien a échoué. Réessayez.", "تعذّر حذف العقار. حاول مرة أخرى.", "No se pudo eliminar el inmueble. Inténtalo de nuevo."),
           "error"
         );
         return;
       }
-      showToast(t("Bien supprimé.", "تم حذف العقار."), "success");
+      showToast(t("Property deleted.", "Bien supprimé.", "تم حذف العقار.", "Inmueble eliminado."), "success");
       setPendingDelete(null);
       await load();
     } catch {
       showToast(
-        t(
-          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
-          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
-        ),
+        t("Connection problem. Check your network and try again.", "Problème de connexion. Vérifiez votre réseau puis réessayez.", "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى.", "Problema de conexión. Comprueba tu red e inténtalo de nuevo."),
         "error"
       );
     } finally {
@@ -256,7 +238,7 @@ export default function MyPropertiesPage() {
   const columns: Column<PropertyRow>[] = [
     {
       key: "title",
-      header: t("Bien", "العقار"),
+      header: t("Property", "Bien", "العقار", "Inmueble"),
       render: (row) => (
         <div className="min-w-0">
           <Link
@@ -273,7 +255,7 @@ export default function MyPropertiesPage() {
     },
     {
       key: "price",
-      header: t("Prix", "السعر"),
+      header: t("Price", "Prix", "السعر", "Precio"),
       render: (row) => (
         <span className="tabular whitespace-nowrap font-semibold text-fg">
           <bdi dir="ltr">{formatPrice(row.price, row.status, locale)}</bdi>
@@ -282,27 +264,28 @@ export default function MyPropertiesPage() {
     },
     {
       key: "status",
-      header: t("Statut", "الحالة"),
+      header: t("Status", "Statut", "الحالة", "Estado"),
       render: (row) => {
         const meta = propertyStatusMeta(row.status);
-        return <Badge tone={meta.tone}>{t(meta.fr, meta.ar)}</Badge>;
+        return <Badge tone={meta.tone}>{t(meta.en, meta.fr, meta.ar, meta.es)}</Badge>;
       }
     },
     {
       key: "specs",
-      header: t("Caractéristiques", "المواصفات"),
+      header: t("Features", "Caractéristiques", "المواصفات", "Características"),
       hideOnMobile: true,
       render: (row) => (
         <span className="tabular whitespace-nowrap text-xs text-muted">
           <bdi dir="ltr">
-            {row.bedrooms} ch · {row.bathrooms} sdb · {row.area} m²
+            {row.bedrooms} {t("bd", "ch", "غرف", "dorm.")} · {row.bathrooms}{" "}
+            {t("ba", "sdb", "حمام", "baño")} · {row.area} m²
           </bdi>
         </span>
       )
     },
     {
       key: "actions",
-      header: t("Actions", "إجراءات"),
+      header: t("Actions", "Actions", "إجراءات", "Acciones"),
       className: "md:text-end",
       render: (row) => (
         <div className="flex flex-wrap gap-2 md:justify-end">
@@ -310,20 +293,20 @@ export default function MyPropertiesPage() {
             variant="secondary"
             size="sm"
             onClick={() => openEdit(row)}
-            aria-label={`${t("Modifier", "تعديل")} : ${row.title}`}
+            aria-label={`${t("Edit", "Modifier", "تعديل", "Editar")} : ${row.title}`}
           >
             <Pencil className="h-4 w-4" aria-hidden="true" />
-            {t("Modifier", "تعديل")}
+            {t("Edit", "Modifier", "تعديل", "Editar")}
           </Button>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setPendingDelete(row)}
-            aria-label={`${t("Supprimer", "حذف")} : ${row.title}`}
+            aria-label={`${t("Delete", "Supprimer", "حذف", "Eliminar")} : ${row.title}`}
             className="text-danger-text hover:bg-danger-soft"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
-            {t("Supprimer", "حذف")}
+            {t("Delete", "Supprimer", "حذف", "Eliminar")}
           </Button>
         </div>
       )
@@ -331,34 +314,28 @@ export default function MyPropertiesPage() {
   ];
 
   const errorMap = {
-    title: t("Le titre doit contenir au moins 5 caractères.", "يجب أن يحتوي العنوان على 5 أحرف على الأقل."),
-    description: t("La description doit contenir au moins 20 caractères.", "يجب أن يحتوي الوصف على 20 حرفًا على الأقل."),
-    price: t("Le prix doit être un nombre positif.", "يجب أن يكون السعر رقمًا موجبًا."),
-    city: t("Indiquez une ville (2 caractères minimum).", "أدخل مدينة (حرفان على الأقل)."),
-    type: t("Choisissez un type de bien.", "اختر نوع العقار."),
-    bedrooms: t("Nombre de chambres invalide.", "عدد الغرف غير صالح."),
-    bathrooms: t("Nombre de salles de bain invalide.", "عدد الحمامات غير صالح."),
-    area: t("La surface doit être un nombre entier positif ou nul.", "يجب أن تكون المساحة عددًا صحيحًا موجبًا أو صفرًا."),
-    images: t(
-      "Ajoutez au moins une image valide : chemin local (/…) ou URL https://images.unsplash.com, séparés par des virgules.",
-      "أضف صورة واحدة صالحة على الأقل: مسار محلي (/…) أو رابط https://images.unsplash.com، مفصولة بفواصل."
-    )
+    title: t("Title must be at least 5 characters.", "Le titre doit contenir au moins 5 caractères.", "يجب أن يحتوي العنوان على 5 أحرف على الأقل.", "El título debe tener al menos 5 caracteres."),
+    description: t("Description must be at least 20 characters.", "La description doit contenir au moins 20 caractères.", "يجب أن يحتوي الوصف على 20 حرفًا على الأقل.", "La descripción debe tener al menos 20 caracteres."),
+    price: t("Price must be a positive number.", "Le prix doit être un nombre positif.", "يجب أن يكون السعر رقمًا موجبًا.", "El precio debe ser un número positivo."),
+    city: t("Enter a city (at least 2 characters).", "Indiquez une ville (2 caractères minimum).", "أدخل مدينة (حرفان على الأقل).", "Introduce una ciudad (mínimo 2 caracteres)."),
+    type: t("Choose a property type.", "Choisissez un type de bien.", "اختر نوع العقار.", "Elige un tipo de inmueble."),
+    bedrooms: t("Invalid number of bedrooms.", "Nombre de chambres invalide.", "عدد الغرف غير صالح.", "Número de dormitorios no válido."),
+    bathrooms: t("Invalid number of bathrooms.", "Nombre de salles de bain invalide.", "عدد الحمامات غير صالح.", "Número de baños no válido."),
+    area: t("Surface area must be a positive integer or zero.", "La surface doit être un nombre entier positif ou nul.", "يجب أن تكون المساحة عددًا صحيحًا موجبًا أو صفرًا.", "La superficie debe ser un número entero positivo o cero."),
+    images: t("Add at least one valid image: a local path (/…) or an https://images.unsplash.com URL, separated by commas.", "Ajoutez au moins une image valide : chemin local (/…) ou URL https://images.unsplash.com, séparés par des virgules.", "أضف صورة واحدة صالحة على الأقل: مسار محلي (/…) أو رابط https://images.unsplash.com، مفصولة بفواصل.", "Añade al menos una imagen válida: ruta local (/…) o URL https://images.unsplash.com, separadas por comas.")
   };
 
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={t("Espace agent", "مساحة الوكيل")}
-        title={t("Mes biens", "عقاراتي")}
-        description={t(
-          "Créez, modifiez et suivez vos annonces immobilières.",
-          "أنشئ إعلاناتك العقارية وعدّلها وتابعها."
-        )}
+        eyebrow={t("Agent area", "Espace agent", "مساحة الوكيل", "Área de agente")}
+        title={t("My properties", "Mes biens", "عقاراتي", "Mis inmuebles")}
+        description={t("Create, edit and track your property listings.", "Créez, modifiez et suivez vos annonces immobilières.", "أنشئ إعلاناتك العقارية وعدّلها وتابعها.", "Crea, edita y sigue tus anuncios inmobiliarios.")}
         action={
           !forbidden && !loading ? (
             <Button onClick={openCreate}>
               <Plus className="h-4 w-4" aria-hidden="true" />
-              {t("Ajouter un bien", "إضافة عقار")}
+              {t("Add a property", "Ajouter un bien", "إضافة عقار", "Añadir un inmueble")}
             </Button>
           ) : undefined
         }
@@ -369,41 +346,35 @@ export default function MyPropertiesPage() {
       ) : loadError ? (
         <Alert
           variant="error"
-          title={t("Impossible de charger vos biens.", "تعذّر تحميل عقاراتك.")}
+          title={t("Could not load your properties.", "Impossible de charger vos biens.", "تعذّر تحميل عقاراتك.", "No se pudieron cargar tus inmuebles.")}
           action={
             <Button variant="secondary" size="sm" onClick={() => void load()}>
-              {t("Réessayer", "إعادة المحاولة")}
+              {t("Try again", "Réessayer", "إعادة المحاولة", "Reintentar")}
             </Button>
           }
         >
-          {t("Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.")}
+          {t("Check your connection and try again.", "Vérifiez votre connexion puis réessayez.", "تحقق من اتصالك ثم حاول مرة أخرى.", "Comprueba tu conexión e inténtalo de nuevo.")}
         </Alert>
       ) : forbidden ? (
         <Empty
           icon={<Building2 className="h-6 w-6" />}
-          title={t("Espace réservé aux agents", "مساحة مخصصة للوكلاء")}
-          description={t(
-            "La publication d'annonces est réservée aux comptes agents. Un administrateur peut attribuer ce rôle.",
-            "نشر الإعلانات مخصص لحسابات الوكلاء. يمكن للمسؤول منح هذا الدور."
-          )}
+          title={t("Agents only", "Espace réservé aux agents", "مساحة مخصصة للوكلاء", "Área reservada a agentes")}
+          description={t("Listing publication is reserved for agent accounts. An administrator can assign this role.", "La publication d'annonces est réservée aux comptes agents. Un administrateur peut attribuer ce rôle.", "نشر الإعلانات مخصص لحسابات الوكلاء. يمكن للمسؤول منح هذا الدور.", "La publicación de anuncios está reservada a cuentas de agente. Un administrador puede asignar este rol.")}
           action={
             <ButtonLink href="/properties" variant="secondary">
-              {t("Parcourir les biens", "تصفح العقارات")}
+              {t("Browse properties", "Parcourir les biens", "تصفح العقارات", "Explorar inmuebles")}
             </ButtonLink>
           }
         />
       ) : properties.length === 0 ? (
         <Empty
           icon={<Building2 className="h-6 w-6" />}
-          title={t("Aucun bien pour le moment", "لا توجد عقارات حاليًا")}
-          description={t(
-            "Ajoutez votre premier bien pour commencer à recevoir des demandes de visite.",
-            "أضف عقارك الأول لبدء استقبال طلبات الزيارة."
-          )}
+          title={t("No properties yet", "Aucun bien pour le moment", "لا توجد عقارات حاليًا", "Aún no hay inmuebles")}
+          description={t("Add your first property to start receiving viewing requests.", "Ajoutez votre premier bien pour commencer à recevoir des demandes de visite.", "أضف عقارك الأول لبدء استقبال طلبات الزيارة.", "Añade tu primer inmueble para empezar a recibir solicitudes de visita.")}
           action={
             <Button onClick={openCreate}>
               <Plus className="h-4 w-4" aria-hidden="true" />
-              {t("Ajouter un bien", "إضافة عقار")}
+              {t("Add a property", "Ajouter un bien", "إضافة عقار", "Añadir un inmueble")}
             </Button>
           }
         />
@@ -412,19 +383,19 @@ export default function MyPropertiesPage() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <div className="w-full sm:max-w-xs">
               <Input
-                aria-label={t("Rechercher dans mes biens", "البحث في عقاراتي")}
-                placeholder={t("Titre, ville ou type…", "العنوان، المدينة أو النوع…")}
+                aria-label={t("Search my properties", "Rechercher dans mes biens", "البحث في عقاراتي", "Buscar en mis inmuebles")}
+                placeholder={t("Title, city or type…", "Titre, ville ou type…", "العنوان، المدينة أو النوع…", "Título, ciudad o tipo…")}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
             </div>
             <div className="w-full sm:w-52">
               <Select
-                aria-label={t("Filtrer par statut", "تصفية حسب الحالة")}
+                aria-label={t("Filter by status", "Filtrer par statut", "تصفية حسب الحالة", "Filtrar por estado")}
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
                 options={[
-                  { value: "ALL", label: t("Tous les statuts", "كل الحالات") },
+                  { value: "ALL", label: t("All statuses", "Tous les statuts", "كل الحالات", "Todos los estados") },
                   ...(["FOR_SALE", "FOR_RENT", "SOLD", "RENTED"] as const).map((value) => ({
                     value,
                     label: propertyStatusLabel(value, t)
@@ -434,7 +405,7 @@ export default function MyPropertiesPage() {
             </div>
             <p className="tabular text-sm text-muted sm:ms-auto" role="status" aria-live="polite">
               <bdi dir="ltr">{visible.length}</bdi>{" "}
-              {visible.length === 1 ? t("bien affiché", "عقار معروض") : t("biens affichés", "عقارات معروضة")}
+              {visible.length === 1 ? t("property shown", "bien affiché", "عقار معروض", "inmueble mostrado") : t("properties shown", "biens affichés", "عقارات معروضة", "inmuebles mostrados")}
             </p>
           </div>
 
@@ -442,11 +413,8 @@ export default function MyPropertiesPage() {
             columns={columns}
             data={visible}
             keyExtractor={(row) => row.id}
-            caption={t("Liste de mes biens", "قائمة عقاراتي")}
-            emptyMessage={t(
-              "Aucun bien ne correspond à votre recherche.",
-              "لا يوجد عقار يطابق بحثك."
-            )}
+            caption={t("My property list", "Liste de mes biens", "قائمة عقاراتي", "Lista de mis inmuebles")}
+            emptyMessage={t("No property matches your search.", "Aucun bien ne correspond à votre recherche.", "لا يوجد عقار يطابق بحثك.", "Ningún inmueble coincide con tu búsqueda.")}
           />
         </>
       )}
@@ -462,29 +430,26 @@ export default function MyPropertiesPage() {
         onClose={() => {
           if (!submitting) setModalOpen(false);
         }}
-        title={editing ? t("Modifier le bien", "تعديل العقار") : t("Ajouter un bien", "إضافة عقار")}
+        title={editing ? t("Edit property", "Modifier le bien", "تعديل العقار", "Editar inmueble") : t("Add a property", "Ajouter un bien", "إضافة عقار", "Añadir un inmueble")}
         description={
           editing
-            ? t("Mettez à jour les informations de l'annonce.", "حدّث معلومات الإعلان.")
-            : t(
-                "Les champs marqués d'un astérisque sont obligatoires.",
-                "الحقول المعلّمة بنجمة إلزامية."
-              )
+            ? t("Update the listing information.", "Mettez à jour les informations de l'annonce.", "حدّث معلومات الإعلان.", "Actualiza la información del anuncio.")
+            : t("Fields marked with an asterisk are required.", "Les champs marqués d'un astérisque sont obligatoires.", "الحقول المعلّمة بنجمة إلزامية.", "Los campos marcados con asterisco son obligatorios.")
         }
         size="lg"
         initialFocusSelector="input[name='title']"
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <Input
-            label={t("Titre de l'annonce", "عنوان الإعلان")}
-            placeholder={t("Appartement lumineux à Gauthier", "شقة مشرقة في غوتييه")}
+            label={t("Listing title", "Titre de l'annonce", "عنوان الإعلان", "Título del anuncio")}
+            placeholder={t("Bright apartment in Gauthier", "Appartement lumineux à Gauthier", "شقة مشرقة في غوتييه", "Apartamento luminoso en Gauthier")}
             error={errors.title ? errorMap.title : undefined}
             required
             {...register("title")}
           />
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
-              label={t("Ville", "المدينة")}
+              label={t("City", "Ville", "المدينة", "Ciudad")}
               list={cityListId}
               placeholder="Casablanca"
               autoComplete="off"
@@ -493,7 +458,7 @@ export default function MyPropertiesPage() {
               {...register("city")}
             />
             <Select
-              label={t("Type de bien", "نوع العقار")}
+              label={t("Property type", "Type de bien", "نوع العقار", "Tipo de inmueble")}
               options={PROPERTY_TYPES_STORED.map((value) => ({
                 value,
                 label: propertyTypeLabel(value, t)
@@ -505,17 +470,17 @@ export default function MyPropertiesPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <Select
-              label={t("Statut", "الحالة")}
+              label={t("Status", "Statut", "الحالة", "Estado")}
               options={(["FOR_SALE", "FOR_RENT", "SOLD", "RENTED"] as const).map((value) => ({
                 value,
                 label: propertyStatusLabel(value, t)
               }))}
-              error={errors.status ? t("Statut invalide.", "حالة غير صالحة.") : undefined}
+              error={errors.status ? t("Invalid status.", "Statut invalide.", "حالة غير صالحة.", "Estado no válido.") : undefined}
               required
               {...register("status")}
             />
             <Input
-              label={t("Prix (MAD)", "السعر (MAD)")}
+              label={t("Price (MAD)", "Prix (MAD)", "السعر (MAD)", "Precio (MAD)")}
               type="number"
               dir="ltr"
               inputMode="numeric"
@@ -528,7 +493,7 @@ export default function MyPropertiesPage() {
           </div>
           <div className="grid grid-cols-3 gap-3 sm:gap-4">
             <Input
-              label={t("Chambres", "الغرف")}
+              label={t("Bedrooms", "Chambres", "الغرف", "Dormitorios")}
               type="number"
               dir="ltr"
               inputMode="numeric"
@@ -539,7 +504,7 @@ export default function MyPropertiesPage() {
               {...register("bedrooms", { valueAsNumber: true })}
             />
             <Input
-              label={t("Salles de bain", "الحمامات")}
+              label={t("Bathrooms", "Salles de bain", "الحمامات", "Baños")}
               type="number"
               dir="ltr"
               inputMode="numeric"
@@ -550,7 +515,7 @@ export default function MyPropertiesPage() {
               {...register("bathrooms", { valueAsNumber: true })}
             />
             <Input
-              label={t("Surface (m²)", "المساحة (م²)")}
+              label={t("Surface area (m²)", "Surface (m²)", "المساحة (م²)", "Superficie (m²)")}
               type="number"
               dir="ltr"
               inputMode="numeric"
@@ -562,24 +527,18 @@ export default function MyPropertiesPage() {
             />
           </div>
           <Textarea
-            label={t("Description", "الوصف")}
+            label={t("Description", "Description", "الوصف", "Descripción")}
             rows={4}
-            placeholder={t(
-              "Décrivez le bien, son emplacement et ses atouts…",
-              "صف العقار وموقعه ومزاياه…"
-            )}
+            placeholder={t("Describe the property, its location and its highlights…", "Décrivez le bien, son emplacement et ses atouts…", "صف العقار وموقعه ومزاياه…", "Describe el inmueble, su ubicación y sus ventajas…")}
             error={errors.description ? errorMap.description : undefined}
             required
             {...register("description")}
           />
           <Textarea
-            label={t("Images (URL séparées par des virgules)", "الصور (روابط مفصولة بفواصل)")}
+            label={t("Images (comma-separated URLs)", "Images (URL séparées par des virgules)", "الصور (روابط مفصولة بفواصل)", "Imágenes (URL separadas por comas)")}
             rows={2}
             placeholder="/properties/property1.jpg, https://images.unsplash.com/…"
-            helper={t(
-              "Chemins locaux (/…) ou URLs https://images.unsplash.com. La première image sert de couverture.",
-              "مسارات محلية (/…) أو روابط https://images.unsplash.com. الصورة الأولى هي الغلاف."
-            )}
+            helper={t("Local paths (/…) or https://images.unsplash.com URLs. The first image is the cover.", "Chemins locaux (/…) ou URLs https://images.unsplash.com. La première image sert de couverture.", "مسارات محلية (/…) أو روابط https://images.unsplash.com. الصورة الأولى هي الغلاف.", "Rutas locales (/…) o URLs https://images.unsplash.com. La primera imagen es la portada.")}
             error={errors.images ? errorMap.images : undefined}
             required
             {...register("images")}
@@ -594,12 +553,12 @@ export default function MyPropertiesPage() {
               onClick={() => setModalOpen(false)}
               disabled={submitting}
             >
-              {t("Annuler", "إلغاء")}
+              {t("Cancel", "Annuler", "إلغاء", "Cancelar")}
             </Button>
             <Button type="submit" loading={submitting} className="sm:min-w-40">
               {editing
-                ? t("Enregistrer les modifications", "حفظ التعديلات")
-                : t("Créer le bien", "إنشاء العقار")}
+                ? t("Save changes", "Enregistrer les modifications", "حفظ التعديلات", "Guardar cambios")
+                : t("Create property", "Créer le bien", "إنشاء العقار", "Crear inmueble")}
             </Button>
           </div>
         </form>
@@ -607,17 +566,19 @@ export default function MyPropertiesPage() {
 
       <ConfirmDialog
         open={Boolean(pendingDelete)}
-        title={t("Supprimer ce bien ?", "حذف هذا العقار؟")}
+        title={t("Delete this property?", "Supprimer ce bien ?", "حذف هذا العقار؟", "¿Eliminar este inmueble?")}
         description={
           pendingDelete
             ? t(
+                `“${pendingDelete.title}” will be permanently removed from the platform, along with its favorites and linked appointments.`,
                 `« ${pendingDelete.title} » sera définitivement retiré de la plateforme, avec ses favoris et rendez-vous associés.`,
-                `سيتم حذف « ${pendingDelete.title} » نهائيًا من المنصة، مع مفضلته ومواعيده المرتبطة.`
+                `سيتم حذف « ${pendingDelete.title} » نهائيًا من المنصة، مع مفضلته ومواعيده المرتبطة.`,
+                `«${pendingDelete.title}» se eliminará definitivamente de la plataforma, junto con sus favoritos y citas asociadas.`
               )
             : ""
         }
-        confirmLabel={t("Supprimer", "حذف")}
-        cancelLabel={t("Annuler", "إلغاء")}
+        confirmLabel={t("Delete", "Supprimer", "حذف", "Eliminar")}
+        cancelLabel={t("Cancel", "Annuler", "إلغاء", "Cancelar")}
         destructive
         loading={deleting}
         onCancel={() => {

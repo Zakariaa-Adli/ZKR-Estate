@@ -38,19 +38,19 @@ export function HeroSearch() {
   return (
     <form
       role="search"
-      aria-label={t("Rechercher un bien", "البحث عن عقار")}
+      aria-label={t("Search for a property", "Rechercher un bien", "البحث عن عقار", "Buscar un inmueble")}
       onSubmit={submit}
       className="surface-panel p-4 shadow-sm sm:p-5"
     >
       <div
         role="group"
-        aria-label={t("Transaction", "نوع المعاملة")}
+        aria-label={t("Transaction", "Transaction", "نوع المعاملة", "Tipo de operación")}
         className="inline-flex rounded-sm border border-line bg-subtle p-0.5"
       >
         {(
           [
-            { value: "FOR_SALE", label: t("Acheter", "شراء") },
-            { value: "FOR_RENT", label: t("Louer", "كراء") }
+            { value: "FOR_SALE", label: t("Buy", "Acheter", "شراء", "Comprar") },
+            { value: "FOR_RENT", label: t("Rent", "Louer", "كراء", "Alquilar") }
           ] as const
         ).map((option) => {
           const selected = status === option.value;
@@ -74,8 +74,8 @@ export function HeroSearch() {
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_auto] lg:items-end">
         <Input
-          label={t("Ville", "المدينة")}
-          placeholder={t("Casablanca, Rabat…", "الدار البيضاء، الرباط…")}
+          label={t("City", "Ville", "المدينة", "Ciudad")}
+          placeholder={t("Casablanca, Rabat…", "Casablanca, Rabat…", "الدار البيضاء، الرباط…", "Casablanca, Rabat…")}
           list={listId}
           value={city}
           onChange={(event) => setCity(event.target.value)}
@@ -88,11 +88,11 @@ export function HeroSearch() {
         </datalist>
 
         <Select
-          label={t("Type de bien", "نوع العقار")}
+          label={t("Property type", "Type de bien", "نوع العقار", "Tipo de inmueble")}
           value={type}
           onChange={(event) => setType(event.target.value)}
           options={[
-            { value: "", label: t("Tous les types", "كل الأنواع") },
+            { value: "", label: t("All types", "Tous les types", "كل الأنواع", "Todos los tipos") },
             ...PROPERTY_TYPES_STORED.map((value) => ({
               value,
               label: propertyTypeLabel(value, t)
@@ -101,11 +101,11 @@ export function HeroSearch() {
         />
 
         <Select
-          label={t("Chambres", "الغرف")}
+          label={t("Bedrooms", "Chambres", "الغرف", "Dormitorios")}
           value={bedrooms}
           onChange={(event) => setBedrooms(event.target.value)}
           options={[
-            { value: "", label: t("Indifférent", "الكل") },
+            { value: "", label: t("Any", "Indifférent", "الكل", "Indiferente") },
             { value: "1", label: "1+" },
             { value: "2", label: "2+" },
             { value: "3", label: "3+" },
@@ -115,7 +115,7 @@ export function HeroSearch() {
         />
 
         <Input
-          label={t("Budget max (MAD)", "الميزانية القصوى (MAD)")}
+          label={t("Max budget (MAD)", "Budget max (MAD)", "الميزانية القصوى (MAD)", "Presupuesto máx. (MAD)")}
           type="number"
           dir="ltr"
           inputMode="numeric"
@@ -128,7 +128,7 @@ export function HeroSearch() {
 
         <Button type="submit" size="lg" className="w-full lg:w-auto">
           <Search className="h-4 w-4" aria-hidden="true" />
-          {t("Rechercher", "بحث")}
+          {t("Search", "Rechercher", "بحث", "Buscar")}
         </Button>
       </div>
     </form>

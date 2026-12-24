@@ -110,7 +110,7 @@ export function AgentCard({
     const content = message.trim();
     if (!content) {
       setMessageError(
-        t("Écrivez un message avant l'envoi.", "اكتب رسالة قبل الإرسال.")
+        t("Write a message before sending.", "Écrivez un message avant l'envoi.", "اكتب رسالة قبل الإرسال.", "Escribe un mensaje antes de enviar.")
       );
       return;
     }
@@ -129,26 +129,17 @@ export function AgentCard({
       if (!res.ok) {
         setMessageError(
           res.status === 429
-            ? t(
-                "Trop de messages envoyés. Patientez un instant avant de réessayer.",
-                "أرسلت رسائل كثيرة. انتظر قليلًا قبل المحاولة مرة أخرى."
-              )
-            : t(
-                "Le message n'a pas pu être envoyé. Réessayez.",
-                "تعذّر إرسال الرسالة. حاول مرة أخرى."
-              )
+            ? t("Too many messages sent. Wait a moment before trying again.", "Trop de messages envoyés. Patientez un instant avant de réessayer.", "أرسلت رسائل كثيرة. انتظر قليلًا قبل المحاولة مرة أخرى.", "Demasiados mensajes enviados. Espera un momento antes de intentarlo de nuevo.")
+            : t("The message could not be sent. Try again.", "Le message n'a pas pu être envoyé. Réessayez.", "تعذّر إرسال الرسالة. حاول مرة أخرى.", "No se pudo enviar el mensaje. Inténtalo de nuevo.")
         );
         return;
       }
       setContactOpen(false);
       setMessage("");
-      showToast(t("Message envoyé", "تم إرسال الرسالة"), "success");
+      showToast(t("Message sent", "Message envoyé", "تم إرسال الرسالة", "Mensaje enviado"), "success");
     } catch {
       setMessageError(
-        t(
-          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
-          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
-        )
+        t("Connection problem. Check your network and try again.", "Problème de connexion. Vérifiez votre réseau puis réessayez.", "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى.", "Problema de conexión. Comprueba tu red e inténtalo de nuevo.")
       );
     } finally {
       setMessageSending(false);
@@ -160,16 +151,13 @@ export function AgentCard({
     if (appointmentSending) return;
     if (!date || Number.isNaN(new Date(date).getTime())) {
       setAppointmentError(
-        t("Choisissez une date et une heure pour la visite.", "اختر تاريخًا ووقتًا للزيارة.")
+        t("Choose a date and time for the viewing.", "Choisissez une date et une heure pour la visite.", "اختر تاريخًا ووقتًا للزيارة.", "Elige una fecha y una hora para la visita.")
       );
       return;
     }
     if (new Date(date).getTime() <= Date.now()) {
       setAppointmentError(
-        t(
-          "Choisissez une date et une heure à venir.",
-          "اختر تاريخًا ووقتًا في المستقبل."
-        )
+        t("Choose a future date and time.", "Choisissez une date et une heure à venir.", "اختر تاريخًا ووقتًا في المستقبل.", "Elige una fecha y una hora futuras.")
       );
       return;
     }
@@ -192,14 +180,8 @@ export function AgentCard({
       if (!res.ok) {
         setAppointmentError(
           res.status === 429
-            ? t(
-                "Trop de demandes de visite. Patientez un instant avant de réessayer.",
-                "طلبات زيارة كثيرة. انتظر قليلًا قبل المحاولة مرة أخرى."
-              )
-            : t(
-                "La demande de visite n'a pas pu être envoyée. Réessayez.",
-                "تعذّر إرسال طلب الزيارة. حاول مرة أخرى."
-              )
+            ? t("Too many viewing requests. Wait a moment before trying again.", "Trop de demandes de visite. Patientez un instant avant de réessayer.", "طلبات زيارة كثيرة. انتظر قليلًا قبل المحاولة مرة أخرى.", "Demasiadas solicitudes de visita. Espera un momento antes de intentarlo de nuevo.")
+            : t("The viewing request could not be sent. Try again.", "La demande de visite n'a pas pu être envoyée. Réessayez.", "تعذّر إرسال طلب الزيارة. حاول مرة أخرى.", "No se pudo enviar la solicitud de visita. Inténtalo de nuevo.")
         );
         return;
       }
@@ -211,10 +193,7 @@ export function AgentCard({
       setNotes("");
     } catch {
       setAppointmentError(
-        t(
-          "Problème de connexion. Vérifiez votre réseau puis réessayez.",
-          "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى."
-        )
+        t("Connection problem. Check your network and try again.", "Problème de connexion. Vérifiez votre réseau puis réessayez.", "مشكلة في الاتصال. تحقق من الشبكة ثم حاول مرة أخرى.", "Problema de conexión. Comprueba tu red e inténtalo de nuevo.")
       );
     } finally {
       setAppointmentSending(false);
@@ -222,8 +201,8 @@ export function AgentCard({
   };
 
   const favoriteLabel = favorited
-    ? t("Retirer des favoris", "إزالة من المفضلة")
-    : t("Ajouter aux favoris", "إضافة إلى المفضلة");
+    ? t("Remove from favorites", "Retirer des favoris", "إزالة من المفضلة", "Quitar de favoritos")
+    : t("Add to favorites", "Ajouter aux favoris", "إضافة إلى المفضلة", "Añadir a favoritos");
 
   return (
     <>
@@ -233,7 +212,7 @@ export function AgentCard({
           className="overflow-hidden rounded-md border border-line bg-surface"
         >
           <div className="bg-ink-atl px-5 py-5 text-on-ink">
-            <p className="text-xs font-semibold text-on-ink-muted">{t("Prix", "السعر")}</p>
+            <p className="text-xs font-semibold text-on-ink-muted">{t("Price", "Prix", "السعر", "Precio")}</p>
             <p className="tabular mt-1.5 font-display text-[2rem] font-semibold leading-none tracking-[-0.01em] text-on-ink">
               <bdi dir="ltr">{formatPrice(price, status, locale)}</bdi>
             </p>
@@ -243,7 +222,7 @@ export function AgentCard({
           </div>
           <div className="p-5">
           <p className="text-[13px] font-semibold text-muted">
-            {t("Annonce publiée par", "أُعلن عنه بواسطة")}
+            {t("Listing published by", "Annonce publiée par", "أُعلن عنه بواسطة", "Anuncio publicado por")}
           </p>
           <div className="mt-3 flex items-center gap-3">
             <Avatar name={agent.name} src={agent.avatar} size={56} />
@@ -251,7 +230,7 @@ export function AgentCard({
               <h2 id="agent-card-name" className="truncate text-base font-semibold text-fg">
                 {agent.name}
               </h2>
-              <p className="text-xs text-muted">{t("Contact via ZKR Estate", "التواصل عبر ZKR Estate")}</p>
+              <p className="text-xs text-muted">{t("Contact via ZKR Estate", "Contact via ZKR Estate", "التواصل عبر ZKR Estate", "Contacto a través de ZKR Estate")}</p>
             </div>
           </div>
 
@@ -277,11 +256,11 @@ export function AgentCard({
           <div className="mt-5 space-y-2">
             <Button type="button" className="w-full" onClick={openAppointment}>
               <Calendar className="h-4 w-4" aria-hidden="true" />
-              {t("Demander une visite", "طلب زيارة")}
+              {t("Request a viewing", "Demander une visite", "طلب زيارة", "Solicitar una visita")}
             </Button>
             <Button type="button" variant="outline" className="w-full" onClick={openContact}>
               <MessageSquare className="h-4 w-4" aria-hidden="true" />
-              {t("Contacter", "مراسلة")}
+              {t("Message", "Contacter", "مراسلة", "Contactar")}
             </Button>
             <button
               type="button"
@@ -332,7 +311,7 @@ export function AgentCard({
         </button>
         <Button type="button" className="w-full shrink-0 sm:w-auto" onClick={openAppointment}>
           <Calendar className="h-4 w-4" aria-hidden="true" />
-          {t("Demander une visite", "طلب زيارة")}
+          {t("Request a viewing", "Demander une visite", "طلب زيارة", "Solicitar una visita")}
         </Button>
       </div>
 
@@ -341,18 +320,15 @@ export function AgentCard({
         onClose={() => {
           if (!messageSending) setContactOpen(false);
         }}
-        title={t("Contacter l'agent", "مراسلة الوكيل")}
+        title={t("Contact the agent", "Contacter l'agent", "مراسلة الوكيل", "Contactar con el agente")}
         description={propertyTitle}
         size="md"
         initialFocusSelector="textarea"
       >
         <form onSubmit={sendMessage} className="space-y-4" noValidate>
           <Textarea
-            label={t("Votre message", "رسالتك")}
-            placeholder={t(
-              "Bonjour, je souhaite avoir plus d'informations sur ce bien…",
-              "مرحبًا، أرغب في الحصول على مزيد من المعلومات حول هذا العقار…"
-            )}
+            label={t("Your message", "Votre message", "رسالتك", "Tu mensaje")}
+            placeholder={t("Hello, I would like more information about this property…", "Bonjour, je souhaite avoir plus d'informations sur ce bien…", "مرحبًا، أرغب في الحصول على مزيد من المعلومات حول هذا العقار…", "Hola, me gustaría recibir más información sobre este inmueble…")}
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             maxLength={2000}
@@ -369,10 +345,10 @@ export function AgentCard({
               onClick={() => setContactOpen(false)}
               disabled={messageSending}
             >
-              {t("Annuler", "إلغاء")}
+              {t("Cancel", "Annuler", "إلغاء", "Cancelar")}
             </Button>
             <Button type="submit" loading={messageSending}>
-              {messageSending ? t("Envoi…", "إرسال…") : t("Envoyer le message", "إرسال الرسالة")}
+              {messageSending ? t("Sending…", "Envoi…", "إرسال…", "Enviando…") : t("Send message", "Envoyer le message", "إرسال الرسالة", "Enviar mensaje")}
             </Button>
           </div>
         </form>
@@ -386,7 +362,7 @@ export function AgentCard({
             setAppointmentSuccess(null);
           }
         }}
-        title={t("Demander une visite", "طلب زيارة")}
+        title={t("Request a viewing", "Demander une visite", "طلب زيارة", "Solicitar una visita")}
         description={propertyTitle}
         size="md"
         initialFocusSelector={appointmentSuccess ? '[data-success-close="true"]' : "#appointment-date"}
@@ -398,22 +374,19 @@ export function AgentCard({
                 <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
               </span>
               <h3 className="text-lg font-semibold text-fg">
-                {t("Demande de visite envoyée", "تم إرسال طلب الزيارة")}
+                {t("Viewing request sent", "Demande de visite envoyée", "تم إرسال طلب الزيارة", "Solicitud de visita enviada")}
               </h3>
               <p className="mt-1 text-sm text-muted">
-                {t(
-                  "L'agent recevra votre demande et pourra la confirmer depuis son espace.",
-                  "سيستلم الوكيل طلبك ويمكنه تأكيده من مساحته."
-                )}
+                {t("The agent will receive your request and can confirm it from their workspace.", "L'agent recevra votre demande et pourra la confirmer depuis son espace.", "سيستلم الوكيل طلبك ويمكنه تأكيده من مساحته.", "El agente recibirá tu solicitud y podrá confirmarla desde su espacio.")}
               </p>
             </div>
             <dl className="space-y-2 rounded-md border border-line bg-subtle p-4 text-sm">
               <div className="flex flex-wrap justify-between gap-2">
-                <dt className="text-muted">{t("Bien", "العقار")}</dt>
+                <dt className="text-muted">{t("Property", "Bien", "العقار", "Inmueble")}</dt>
                 <dd className="font-semibold text-fg">{appointmentSuccess.title}</dd>
               </div>
               <div className="flex flex-wrap justify-between gap-2">
-                <dt className="text-muted">{t("Date demandée", "التاريخ المطلوب")}</dt>
+                <dt className="text-muted">{t("Requested date", "Date demandée", "التاريخ المطلوب", "Fecha solicitada")}</dt>
                 <dd className="font-semibold text-fg">{appointmentSuccess.dateLabel}</dd>
               </div>
             </dl>
@@ -427,10 +400,10 @@ export function AgentCard({
                   setAppointmentSuccess(null);
                 }}
               >
-                {t("Fermer", "إغلاق")}
+                {t("Close", "Fermer", "إغلاق", "Cerrar")}
               </Button>
               <ButtonLink href="/dashboard/appointments" onClick={() => setAppointmentOpen(false)}>
-                {t("Voir mes rendez-vous", "عرض مواعيدي")}
+                {t("View my appointments", "Voir mes rendez-vous", "عرض مواعيدي", "Ver mis citas")}
               </ButtonLink>
             </div>
           </div>
@@ -438,20 +411,17 @@ export function AgentCard({
           <form onSubmit={requestAppointment} className="space-y-4" noValidate>
             <Input
               id="appointment-date"
-              label={t("Date et heure de la visite", "تاريخ ووقت الزيارة")}
+              label={t("Viewing date and time", "Date et heure de la visite", "تاريخ ووقت الزيارة", "Fecha y hora de la visita")}
               type="datetime-local"
               value={date}
               min={minDateTime || undefined}
               onChange={(event) => setDate(event.target.value)}
-              helper={t("Heure de Casablanca. Choisissez un créneau à venir.", "بتوقيت الدار البيضاء. اختر موعدًا قادمًا.")}
+              helper={t("Casablanca time. Choose an upcoming slot.", "Heure de Casablanca. Choisissez un créneau à venir.", "بتوقيت الدار البيضاء. اختر موعدًا قادمًا.", "Hora de Casablanca. Elige un horario próximo.")}
               required
             />
             <Textarea
-              label={t("Notes (facultatif)", "ملاحظات (اختياري)")}
-              placeholder={t(
-                "Précisez vos disponibilités ou vos questions…",
-                "اذكر أوقات توفرك أو أسئلتك…"
-              )}
+              label={t("Notes (optional)", "Notes (facultatif)", "ملاحظات (اختياري)", "Notas (opcional)")}
+              placeholder={t("Specify your availability or your questions…", "Précisez vos disponibilités ou vos questions…", "اذكر أوقات توفرك أو أسئلتك…", "Indica tu disponibilidad o tus preguntas…")}
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
               maxLength={1000}
@@ -470,12 +440,12 @@ export function AgentCard({
                 onClick={() => setAppointmentOpen(false)}
                 disabled={appointmentSending}
               >
-                {t("Annuler", "إلغاء")}
+                {t("Cancel", "Annuler", "إلغاء", "Cancelar")}
               </Button>
               <Button type="submit" loading={appointmentSending}>
                 {appointmentSending
-                  ? t("Envoi…", "إرسال…")
-                  : t("Demander une visite", "طلب زيارة")}
+                  ? t("Sending…", "Envoi…", "إرسال…", "Enviando…")
+                  : t("Request a viewing", "Demander une visite", "طلب زيارة", "Solicitar una visita")}
               </Button>
             </div>
           </form>

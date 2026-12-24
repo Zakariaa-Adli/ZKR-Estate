@@ -114,21 +114,21 @@ export default async function AdminOverviewPage() {
       ...recentPropertyRows.map((p) => ({
         id: p.id,
         type: "property" as const,
-        title: t("Bien publié", "عقار منشور"),
+        title: t("Property published", "Bien publié", "عقار منشور", "Inmueble publicado"),
         description: p.title,
         timestamp: p.createdAt
       })),
       ...recentAppointmentRows.map((a) => ({
         id: a.id,
         type: "appointment" as const,
-        title: t("Demande de visite", "طلب زيارة"),
+        title: t("Viewing request", "Demande de visite", "طلب زيارة", "Solicitud de visita"),
         description: `${a.property.title} — ${formatDate(a.date, locale, true)}`,
         timestamp: a.createdAt
       })),
       ...recentUsers.map((u) => ({
         id: u.id,
         type: "user" as const,
-        title: t("Nouvel inscrit", "مستخدم جديد"),
+        title: t("New member", "Nouvel inscrit", "مستخدم جديد", "Nuevo usuario"),
         description: u.name,
         timestamp: u.createdAt
       })),
@@ -136,8 +136,10 @@ export default async function AdminOverviewPage() {
         id: m.id,
         type: "message" as const,
         title: t(
+          `Message from ${m.sender.name} to ${m.receiver.name}`,
           `Message de ${m.sender.name} à ${m.receiver.name}`,
-          `رسالة من ${m.sender.name} إلى ${m.receiver.name}`
+          `رسالة من ${m.sender.name} إلى ${m.receiver.name}`,
+          `Mensaje de ${m.sender.name} a ${m.receiver.name}`
         ),
         description: m.content.slice(0, 80),
         timestamp: m.createdAt
@@ -158,43 +160,37 @@ export default async function AdminOverviewPage() {
   return (
     <div className="space-y-6 md:space-y-8">
       <PageHeader
-        eyebrow={t("Administration", "الإدارة")}
-        title={t("Vue d'ensemble", "نظرة عامة")}
-        description={t(
-          "Chiffres réels et activité récente sur l'ensemble de la plateforme.",
-          "أرقام حقيقية والنشاط الأخير على كامل المنصة."
-        )}
+        eyebrow={t("Administration", "Administration", "الإدارة", "Administración")}
+        title={t("Overview", "Vue d'ensemble", "نظرة عامة", "Vista general")}
+        description={t("Real figures and recent activity across the whole platform.", "Chiffres réels et activité récente sur l'ensemble de la plateforme.", "أرقام حقيقية والنشاط الأخير على كامل المنصة.", "Cifras reales y actividad reciente en toda la plataforma.")}
       />
 
       {loadError ? (
         <Alert
           variant="error"
-          title={t("Impossible de charger les statistiques.", "تعذّر تحميل الإحصائيات.")}
+          title={t("Could not load statistics.", "Impossible de charger les statistiques.", "تعذّر تحميل الإحصائيات.", "No se pudieron cargar las estadísticas.")}
           action={
             <ButtonLink href="/admin" variant="secondary" size="sm">
-              {t("Réessayer", "إعادة المحاولة")}
+              {t("Try again", "Réessayer", "إعادة المحاولة", "Reintentar")}
             </ButtonLink>
           }
         >
-          {t(
-            "La base de données n'est pas disponible pour le moment.",
-            "قاعدة البيانات غير متاحة حاليًا."
-          )}
+          {t("The database is not available right now.", "La base de données n'est pas disponible pour le moment.", "قاعدة البيانات غير متاحة حاليًا.", "La base de datos no está disponible en este momento.")}
         </Alert>
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <StatCard label={t("Utilisateurs", "المستخدمون")} value={totals.users} icon={Users} />
-            <StatCard label={t("Biens", "العقارات")} value={totals.properties} icon={Building2} />
+            <StatCard label={t("Users", "Utilisateurs", "المستخدمون", "Usuarios")} value={totals.users} icon={Users} />
+            <StatCard label={t("Properties", "Biens", "العقارات", "Inmuebles")} value={totals.properties} icon={Building2} />
             <StatCard
-              label={t("Rendez-vous", "المواعيد")}
+              label={t("Appointments", "Rendez-vous", "المواعيد", "Citas")}
               value={totals.appointments}
               icon={CalendarDays}
             />
-            <StatCard label={t("Messages", "الرسائل")} value={totals.messages} icon={MessageSquare} />
-            <StatCard label={t("Agents", "الوكلاء")} value={totals.agents} icon={UserCog} />
+            <StatCard label={t("Messages", "Messages", "الرسائل", "Mensajes")} value={totals.messages} icon={MessageSquare} />
+            <StatCard label={t("Agents", "Agents", "الوكلاء", "Agentes")} value={totals.agents} icon={UserCog} />
             <StatCard
-              label={t("Administrateurs", "المسؤولون")}
+              label={t("Administrators", "Administrateurs", "المسؤولون", "Administradores")}
               value={totals.admins}
               icon={ShieldCheck}
             />
@@ -202,30 +198,21 @@ export default async function AdminOverviewPage() {
 
           <ChartsGrid
             primary={{
-              title: t("Biens publiés", "العقارات المنشورة"),
-              description: t(
-                "Nouvelles annonces sur les 30 derniers jours.",
-                "الإعلانات الجديدة خلال آخر 30 يومًا."
-              ),
+              title: t("Published properties", "Biens publiés", "العقارات المنشورة", "Inmuebles publicados"),
+              description: t("New listings in the last 30 days.", "Nouvelles annonces sur les 30 derniers jours.", "الإعلانات الجديدة خلال آخر 30 يومًا.", "Nuevos anuncios en los últimos 30 días."),
               data: propertySeries
             }}
             secondary={{
-              title: t("Demandes de visite", "طلبات الزيارة"),
-              description: t(
-                "Demandes créées sur les 30 derniers jours.",
-                "الطلبات المنشأة خلال آخر 30 يومًا."
-              ),
+              title: t("Viewing requests", "Demandes de visite", "طلبات الزيارة", "Solicitudes de visita"),
+              description: t("Requests created in the last 30 days.", "Demandes créées sur les 30 derniers jours.", "الطلبات المنشأة خلال آخر 30 يومًا.", "Solicitudes creadas en los últimos 30 días."),
               data: appointmentSeries
             }}
           />
 
           <ActivityFeed
             activities={activities}
-            emptyTitle={t("Aucune activité récente", "لا يوجد نشاط حديث")}
-            emptyDescription={t(
-              "Les nouvelles annonces, inscriptions et demandes apparaîtront ici.",
-              "ستظهر هنا الإعلانات والتسجيلات والطلبات الجديدة."
-            )}
+            emptyTitle={t("No recent activity", "Aucune activité récente", "لا يوجد نشاط حديث", "Sin actividad reciente")}
+            emptyDescription={t("New listings, sign-ups and requests will appear here.", "Les nouvelles annonces, inscriptions et demandes apparaîtront ici.", "ستظهر هنا الإعلانات والتسجيلات والطلبات الجديدة.", "Los nuevos anuncios, registros y solicitudes aparecerán aquí.")}
           />
         </>
       )}

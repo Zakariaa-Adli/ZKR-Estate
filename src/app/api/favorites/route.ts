@@ -3,6 +3,11 @@ import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { favoriteSchema } from "@/lib/validations";
 import { publicAgentSelect } from "@/lib/selects";
+import {
+  buildRateLimitKey,
+  checkRateLimit,
+  RATE_LIMITS
+} from "@/lib/rate-limit";
 
 export async function GET() {
   try {
@@ -36,6 +41,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const userId = (session.user as any).id;
+    const favoriteLimit = await checkRateLimit(
+      buildRateLimitKey("favorite:user", userId as string),
+      RATE_LIMITS.favoriteUser
+    );
+    if (!favoriteLimit.allowed) {
+      return NextResponse.json(
+        { error: "Too many favorite updates. Please try again later." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(favoriteLimit.retryAfterSeconds) }
+        }
+      );
+    }
     const body = await request.json();
     const parsed = favoriteSchema.safeParse(body);
     if (!parsed.success) {
