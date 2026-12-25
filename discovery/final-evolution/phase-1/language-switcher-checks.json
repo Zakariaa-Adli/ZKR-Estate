@@ -1,0 +1,95 @@
+{
+  "total": 44,
+  "failed": 0,
+  "failedChecks": [],
+  "passed": [
+    "desktop trigger label mentions English (EN)",
+    "desktop trigger closed initially",
+    "desktop trigger compact width <= 110",
+    "menu lists 4 languages together",
+    "native names shown",
+    "active language English checked",
+    "only one checked",
+    "focus moves to active item",
+    "no overflow with menu open",
+    "menu inside viewport",
+    "Español sets html lang=es",
+    "Español keeps dir=ltr",
+    "Español updates title",
+    "Español trigger label updated",
+    "menu closes after selection",
+    "locale cookie persisted",
+    "locale persists after reload",
+    "locale persists across navigation",
+    "Arabic sets lang=ar dir=rtl",
+    "Arabic keeps no overflow",
+    "RTL menu inside viewport",
+    "no console errors on desktop flow",
+    "Escape closes menu and returns focus",
+    "ArrowDown opens menu and focuses first item",
+    "ArrowDown moves to next item",
+    "Enter selects focused language and returns focus",
+    "Tab closes menu",
+    "homepage 1440px no horizontal overflow",
+    "homepage 1024px no horizontal overflow",
+    "homepage 768px no horizontal overflow",
+    "homepage 480px no horizontal overflow",
+    "homepage 390px no horizontal overflow",
+    "homepage 320px no horizontal overflow",
+    "dark mode menu opens",
+    "390px: header language trigger hidden (drawer holds it)",
+    "390px drawer menu opens upward inside viewport",
+    "390px no overflow with drawer menu open",
+    "390px French selection works from drawer",
+    "390px no console errors",
+    "320px Arabic drawer menu inside viewport",
+    "320px Arabic no overflow",
+    "login page has language trigger",
+    "login 390px no overflow",
+    "login 320px no overflow"
+  ],
+  "viewports": [
+    {
+      "viewport": 1440,
+      "overflow": 0,
+      "headerOverflow": 0,
+      "triggerVisible": true,
+      "headerHeight": 73
+    },
+    {
+      "viewport": 1024,
+      "overflow": 0,
+      "headerOverflow": 0,
+      "triggerVisible": true,
+      "headerHeight": 73
+    },
+    {
+      "viewport": 768,
+      "overflow": 0,
+      "headerOverflow": 0,
+      "triggerVisible": true,
+      "headerHeight": 69
+    },
+    {
+      "viewport": 480,
+      "overflow": 0,
+      "headerOverflow": 0,
+      "triggerVisible": true,
+      "headerHeight": 65
+    },
+    {
+      "viewport": 390,
+      "overflow": 0,
+      "headerOverflow": 0,
+      "triggerVisible": false,
+      "headerHeight": 65
+    },
+    {
+      "viewport": 320,
+      "overflow": 0,
+      "headerOverflow": 0,
+      "triggerVisible": false,
+      "headerHeight": 65
+    }
+  ]
+}

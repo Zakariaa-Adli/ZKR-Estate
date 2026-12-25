@@ -426,7 +426,7 @@ export function Navbar({ user }: NavbarProps) {
             </div>
 
             <div className="mt-5 flex items-center justify-between gap-2 border-t border-line pt-4">
-              <LanguageSwitch />
+              <LanguageSwitch placement="top" align="start" />
               <ThemeToggle />
             </div>
           </div>
