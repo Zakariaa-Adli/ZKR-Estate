@@ -20,17 +20,25 @@ export const LOCALE_STORAGE_KEY = "zkr-locale";
 
 export const LOCALE_META: Record<
   Locale,
-  { label: string; short: string; intl: string; dir: "ltr" | "rtl" }
+  {
+    label: string;
+    short: string;
+    /** A letter from the language's own script, used as its visual identifier. */
+    glyph: string;
+    intl: string;
+    dir: "ltr" | "rtl";
+  }
 > = {
-  en: { label: "English", short: "EN", intl: "en-MA", dir: "ltr" },
-  fr: { label: "Français", short: "FR", intl: "fr-MA", dir: "ltr" },
+  en: { label: "English", short: "EN", glyph: "A", intl: "en-MA", dir: "ltr" },
+  fr: { label: "Français", short: "FR", glyph: "É", intl: "fr-MA", dir: "ltr" },
   ar: {
     label: "العربية",
     short: "AR",
+    glyph: "ع",
     intl: "ar-MA-u-nu-latn-ca-gregory",
     dir: "rtl"
   },
-  es: { label: "Español", short: "ES", intl: "es-ES", dir: "ltr" }
+  es: { label: "Español", short: "ES", glyph: "Ñ", intl: "es-ES", dir: "ltr" }
 };
 
 export function normalizeLocale(value?: string | null): Locale {
