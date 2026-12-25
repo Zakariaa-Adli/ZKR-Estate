@@ -37,7 +37,7 @@ export function Hero({ t, user }: HeroProps) {
         className="-z-10 absolute inset-0 bg-[linear-gradient(180deg,rgba(13,31,34,0.62)_0%,rgba(13,31,34,0.54)_45%,rgba(13,31,34,0.86)_100%)]"
       />
 
-      <div className="container-app pb-12 pt-14 sm:pb-14 sm:pt-16 md:pb-16 md:pt-20 lg:pb-20 lg:pt-24">
+      <div className="container-app pb-12 pt-12 sm:pb-14 sm:pt-14 md:pb-16 md:pt-16 lg:pb-20 lg:pt-20">
         <div className="mx-auto max-w-4xl text-center">
           <p className="flex items-center justify-center gap-2 text-[13px] font-semibold text-zellige-light sm:text-sm">
             <ZelligeStar className="text-zellige-light" />
@@ -60,7 +60,7 @@ export function Hero({ t, user }: HeroProps) {
             {t("Discover thousands of properties for sale and rent. Connect directly with verified agents and book viewings in minutes.", "Découvrez des milliers de biens à vendre ou à louer. Contactez directement des agents vérifiés et réservez vos visites en quelques minutes.", "اكتشف آلاف العقارات للبيع والكراء. تواصل مباشرة مع وكلاء موثوقين واحجز زياراتك في دقائق.", "Descubre miles de inmuebles en venta y alquiler. Contacta directamente con agentes verificados y reserva visitas en minutos.")}
           </p>
 
-          <div className="mx-auto mt-7 flex w-full max-w-xs flex-col items-stretch gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
+          <div className="mx-auto mt-6 flex w-full max-w-xs flex-col items-stretch gap-3 sm:mt-7 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
             <Link
               href="/properties"
               className={buttonStyles(
@@ -85,7 +85,11 @@ export function Hero({ t, user }: HeroProps) {
           </div>
         </div>
 
-        <div className="mx-auto mt-9 max-w-5xl text-start sm:mt-11 lg:mt-12">
+        <div className="mx-auto mt-8 max-w-5xl text-start sm:mt-10 lg:mt-11">
+          <p className="mb-2.5 flex items-center gap-2 text-[13px] font-semibold text-on-ink/90">
+            <ZelligeStar className="text-zellige-light" />
+            {t("Property search", "Recherche de biens", "البحث عن العقارات", "Búsqueda de inmuebles")}
+          </p>
           <HeroSearch />
         </div>
       </div>
