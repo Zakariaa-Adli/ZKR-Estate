@@ -1,0 +1,28 @@
+{
+  "total": 21,
+  "failed": 0,
+  "failedChecks": [],
+  "passed": [
+    "matrix: 4 locales x 5 viewports x 6 pages light mode = 120 checks (no overflow, correct lang/dir, h1 present)",
+    "dark matrix: 4 locales x 2 viewports x 6 pages = 48 checks",
+    "theme toggle switches to dark and persists reload",
+    "theme toggle returns to light",
+    "theme flow no console errors",
+    "desktop filter: city + type updates URL",
+    "desktop filter: results narrowed to 1 and chips shown",
+    "desktop filter: removing city chip widens results to 2 villas",
+    "results flow no console errors",
+    "390px: filter sheet opens",
+    "390px: filter sheet applies type=Villa and closes",
+    "390px filter flow no page errors",
+    "results page: language switch to French keeps filters and translates UI",
+    "property detail renders title, price, agent and image without overflow",
+    "login reaches user dashboard",
+    "dashboard light 1440 no overflow",
+    "dashboard language menu opens inside viewport",
+    "dashboard switches to Arabic RTL without overflow",
+    "dashboard flow no console errors",
+    "admin overview reachable and fits",
+    "curated screenshots captured: 16"
+  ]
+}
