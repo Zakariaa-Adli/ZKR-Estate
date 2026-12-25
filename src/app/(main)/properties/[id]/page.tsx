@@ -28,10 +28,10 @@ interface PageProps {
 
 async function getProperty(id: string): Promise<PropertyWithAgent | null> {
   try {
-    return (await prisma.property.findUnique({
+    return await prisma.property.findUnique({
       where: { id },
       include: { agent: { select: publicAgentSelect } }
-    })) as unknown as PropertyWithAgent | null;
+    });
   } catch (error) {
     console.error("Failed to load property details:", error);
     return null;

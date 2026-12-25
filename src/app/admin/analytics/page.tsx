@@ -18,7 +18,10 @@ function dailySeries(records: { createdAt: Date }[], days = 30) {
     const diff = Math.floor(
       (now - new Date(record.createdAt).getTime()) / (1000 * 60 * 60 * 24)
     );
-    if (diff >= 0 && diff < days) data[days - 1 - diff] += 1;
+    if (diff >= 0 && diff < days) {
+      const slot = days - 1 - diff;
+      data[slot] = (data[slot] ?? 0) + 1;
+    }
   });
   return data;
 }

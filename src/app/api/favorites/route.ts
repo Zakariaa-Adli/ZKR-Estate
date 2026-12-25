@@ -15,7 +15,7 @@ export async function GET() {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
 
     const favorites = await prisma.favorite.findMany({
       where: { userId },
@@ -40,9 +40,9 @@ export async function POST(request: Request) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    const userId = (session.user as any).id;
+    const userId = session.user.id;
     const favoriteLimit = await checkRateLimit(
-      buildRateLimitKey("favorite:user", userId as string),
+      buildRateLimitKey("favorite:user", userId),
       RATE_LIMITS.favoriteUser
     );
     if (!favoriteLimit.allowed) {
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
     const parsed = favoriteSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0].message },
+        { error: parsed.error.issues[0]?.message ?? "Invalid request data" },
         { status: 400 }
       );
     }

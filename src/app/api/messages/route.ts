@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { messageSchema } from "@/lib/validations";
@@ -14,12 +15,12 @@ export async function GET(request: Request) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    const userId = (session.user as any).id;
-    const userRole = (session.user as any).role;
+    const userId = session.user.id;
+    const userRole = session.user.role;
     const { searchParams } = new URL(request.url);
     const scope = searchParams.get("scope");
 
-    const where =
+    const where: Prisma.MessageWhereInput =
       scope === "all" && userRole === "ADMIN"
         ? {}
         : { OR: [{ senderId: userId }, { receiverId: userId }] };
@@ -46,7 +47,7 @@ export async function POST(request: Request) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    const userId = (session.user as any).id as string;
+    const userId = session.user.id;
     const limit = await checkRateLimit(
       buildRateLimitKey("message:user", userId),
       RATE_LIMITS.messageUser
@@ -65,7 +66,7 @@ export async function POST(request: Request) {
     const parsed = messageSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0].message },
+        { error: parsed.error.issues[0]?.message ?? "Invalid request data" },
         { status: 400 }
       );
     }

@@ -49,7 +49,8 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [lightboxOpen, goNext, goPrev]);
 
-  if (total === 0) {
+  const fallbackImage = validImages[0];
+  if (total === 0 || !fallbackImage) {
     return (
       <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-md border border-line bg-subtle text-muted sm:aspect-[16/10]">
         <Building2 className="h-8 w-8" aria-hidden="true" />
@@ -59,6 +60,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
   }
 
   const current = Math.min(index, total - 1);
+  const activeImage = validImages[current] ?? fallbackImage;
   const altBase = `${title} — ${t("photo", "photo", "صورة", "foto")} ${current + 1} ${t("of", "sur", "من", "de")} ${total}`;
 
   const onTouchStart = (event: React.TouchEvent) => {
@@ -94,7 +96,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
           className="absolute inset-0 block h-full w-full cursor-zoom-in"
         >
           <Image
-            src={validImages[current]}
+            src={activeImage}
             alt={altBase}
             fill
             priority={current === 0}
@@ -208,7 +210,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
 
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4 sm:px-16">
             <Image
-              src={validImages[current]}
+              src={activeImage}
               alt={altBase}
               width={1600}
               height={1000}

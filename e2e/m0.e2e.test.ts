@@ -57,7 +57,7 @@ class HttpClient {
 
     for (const raw of setCookies) {
       const parts = raw.split(";");
-      const pair = parts[0];
+      const pair = parts[0] ?? "";
       const eq = pair.indexOf("=");
       if (eq < 0) continue;
       const name = pair.slice(0, eq).trim();

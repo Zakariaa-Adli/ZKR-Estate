@@ -13,8 +13,8 @@ export async function GET(
     const session = await auth();
     const actor = session
       ? {
-          id: (session.user as any).id as string,
-          role: (session.user as any).role as string
+          id: session.user.id,
+          role: session.user.role
         }
       : null;
     if (!actor || (actor.id !== id && actor.role !== "ADMIN")) {
@@ -42,7 +42,7 @@ export async function PATCH(
   try {
     const { id } = await params;
     const session = await auth();
-    if (!session || (session.user as any).id !== id) {
+    if (!session || session.user.id !== id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -50,7 +50,7 @@ export async function PATCH(
     const parsed = profileSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0].message },
+        { error: parsed.error.issues[0]?.message ?? "Invalid request data" },
         { status: 400 }
       );
     }

@@ -108,11 +108,11 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
   const favoriteIds = new Set<string>();
 
   try {
-    properties = (await prisma.property.findMany({
+    properties = await prisma.property.findMany({
       where,
       include: { agent: { select: publicAgentSelect } },
       orderBy: { createdAt: "desc" }
-    })) as unknown as PropertyWithAgent[];
+    });
 
     if (user && properties.length > 0) {
       const favorites = await prisma.favorite.findMany({

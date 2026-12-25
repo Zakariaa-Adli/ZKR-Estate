@@ -21,10 +21,7 @@ export async function PATCH(
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 
-    const actor = {
-      id: (session.user as any).id as string,
-      role: (session.user as any).role as string
-    };
+    const actor = { id: session.user.id, role: session.user.role };
     if (!canManageProperty(actor, property)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
@@ -33,7 +30,7 @@ export async function PATCH(
     const parsed = propertySchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0].message },
+        { error: parsed.error.issues[0]?.message ?? "Invalid request data" },
         { status: 400 }
       );
     }
@@ -67,10 +64,7 @@ export async function DELETE(
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 
-    const actor = {
-      id: (session.user as any).id as string,
-      role: (session.user as any).role as string
-    };
+    const actor = { id: session.user.id, role: session.user.role };
     if (!canManageProperty(actor, property)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }

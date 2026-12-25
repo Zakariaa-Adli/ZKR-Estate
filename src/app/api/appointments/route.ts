@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { appointmentSchema, appointmentUpdateSchema } from "@/lib/validations";
@@ -15,10 +16,10 @@ export async function GET() {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    const userId = (session.user as any).id;
-    const userRole = (session.user as any).role;
+    const userId = session.user.id;
+    const userRole = session.user.role;
 
-    let where: any;
+    let where: Prisma.AppointmentWhereInput;
     if (userRole === "ADMIN") {
       where = {};
     } else if (userRole === "AGENT") {
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    const userId = (session.user as any).id as string;
+    const userId = session.user.id;
     const limit = await checkRateLimit(
       buildRateLimitKey("appointment:user", userId),
       RATE_LIMITS.appointmentUser
@@ -76,7 +77,7 @@ export async function POST(request: Request) {
     const parsed = appointmentSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0].message },
+        { error: parsed.error.issues[0]?.message ?? "Invalid request data" },
         { status: 400 }
       );
     }
@@ -116,7 +117,7 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const updateLimit = await checkRateLimit(
-      buildRateLimitKey("appointment-update:user", (session.user as any).id as string),
+      buildRateLimitKey("appointment-update:user", session.user.id),
       RATE_LIMITS.appointmentUpdateUser
     );
     if (!updateLimit.allowed) {
@@ -132,7 +133,7 @@ export async function PATCH(request: Request) {
     const parsed = appointmentUpdateSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0].message },
+        { error: parsed.error.issues[0]?.message ?? "Invalid request data" },
         { status: 400 }
       );
     }
@@ -150,10 +151,7 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 
-    const actor = {
-      id: (session.user as any).id as string,
-      role: (session.user as any).role as string
-    };
+    const actor = { id: session.user.id, role: session.user.role };
     if (!canUpdateAppointmentStatus(actor, appointment, status)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }

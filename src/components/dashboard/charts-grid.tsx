@@ -55,7 +55,12 @@ function LineChart({ data }: { data: number[] }) {
   const line = points
     .map((point, index) => `${index === 0 ? "M" : "L"} ${point.x.toFixed(1)},${point.y.toFixed(1)}`)
     .join(" ");
-  const area = `${line} L ${points[points.length - 1].x},${height - padding} L ${points[0].x},${height - padding} Z`;
+  const firstPoint = points[0];
+  const lastPoint = points[points.length - 1];
+  const area =
+    firstPoint && lastPoint
+      ? `${line} L ${lastPoint.x},${height - padding} L ${firstPoint.x},${height - padding} Z`
+      : "";
 
   return (
     <svg
@@ -159,6 +164,7 @@ function ChartCard({
   const [showData, setShowData] = useState(false);
   const summary = seriesSummary(series.data);
   const dates = dayLabels(series.data.length);
+  const peakDate = summary.peakIndex >= 0 ? dates[summary.peakIndex] : undefined;
 
   return (
     <figure className="border-t-2 border-fg/80 pt-4">
@@ -182,11 +188,11 @@ function ChartCard({
         <bdi dir="ltr" className="font-semibold text-fg">
           {summary.total}
         </bdi>
-        {summary.peak > 0 && summary.peakIndex >= 0 ? (
+        {summary.peak > 0 && peakDate ? (
           <>
             {" · "}
             {t("Peak", "Pic", "الذروة", "Pico")} : <bdi dir="ltr">{summary.peak}</bdi> (
-            {formatDateShort(dates[summary.peakIndex], locale)})
+            {formatDateShort(peakDate, locale)})
           </>
         ) : null}
       </p>
@@ -223,16 +229,19 @@ function ChartCard({
               </tr>
             </thead>
             <tbody>
-              {series.data.map((value, index) => (
-                <tr key={index} className="border-t border-line">
-                  <td className="px-3 py-1.5 text-fg">
-                    {formatDateShort(dates[index], locale)}
-                  </td>
-                  <td className="tabular px-3 py-1.5 text-end text-fg">
-                    <bdi dir="ltr">{value}</bdi>
-                  </td>
-                </tr>
-              ))}
+              {series.data.map((value, index) => {
+                const day = dates[index];
+                return (
+                  <tr key={index} className="border-t border-line">
+                    <td className="px-3 py-1.5 text-fg">
+                      {day ? formatDateShort(day, locale) : "—"}
+                    </td>
+                    <td className="tabular px-3 py-1.5 text-end text-fg">
+                      <bdi dir="ltr">{value}</bdi>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
