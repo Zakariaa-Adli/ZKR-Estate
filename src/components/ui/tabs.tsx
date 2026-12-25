@@ -35,7 +35,8 @@ export function Tabs({ tabs, active, onChange, label }: TabsProps) {
     if (nextIndex === null) return;
     event.preventDefault();
     const clamped = (nextIndex + tabs.length) % tabs.length;
-    focusAndSelect(tabs[clamped].id);
+    const target = tabs[clamped];
+    if (target) focusAndSelect(target.id);
   };
 
   return (

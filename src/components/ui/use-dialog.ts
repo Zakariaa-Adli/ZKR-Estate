@@ -57,6 +57,11 @@ export function useDialogBehavior(
       }
       const first = items[0];
       const last = items[items.length - 1];
+      if (!first || !last) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
       const active = document.activeElement;
       if (event.shiftKey) {
         if (active === first || !panel.contains(active)) {

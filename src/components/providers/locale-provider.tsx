@@ -98,7 +98,8 @@ export function LocaleProvider({
       setLocale,
       toggleLocale: () => {
         const index = LOCALES.indexOf(locale);
-        setLocale(LOCALES[(index + 1) % LOCALES.length]);
+        const next = LOCALES[(index + 1) % LOCALES.length] ?? "en";
+        setLocale(next);
       }
     }),
     [locale, dir, setLocale]

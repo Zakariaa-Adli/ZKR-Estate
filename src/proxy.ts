@@ -22,7 +22,7 @@ export const proxy = auth((req) => {
       return NextResponse.redirect(loginUrl);
     }
 
-    if ((session.user as any)?.role !== "ADMIN") {
+    if (session.user?.role !== "ADMIN") {
       return NextResponse.redirect(new URL("/dashboard", req.url));
     }
   }

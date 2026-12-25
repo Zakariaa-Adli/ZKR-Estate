@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import type { Prisma } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import prisma from "@/lib/prisma";
+import type { Role } from "@/types";
 import { registerSchema } from "@/lib/validations";
 import { auth } from "@/lib/auth";
 import {
@@ -33,7 +35,7 @@ export async function POST(request: Request) {
     const parsed = registerSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0].message },
+        { error: parsed.error.issues[0]?.message ?? "Invalid request data" },
         { status: 400 }
       );
     }
@@ -72,15 +74,20 @@ export async function POST(request: Request) {
 export async function GET(request: Request) {
   try {
     const session = await auth();
-    if (!session || (session.user as any).role !== "ADMIN") {
+    if (!session || session.user.role !== "ADMIN") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const { searchParams } = new URL(request.url);
     const role = searchParams.get("role");
-    if (role && !["VISITOR", "USER", "AGENT", "ADMIN"].includes(role)) {
-      return NextResponse.json({ error: "Invalid role" }, { status: 400 });
+    const roles: readonly Role[] = ["VISITOR", "USER", "AGENT", "ADMIN"];
+    let where: Prisma.UserWhereInput = {};
+    if (role) {
+      const validRole = roles.find((item) => item === role);
+      if (!validRole) {
+        return NextResponse.json({ error: "Invalid role" }, { status: 400 });
+      }
+      where = { role: validRole };
     }
-    const where = role ? { role: role as any } : {};
 
     const users = await prisma.user.findMany({
       where,

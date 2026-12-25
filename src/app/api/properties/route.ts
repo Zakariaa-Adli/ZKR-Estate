@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { propertySchema } from "@/lib/validations";
@@ -9,7 +10,7 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const agentId = searchParams.get("agentId");
-    const where: any = {};
+    const where: Prisma.PropertyWhereInput = {};
     if (agentId) where.agentId = agentId;
 
     const properties = await prisma.property.findMany({
@@ -29,8 +30,8 @@ export async function POST(request: Request) {
     const session = await auth();
     const actor = session
       ? {
-          id: (session.user as any).id as string,
-          role: (session.user as any).role as string
+          id: session.user.id,
+          role: session.user.role
         }
       : null;
     if (!canCreateProperty(actor)) {
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
     const parsed = propertySchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0].message },
+        { error: parsed.error.issues[0]?.message ?? "Invalid request data" },
         { status: 400 }
       );
     }

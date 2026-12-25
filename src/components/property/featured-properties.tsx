@@ -18,12 +18,12 @@ export async function FeaturedProperties() {
   let favoriteIds = new Set<string>();
 
   try {
-    properties = (await prisma.property.findMany({
+    properties = await prisma.property.findMany({
       where: { featured: true },
       include: { agent: { select: publicAgentSelect } },
       orderBy: { createdAt: "desc" },
       take: 6
-    })) as unknown as PropertyWithAgent[];
+    });
 
     if (user) {
       const favorites = await prisma.favorite.findMany({

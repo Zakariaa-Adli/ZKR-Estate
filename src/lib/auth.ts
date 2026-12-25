@@ -52,8 +52,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
-        token.role = (user as any).role;
-        token.avatar = (user as any).avatar;
+        token.role = user.role;
+        token.avatar = user.avatar;
         token.refreshedAt = Date.now();
         return token;
       }
@@ -82,9 +82,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async session({ session, token }) {
       if (session.user) {
-        (session.user as any).id = token.id as string;
-        (session.user as any).role = token.role as string;
-        (session.user as any).avatar = token.avatar as string | null;
+        // The JWT callback always sets these on sign-in. The fallbacks keep the
+        // session well-typed and least-privileged if a token is malformed.
+        session.user.id = token.id ?? "";
+        session.user.role = token.role ?? "USER";
+        session.user.avatar = token.avatar ?? null;
       }
       return session;
     }
