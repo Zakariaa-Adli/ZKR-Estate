@@ -7,11 +7,12 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   helper?: string;
+  leading?: ReactNode;
   trailing?: ReactNode;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, helper, trailing, id, required, ...props }, ref) => {
+  ({ className, label, error, helper, leading, trailing, id, required, ...props }, ref) => {
     const generatedId = useId();
     const inputId = id ?? generatedId;
     const errorId = `${inputId}-error`;
@@ -45,11 +46,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-describedby={describedBy}
             className={cn(
               "field-control h-12 md:h-11",
+              leading && "ps-10",
               trailing && "pe-12",
               className
             )}
             {...props}
           />
+          {leading ? (
+            <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
+              {leading}
+            </div>
+          ) : null}
           {trailing ? (
             <div className="absolute inset-y-0 end-1 flex items-center">{trailing}</div>
           ) : null}

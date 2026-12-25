@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -12,8 +12,16 @@ import {
   PROPERTY_TYPES_STORED,
   propertyTypeLabel
 } from "@/lib/labels";
+import { cn } from "@/lib/utils";
 
-/** Compact hero search. Submits to /properties with existing query params. */
+const fieldClass = "h-12 bg-white/90 md:h-12 dark:bg-surface";
+
+/**
+ * Hero property search. Submits to /properties with the existing query
+ * parameters (status, city, type, bedrooms, maxPrice). The panel has a
+ * light-mode translucent surface with backdrop blur (see globals.css);
+ * dark mode keeps a solid surface.
+ */
 export function HeroSearch() {
   const { t } = useLocale();
   const router = useRouter();
@@ -40,39 +48,48 @@ export function HeroSearch() {
       role="search"
       aria-label={t("Search for a property", "Rechercher un bien", "البحث عن عقار", "Buscar un inmueble")}
       onSubmit={submit}
-      className="surface-panel p-4 shadow-sm sm:p-5"
+      className="hero-search-panel p-4 sm:p-5 lg:p-6"
     >
-      <div
-        role="group"
-        aria-label={t("Transaction", "Transaction", "نوع المعاملة", "Tipo de operación")}
-        className="inline-flex rounded-sm border border-line bg-subtle p-0.5"
-      >
-        {(
-          [
-            { value: "FOR_SALE", label: t("Buy", "Acheter", "شراء", "Comprar") },
-            { value: "FOR_RENT", label: t("Rent", "Louer", "كراء", "Alquilar") }
-          ] as const
-        ).map((option) => {
-          const selected = status === option.value;
-          return (
-            <button
-              key={option.value}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => setStatus(option.value)}
-              className={
-                selected
-                  ? "min-h-10 rounded-xs bg-surface px-4 text-sm font-semibold text-fg shadow-xs"
-                  : "min-h-10 rounded-xs px-4 text-sm font-medium text-muted hover:text-fg"
-              }
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
+      <div className="grid gap-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-end">
+        <div className="w-full lg:w-auto">
+          <p
+            id={`${listId}-transaction`}
+            className="mb-1.5 text-[13px] font-semibold leading-[18px] text-fg"
+          >
+            {t("Transaction", "Transaction", "نوع المعاملة", "Tipo de operación")}
+          </p>
+          <div
+            role="group"
+            aria-labelledby={`${listId}-transaction`}
+            className="inline-flex h-12 w-full items-center rounded-sm border border-line bg-white/55 p-1 dark:bg-subtle sm:w-auto"
+          >
+            {(
+              [
+                { value: "FOR_SALE", label: t("Buy", "Acheter", "شراء", "Comprar") },
+                { value: "FOR_RENT", label: t("Rent", "Louer", "كراء", "Alquilar") }
+              ] as const
+            ).map((option) => {
+              const selected = status === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setStatus(option.value)}
+                  className={cn(
+                    "min-h-10 flex-1 rounded-xs px-5 text-sm transition-colors duration-fast sm:flex-none",
+                    selected
+                      ? "bg-fg font-semibold text-page shadow-xs"
+                      : "font-medium text-muted hover:text-fg"
+                  )}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_auto] lg:items-end">
         <Input
           label={t("City", "Ville", "المدينة", "Ciudad")}
           placeholder={t("Casablanca, Rabat…", "Casablanca, Rabat…", "الدار البيضاء، الرباط…", "Casablanca, Rabat…")}
@@ -80,6 +97,13 @@ export function HeroSearch() {
           value={city}
           onChange={(event) => setCity(event.target.value)}
           autoComplete="off"
+          leading={
+            <MapPin
+              className="h-4 w-4 text-zellige dark:text-zellige-light"
+              aria-hidden="true"
+            />
+          }
+          className={cn(fieldClass, "text-base font-medium md:text-[15px]")}
         />
         <datalist id={listId}>
           {MOROCCAN_CITIES.map((name) => (
@@ -87,23 +111,34 @@ export function HeroSearch() {
           ))}
         </datalist>
 
-        <Select
-          label={t("Property type", "Type de bien", "نوع العقار", "Tipo de inmueble")}
-          value={type}
-          onChange={(event) => setType(event.target.value)}
-          options={[
-            { value: "", label: t("All types", "Tous les types", "كل الأنواع", "Todos los tipos") },
-            ...PROPERTY_TYPES_STORED.map((value) => ({
-              value,
-              label: propertyTypeLabel(value, t)
-            }))
-          ]}
-        />
+        <Button type="submit" size="lg" className="h-12 w-full px-6 lg:w-auto">
+          <Search className="h-4 w-4" aria-hidden="true" />
+          {t("Search", "Rechercher", "بحث", "Buscar")}
+        </Button>
+      </div>
+
+      <div className="mt-4 grid gap-3 border-t border-fg/10 pt-4 dark:border-line xs:grid-cols-2 sm:grid-cols-3">
+        <div className="xs:col-span-2 sm:col-span-1">
+          <Select
+            label={t("Property type", "Type de bien", "نوع العقار", "Tipo de inmueble")}
+            value={type}
+            onChange={(event) => setType(event.target.value)}
+            className={fieldClass}
+            options={[
+              { value: "", label: t("All types", "Tous les types", "كل الأنواع", "Todos los tipos") },
+              ...PROPERTY_TYPES_STORED.map((value) => ({
+                value,
+                label: propertyTypeLabel(value, t)
+              }))
+            ]}
+          />
+        </div>
 
         <Select
           label={t("Bedrooms", "Chambres", "الغرف", "Dormitorios")}
           value={bedrooms}
           onChange={(event) => setBedrooms(event.target.value)}
+          className={fieldClass}
           options={[
             { value: "", label: t("Any", "Indifférent", "الكل", "Indiferente") },
             { value: "1", label: "1+" },
@@ -114,22 +149,35 @@ export function HeroSearch() {
           ]}
         />
 
-        <Input
-          label={t("Max budget (MAD)", "Budget max (MAD)", "الميزانية القصوى (MAD)", "Presupuesto máx. (MAD)")}
-          type="number"
-          dir="ltr"
-          inputMode="numeric"
-          min={0}
-          step={10000}
-          placeholder="2 500 000"
-          value={maxPrice}
-          onChange={(event) => setMaxPrice(event.target.value)}
-        />
-
-        <Button type="submit" size="lg" className="w-full lg:w-auto">
-          <Search className="h-4 w-4" aria-hidden="true" />
-          {t("Search", "Rechercher", "بحث", "Buscar")}
-        </Button>
+        <div className="w-full">
+          <label
+            htmlFor={`${listId}-budget`}
+            className="mb-1.5 block text-[13px] font-semibold leading-[18px] text-fg"
+          >
+            {t("Max budget", "Budget max", "الميزانية القصوى", "Presupuesto máx.")}
+          </label>
+          <div className="relative">
+            <input
+              id={`${listId}-budget`}
+              type="number"
+              dir="ltr"
+              inputMode="numeric"
+              min={0}
+              step={10000}
+              placeholder="2 500 000"
+              value={maxPrice}
+              onChange={(event) => setMaxPrice(event.target.value)}
+              aria-describedby={`${listId}-budget-unit`}
+              className="field-control h-12 pl-3 pr-16 text-start text-base md:h-12 md:text-sm bg-white/90 dark:bg-surface"
+            />
+            <span
+              id={`${listId}-budget-unit`}
+              className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-xs font-semibold text-muted"
+            >
+              MAD
+            </span>
+          </div>
+        </div>
       </div>
     </form>
   );
