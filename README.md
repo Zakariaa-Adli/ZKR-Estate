@@ -326,7 +326,7 @@ This 2026 product evolution is delivered as a stacked series of pull requests (e
 | 2 — Hero & search redesign | `evolution/phase-2-hero-search-redesign` | [#7](https://github.com/Zakariaa-Adli/ZKR-Estate/pull/7) | `discovery/final-evolution/phase-2/` (captures + `hero-search-checks.json`) |
 | 3 — Design research & visual QA | `evolution/phase-3-visual-qa` | [#8](https://github.com/Zakariaa-Adli/ZKR-Estate/pull/8) | [`DESIGN-RESEARCH.md`](discovery/evolution/DESIGN-RESEARCH.md), [`DESIGN-REVIEW.md`](discovery/evolution/DESIGN-REVIEW.md), [`VISUAL-QA.md`](discovery/evolution/VISUAL-QA.md), `discovery/final-evolution/phase-3/` |
 | 4 — TypeScript migration & hardening | `evolution/phase-4-typescript-migration` | [#9](https://github.com/Zakariaa-Adli/ZKR-Estate/pull/9) | [`MIGRATION-INVENTORY.md`](discovery/typescript/MIGRATION-INVENTORY.md), [`MIGRATION-REPORT.md`](discovery/typescript/MIGRATION-REPORT.md) |
-| 5 — Documentation | `evolution/phase-5-documentation` | PR link TBD | [`FINAL-DOCUMENTATION-REPORT.md`](discovery/evolution/FINAL-DOCUMENTATION-REPORT.md) |
+| 5 — Documentation | `evolution/phase-5-documentation` | [#10](https://github.com/Zakariaa-Adli/ZKR-Estate/pull/10) | [`FINAL-DOCUMENTATION-REPORT.md`](discovery/evolution/FINAL-DOCUMENTATION-REPORT.md) |
 
 ---
 
