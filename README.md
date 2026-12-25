@@ -31,6 +31,7 @@
   <a href="#architecture">Architecture</a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#quality--testing">Quality</a> ·
+  <a href="#evolution-reports">Evolution</a> ·
   <a href="#contact">Contact</a>
 </p>
 
@@ -38,7 +39,7 @@
 
 ## Overview
 
-**ZKR Estate** is a bilingual-ready, four-language real-estate product built around the *Atlantique Editorial* visual identity: editorial serif headings, a deep Atlantic-ink palette, Moroccan zellige and terracotta accents, and a fully right-to-left Arabic experience.
+**ZKR Estate** is a four-language real-estate product built around the *Atlantique Editorial* visual identity: editorial serif headings, a deep Atlantic-ink palette, Moroccan zellige and terracotta accents, and a fully right-to-left Arabic experience. The 2026 evolution adds a compact multilingual language switcher and a two-tier editorial hero search with a subtle light-mode backdrop blur over the hero photograph.
 
 It ships as one Next.js application with:
 
@@ -47,46 +48,50 @@ It ships as one Next.js application with:
 - a Prisma/PostgreSQL data layer with migrations, seeding, validation and rate limiting;
 - four languages — **English (default)**, **French**, **Arabic (RTL)** and **Spanish** — with localized formatting for prices, dates and numbers.
 
-A **live demo** runs on Vercel at [zkr-estate.vercel.app](https://zkr-estate.vercel.app). It serves the English default with French, Arabic (RTL) and Spanish available from the language switch. Run the project locally with the steps below for a fresh seeded database.
+A **live demo** runs on Vercel at [zkr-estate.vercel.app](https://zkr-estate.vercel.app). It serves the English default with French, Arabic (RTL) and Spanish available from the language switch. The live site currently tracks the deployed `main` branch; the language switcher and hero search redesign are proposed in the stacked evolution pull requests listed under [Evolution reports](#evolution-reports). Run the project locally with the steps below for a fresh seeded database.
 
 ---
 
 ## Application Screenshots
 
-Real captures of the current ZKR Estate application — desktop and mobile, English and Arabic RTL, light and dark themes, and the role-based workspaces.
+Real captures of the current ZKR Estate application (captured 2026-12-25 from the production build) — desktop and mobile, English and Arabic RTL, light and dark themes, and the role-based workspaces.
 
 ### Discover & explore
 
-| Homepage | Property search |
+| Homepage — light | Hero search — two-tier panel |
 | --- | --- |
-| <img src="docs/screenshots/after-home.jpg" alt="ZKR Estate homepage with editorial hero and quick property search" /> | <img src="docs/screenshots/after-properties.jpg" alt="Property search with city, type, budget and bedroom filters" /> |
+| <img src="docs/screenshots/home-light.jpg" alt="ZKR Estate homepage with editorial hero and the redesigned two-tier property search panel" /> | <img src="docs/screenshots/hero-search.jpg" alt="Close-up of the two-tier hero search: Buy/Rent segmented control, city field with search action, property type, bedrooms and MAD budget" /> |
 
-| Property detail | Dark mode |
+| Compact language selector | Homepage — dark mode |
 | --- | --- |
-| <img src="docs/screenshots/after-property-detail.jpg" alt="Property detail page with gallery, key facts and agent contact card" /> | <img src="docs/screenshots/after-home-dark.jpg" alt="ZKR Estate homepage in dark mode showing featured listings" /> |
+| <img src="docs/screenshots/language-menu.jpg" alt="The language popover showing English, Français, العربية and Español with glyph tiles and the active language marked" /> | <img src="docs/screenshots/home-dark.jpg" alt="ZKR Estate homepage in dark mode with a solid search panel" /> |
+
+| Property search | Property detail |
+| --- | --- |
+| <img src="docs/screenshots/properties.jpg" alt="Property search with city, type, budget and bedroom filters" /> | <img src="docs/screenshots/property-detail.jpg" alt="Property detail page with gallery, key facts and agent contact card" /> |
 
 ### Mobile & Arabic RTL
 
 | Desktop — Arabic RTL | Mobile — English (390 px) |
 | --- | --- |
-| <img src="docs/screenshots/after-home-arabic.jpg" alt="Arabic RTL homepage with Lalezar display typography" /> | <img src="docs/screenshots/after-home-mobile.jpg" alt="English homepage on a 390 px mobile viewport" width="320" /> |
+| <img src="docs/screenshots/home-arabic.jpg" alt="Arabic RTL homepage with Lalezar display typography and mirrored search panel" /> | <img src="docs/screenshots/home-mobile.jpg" alt="English homepage on a 390 px mobile viewport" width="320" /> |
 
 | Mobile — Arabic RTL (390 px) | Admin — Arabic RTL, dark mode |
 | --- | --- |
-| <img src="docs/screenshots/after-home-arabic-mobile.jpg" alt="Arabic RTL homepage on a 390 px mobile viewport" width="320" /> | <img src="docs/screenshots/after-admin-arabic-dark.jpg" alt="Admin overview in Arabic RTL and dark mode" /> |
+| <img src="docs/screenshots/home-arabic-mobile.jpg" alt="Arabic RTL homepage on a 390 px mobile viewport" width="320" /> | <img src="docs/screenshots/admin-arabic-dark.jpg" alt="Admin overview in Arabic RTL and dark mode" /> |
 
 ### Accounts & workspaces
 
 | Sign in | Create account |
 | --- | --- |
-| <img src="docs/screenshots/after-login.jpg" alt="Branded sign-in page" /> | <img src="docs/screenshots/after-register.jpg" alt="Branded registration page" /> |
+| <img src="docs/screenshots/login.jpg" alt="Branded sign-in page" /> | <img src="docs/screenshots/register.jpg" alt="Branded registration page" /> |
 
 | User workspace | Agent workspace |
 | --- | --- |
-| <img src="docs/screenshots/after-dashboard-user.jpg" alt="User workspace with overview, favorites, appointments and messages" /> | <img src="docs/screenshots/after-dashboard-agent.jpg" alt="Agent workspace with listing management" /> |
+| <img src="docs/screenshots/dashboard-user.jpg" alt="User workspace with overview, favorites, appointments and messages" /> | <img src="docs/screenshots/dashboard-agent.jpg" alt="Agent workspace with listing management" /> |
 
 <p align="center">
-  <img src="docs/screenshots/after-admin.jpg" alt="Admin overview with platform metrics and activity" width="880" />
+  <img src="docs/screenshots/admin.jpg" alt="Admin overview with platform metrics and activity" width="880" />
 </p>
 
 ---
@@ -95,12 +100,13 @@ Real captures of the current ZKR Estate application — desktop and mobile, Engl
 
 ### Public experience
 
-- **Home** — editorial hero with quick search, featured selection, city links, platform capabilities and contact footer.
+- **Home** — editorial hero with the two-tier property search (Buy/Rent segmented control and city on the first row; property type, bedrooms and MAD budget on the second), featured selection, city links, platform capabilities and contact footer. In light mode the search panel uses a soft translucent surface with a subtle `backdrop-filter` blur over the hero photograph; in dark mode the panel stays solid to preserve contrast.
 - **Property search** — filter by city, sale/rent status, property type, minimum bedrooms and bathrooms, price range and keyword; active filters appear as removable chips; results are server-rendered.
 - **Property details** — image gallery, key facts (bedrooms, bathrooms, surface, type), description, published date, agent card with contact details, favorite toggle and viewing request.
 - **Global search** — navbar search dialog with `Ctrl`/`Cmd + K`.
 - **Authentication pages** — branded sign-in and registration.
-- **Four languages** — English (default), Français, العربية and Español. Language choice persists and updates `<html lang dir>`, title, meta description, navigation and content.
+- **Language selector** — one compact header trigger (globe, current code, chevron) opens a polished popover with all four languages in native names, each with a typographic glyph tile (A / É / ع / Ñ), the active language check-marked and a polite live announcement. Full keyboard support (arrow keys, Home/End, Escape, focus return), `aria-haspopup="menu"`/`role="menuitemradio"` semantics, WAI-ARIA menu-button pattern, and a top-placed placement inside the mobile drawer.
+- **Four languages** — English (default), Français, العربية and Español. Language choice persists (cookie) and updates `<html lang dir>`, title, meta description, navigation and content.
 
 ### Accounts & roles
 
@@ -132,7 +138,7 @@ No email verification or password-reset flow, no transactional email delivery, n
 
 | Layer | Technology |
 | --- | --- |
-| **Framework** | Next.js **16.5** (App Router, Server Components, Route Handlers, middleware), React **18.3**, TypeScript **5.5** (strict) |
+| **Framework** | Next.js **16.5** (App Router, Server Components, Route Handlers, middleware), React **18.3**, TypeScript **5.5** (strict, `noUncheckedIndexedAccess`, `allowJs: false`, zero `any` in application code) |
 | **Styling** | Tailwind CSS **3.4** with CSS custom-property design tokens, dark mode via `.dark` class, `next/font` self-hosted Google fonts |
 | **Typography** | Fraunces (Latin display), Inter (Latin UI), Lalezar (Arabic display), IBM Plex Sans Arabic (Arabic UI) — all SIL OFL |
 | **Backend** | Next.js Route Handlers under `src/app/api`, server actions for logout, Zod **4** validation, custom database-backed rate limiter |
@@ -167,9 +173,10 @@ No email verification or password-reset flow, no transactional email delivery, n
 - `src/app/api/` — REST route handlers for properties, favorites, appointments, messages, users, admin settings and health.
 - `src/components/` — brand logo, layout (navbar/footer), search & filters, property cards/gallery/agent card, dashboard shell and UI primitives.
 - `src/lib/` — i18n (`t(en, fr, ar, es)` translator, locale constants), formatting, labels, validation, auth, authorization, rate limits, Prisma client.
+- `src/types/` — shared domain contracts (`Role`, `PropertyWithAgent`, `SessionUser`, …) and `next-auth.d.ts`, which augments Auth.js `Session`, `User` and `JWT` with `id`, `role` and `avatar` so route handlers and the proxy need no casts.
 - `prisma/` — schema, SQL migrations and deterministic seed data (demo users, 9 properties).
 - `tests/` & `e2e/` — Vitest unit tests and HTTP E2E tests.
-- `discovery/` — milestone QA reports, captures and design decisions.
+- `discovery/` — milestone QA reports, captures and design decisions, including `discovery/evolution/` (design research, design review, visual QA), `discovery/typescript/` (migration inventory and report) and `discovery/final-evolution/` (phase 0 baseline and per-phase evidence).
 
 ---
 
@@ -279,22 +286,24 @@ The app expects `DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST` and `NEXT_PUBLI
 
 ## Quality & testing
 
-Verified on 2026-12-24 by the M7 independent audit of `main` at merge commit `3627cdd` (same tree as M6 head `d245553`); full evidence is in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md).
+Verified on the stacked evolution branches on 2026-12-25 (baseline `main` `d0f409c`); the earlier M7 independent audit of `main` at `3627cdd` is in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md) and the phase baseline in [`discovery/final-evolution/PHASE-0-VERIFICATION.md`](discovery/final-evolution/PHASE-0-VERIFICATION.md).
 
 | Check | Result |
 | --- | --- |
-| `npm run typecheck` | Pass |
+| `npm run typecheck` | Pass — 0 errors with `strict`, `noUncheckedIndexedAccess` and `allowJs: false` |
 | `npm run lint` | 0 errors (9 pre-existing warnings) |
 | `npm test` | 30/30 unit tests pass across 4 files (auth helpers, validations, rate limiting, four-language i18n coverage and formatting) |
-| `npm run test:e2e` | 36/36 HTTP E2E tests pass across 2 files (M0 platform/auth + M4 product QA and locale checks) against local PostgreSQL 16 |
+| `npm run test:e2e` | 36/36 HTTP E2E tests pass across 2 files (M0 platform/auth + M4 product QA and locale checks) against local PostgreSQL 16 and a production build |
 | `npm run build` | Pass (Next.js 16.5 production build) |
 | `prisma validate`, `migrate status`, `migrate diff` | Schema valid; 3 migrations applied; no drift between migrations and schema |
 | `npm audit` / `npm audit --omit=dev` | 0 vulnerabilities |
-| GitHub Actions CI | **Success** for M6 PR #3 head `d245553` (run `51627333811`) and `main` push `3627cdd` (run `51627360336`): `verify` and `e2e` jobs both pass |
-| Live production read-only smoke checks | `https://zkr-estate.vercel.app`: HTTP 200 on `/`, `/properties`, `/login`, `/register`; `/api/health` returns `{"status":"ok"}`; `/api/properties` lists 9 public listings; English default and Arabic `dir="rtl"` with Lalezar 400; favicon, Apple icon and Open Graph image return 200; footer shows `zakariaaadli@gmail.com` |
-| Browser QA | Chromium at 1440, 768, 390 and 320 px; light/dark; EN/FR/AR/ES; public pages, auth, user/agent/admin workspaces, navigation, footer, empty, 404 and validation states; no horizontal overflow on the 52 checked page/locale/viewport combinations; Arabic RTL with Lalezar + IBM Plex Sans Arabic |
+| Language switcher browser QA | 44/44 checks pass (`discovery/final-evolution/phase-1/`) — 4 languages, keyboard navigation, ARIA state, RTL persistence, desktop/mobile placement |
+| Hero search browser QA | 45/45 checks pass (`discovery/final-evolution/phase-2/`) — Buy/Rent, city, 8 property types, bedrooms, MAD budget, query params, API integration, light blur vs dark solid |
+| Visual QA matrix | 21/21 checks pass (`discovery/final-evolution/phase-3/qa-checks.json`): 120 light and 48 dark page/locale/viewport combinations, plus dashboard, admin, login, register, results and detail flows; no horizontal overflow |
+| GitHub Actions CI | Workflow `.github/workflows/ci.yml` runs on every pull request and push to `main` (`verify` + `e2e` jobs); historical `main` runs for M6/M7 passed. Results for the current evolution pull requests are recorded in the pull request checks. |
+| Production (historical read-only smoke, 2026-12-24) | `https://zkr-estate.vercel.app` on then-deployed `main`: HTTP 200 on `/`, `/properties`, `/login`, `/register`; `/api/health` returns `{"status":"ok"}`; `/api/properties` lists 9 public listings; English default and Arabic `dir="rtl"` with Lalezar 400; favicon, Apple icon and Open Graph image return 200; footer shows `zakariaaadli@gmail.com`. The live site was **not** re-deployed or re-verified for the evolution changes. |
 
-**What is not verified:** production was checked with read-only requests only; no authenticated production session, production write path, production database contents, admin settings or Vercel configuration was inspected or changed, and no production security or penetration audit was performed. Automated E2E tests are HTTP-level; visual and DOM checks were done in headless Chromium only. Safari, Firefox, Edge, screen readers, Lighthouse/Core Web Vitals and real-device testing were not run.
+**What is not verified:** production was checked with read-only requests only, before the evolution changes; no authenticated production session, production write path, production database contents, admin settings or Vercel configuration was inspected or changed, and no production security or penetration audit was performed. Automated E2E tests are HTTP-level; visual and DOM checks were done in headless Chromium only. Safari, Firefox, Edge, screen readers, Lighthouse/Core Web Vitals and real-device testing were not run.
 
 ### Security notes
 
@@ -303,6 +312,21 @@ Verified on 2026-12-24 by the M7 independent audit of `main` at merge commit `36
 - Security headers are set in `next.config.mjs`; the Content-Security-Policy is currently **report-only** (`Content-Security-Policy-Report-Only`) with `'unsafe-inline'` scripts/styles, so it observes but does not block. Enforcing it requires nonce/hash work in a staging deployment.
 - The seed script creates demo accounts with a shared password (`password123`) for **local development only**. Never run it against a public database. The live demo currently shows sample listings; the owner should confirm that no default demo accounts remain active on the deployment.
 - Known limitations and follow-ups are tracked in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md), [`discovery/m6/README.md`](discovery/m6/README.md) and [`discovery/m5/ISSUE-REVIEW.md`](discovery/m5/ISSUE-REVIEW.md).
+
+---
+
+## Evolution reports
+
+This 2026 product evolution is delivered as a stacked series of pull requests (each based on the previous phase branch; none merged by the automation).
+
+| Phase | Branch | Pull request | Reports and evidence |
+| --- | --- | --- | --- |
+| 0 — Final verification | `evolution/phase-0-verification` | [#5](https://github.com/Zakariaa-Adli/ZKR-Estate/pull/5) | [`PHASE-0-VERIFICATION.md`](discovery/final-evolution/PHASE-0-VERIFICATION.md), `discovery/final-evolution/before/` |
+| 1 — Language switcher | `evolution/phase-1-language-switcher` | [#6](https://github.com/Zakariaa-Adli/ZKR-Estate/pull/6) | `discovery/final-evolution/phase-1/` (captures + `language-switcher-checks.json`) |
+| 2 — Hero & search redesign | `evolution/phase-2-hero-search-redesign` | [#7](https://github.com/Zakariaa-Adli/ZKR-Estate/pull/7) | `discovery/final-evolution/phase-2/` (captures + `hero-search-checks.json`) |
+| 3 — Design research & visual QA | `evolution/phase-3-visual-qa` | [#8](https://github.com/Zakariaa-Adli/ZKR-Estate/pull/8) | [`DESIGN-RESEARCH.md`](discovery/evolution/DESIGN-RESEARCH.md), [`DESIGN-REVIEW.md`](discovery/evolution/DESIGN-REVIEW.md), [`VISUAL-QA.md`](discovery/evolution/VISUAL-QA.md), `discovery/final-evolution/phase-3/` |
+| 4 — TypeScript migration & hardening | `evolution/phase-4-typescript-migration` | [#9](https://github.com/Zakariaa-Adli/ZKR-Estate/pull/9) | [`MIGRATION-INVENTORY.md`](discovery/typescript/MIGRATION-INVENTORY.md), [`MIGRATION-REPORT.md`](discovery/typescript/MIGRATION-REPORT.md) |
+| 5 — Documentation | `evolution/phase-5-documentation` | [#10](https://github.com/Zakariaa-Adli/ZKR-Estate/pull/10) | [`FINAL-DOCUMENTATION-REPORT.md`](discovery/evolution/FINAL-DOCUMENTATION-REPORT.md) |
 
 ---
 
@@ -315,6 +339,10 @@ ZKR-Estate/
 │   ├── architecture.svg         # architecture diagram used in this README
 │   └── screenshots/             # optimized README product screenshots
 ├── discovery/                   # milestone QA reports, captures and design decisions
+│   ├── evolution/               # design research, design review, visual QA, final documentation report
+│   ├── final-evolution/         # phase 0 baseline and per-phase evidence (before/, phase-1..3/)
+│   ├── typescript/              # TypeScript migration inventory and report
+│   └── m0..m7/                  # historical milestone reports
 ├── e2e/                         # HTTP E2E suites (M0, M4)
 ├── prisma/
 │   ├── migrations/              # committed SQL migrations
