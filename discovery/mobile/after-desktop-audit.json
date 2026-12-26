@@ -1,0 +1,586 @@
+[
+  {
+    "vp": "1024x768",
+    "page": "/",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/properties",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [
+      {
+        "tag": "h2",
+        "text": "Results",
+        "sw": 55,
+        "cw": 1
+      }
+    ],
+    "title": "Properties in Morocco | ZKR Estate",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/properties/seed-property-9",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [
+      {
+        "tag": "p",
+        "text": "Photo 1 of 1",
+        "sw": 86,
+        "cw": 1
+      }
+    ],
+    "title": "Modern Urban Studio Plus — Tangier | ZKR Estate",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/login",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/dashboard",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/dashboard/favorites",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/dashboard/appointments",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/dashboard/messages",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/dashboard/profile",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/dashboard/properties",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [
+      {
+        "tableW": 710,
+        "wrapW": 712,
+        "wrapOverflowX": "auto",
+        "tableScrollW": 710,
+        "tableClientW": 710,
+        "display": "table"
+      }
+    ],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/admin",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/admin/users",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [
+      {
+        "tableW": 710,
+        "wrapW": 712,
+        "wrapOverflowX": "auto",
+        "tableScrollW": 710,
+        "tableClientW": 710,
+        "display": "table"
+      }
+    ],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/admin/properties",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [
+      {
+        "tableW": 710,
+        "wrapW": 712,
+        "wrapOverflowX": "auto",
+        "tableScrollW": 710,
+        "tableClientW": 710,
+        "display": "table"
+      }
+    ],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/admin/appointments",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/admin/agents",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/admin/messages",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/admin/analytics",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/admin/help",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1024x768",
+    "page": "/admin/settings",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/properties",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [
+      {
+        "tag": "h2",
+        "text": "Results",
+        "sw": 55,
+        "cw": 1
+      }
+    ],
+    "title": "Properties in Morocco | ZKR Estate",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/properties/seed-property-9",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [
+      {
+        "tag": "p",
+        "text": "Photo 1 of 1",
+        "sw": 86,
+        "cw": 1
+      }
+    ],
+    "title": "Modern Urban Studio Plus — Tangier | ZKR Estate",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/login",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/dashboard",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/dashboard/favorites",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/dashboard/appointments",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/dashboard/messages",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/dashboard/profile",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/dashboard/properties",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [
+      {
+        "tableW": 1126,
+        "wrapW": 1128,
+        "wrapOverflowX": "auto",
+        "tableScrollW": 1126,
+        "tableClientW": 1126,
+        "display": "table"
+      }
+    ],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/admin",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/admin/users",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [
+      {
+        "tableW": 1126,
+        "wrapW": 1128,
+        "wrapOverflowX": "auto",
+        "tableScrollW": 1126,
+        "tableClientW": 1126,
+        "display": "table"
+      }
+    ],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/admin/properties",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [
+      {
+        "tableW": 1126,
+        "wrapW": 1128,
+        "wrapOverflowX": "auto",
+        "tableScrollW": 1126,
+        "tableClientW": 1126,
+        "display": "table"
+      }
+    ],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/admin/appointments",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/admin/agents",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/admin/messages",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/admin/analytics",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/admin/help",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/admin/settings",
+    "label": "en",
+    "overflow": 0,
+    "offenders": [],
+    "tables": [],
+    "clippedText": [],
+    "title": "ZKR Estate — Real estate in Morocco",
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/",
+    "label": "ar",
+    "dark": false,
+    "overflow": 0,
+    "offenders": [],
+    "dir": "rtl",
+    "lang": "ar",
+    "title": "ZKR Estate — عقارات في المغرب",
+    "tables": [],
+    "clippedText": [],
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/properties",
+    "label": "ar",
+    "dark": false,
+    "overflow": 0,
+    "offenders": [],
+    "dir": "rtl",
+    "lang": "ar",
+    "title": "عقارات للبيع والكراء في المغرب | ZKR Estate",
+    "tables": [],
+    "clippedText": [],
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/properties/seed-property-9",
+    "label": "ar",
+    "dark": false,
+    "overflow": 0,
+    "offenders": [],
+    "dir": "rtl",
+    "lang": "ar",
+    "title": "Modern Urban Studio Plus — Tangier | ZKR Estate",
+    "tables": [],
+    "clippedText": [],
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/",
+    "label": "ar",
+    "dark": true,
+    "overflow": 0,
+    "offenders": [],
+    "dir": "rtl",
+    "lang": "ar",
+    "title": "ZKR Estate — عقارات في المغرب",
+    "tables": [],
+    "clippedText": [],
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/properties",
+    "label": "ar",
+    "dark": true,
+    "overflow": 0,
+    "offenders": [],
+    "dir": "rtl",
+    "lang": "ar",
+    "title": "عقارات للبيع والكراء في المغرب | ZKR Estate",
+    "tables": [],
+    "clippedText": [],
+    "errors": []
+  },
+  {
+    "vp": "1440x900",
+    "page": "/properties/seed-property-9",
+    "label": "ar",
+    "dark": true,
+    "overflow": 0,
+    "offenders": [],
+    "dir": "rtl",
+    "lang": "ar",
+    "title": "Modern Urban Studio Plus — Tangier | ZKR Estate",
+    "tables": [],
+    "clippedText": [],
+    "errors": []
+  }
+]

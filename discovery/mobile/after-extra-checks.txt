@@ -1,0 +1,24 @@
+PASS public overflow sweep (7 viewports EN + FR/ES/AR at 390): 0 overflow :: 36 public checks
+PASS budget placeholder fits at 320 :: {"rectW":254,"pl":"12px","pr":"44px","needed":79,"available":196,"fits":true}
+PASS budget placeholder fits at 360 :: {"rectW":141,"pl":"12px","pr":"44px","needed":79,"available":83,"fits":true}
+PASS budget placeholder fits at 375 :: {"rectW":149,"pl":"12px","pr":"44px","needed":79,"available":90,"fits":true}
+PASS budget placeholder fits at 390 :: {"rectW":156,"pl":"12px","pr":"44px","needed":79,"available":98,"fits":true}
+PASS budget placeholder fits at 430 :: {"rectW":176,"pl":"12px","pr":"44px","needed":79,"available":118,"fits":true}
+PASS 768 header search trigger accessible name includes Search :: {"label":"Search — Search for a property","w":96,"h":44}
+PASS 768 search dialog fits viewport :: {"left":96,"right":672,"vw":768,"focused":"site-search-input","buttons":[{"t":"Close search","w":44,"h":44},{"t":"Search","w":73,"h":44}]}
+PASS 768 search dialog buttons >= 44 :: [{"t":"Close search","w":44,"h":44},{"t":"Search","w":73,"h":44}]
+PASS 768 search input focused on open :: "site-search-input"
+PASS 768 Escape closes search and returns focus :: {"open":false,"focus":"Search — Search for a property"}
+PASS 320 language menu inside viewport before fr :: {"opened":true,"menu":{"left":16,"right":256,"top":201,"bottom":421,"vw":320,"vh":568}}
+PASS switch language to fr at 320 :: {"lang":"fr","dir":"ltr","drawerOpen":true,"langBtnLabel":"FR — Langue: Français"}
+PASS 320 language menu inside viewport before ar :: {"opened":true,"menu":{"left":16,"right":256,"top":201,"bottom":421,"vw":320,"vh":568}}
+PASS switch language to ar at 320 :: {"lang":"ar","dir":"rtl","drawerOpen":true,"langBtnLabel":"AR — اللغة: العربية"}
+PASS 320 language menu inside viewport before es :: {"opened":true,"menu":{"left":64,"right":304,"top":201,"bottom":421,"vw":320,"vh":568}}
+PASS switch language to es at 320 :: {"lang":"es","dir":"ltr","drawerOpen":true,"langBtnLabel":"ES — Idioma: Español"}
+PASS 320 language menu inside viewport before en :: {"opened":true,"menu":{"left":16,"right":256,"top":201,"bottom":421,"vw":320,"vh":568}}
+PASS switch language to en at 320 :: {"lang":"en","dir":"ltr","drawerOpen":true,"langBtnLabel":"EN — Language: English"}
+PASS 320 workspace header no page overflow :: overflow=0
+PASS 320 workspace header controls >= 44x44 :: [{"t":"Open menu","w":44,"h":44},{"t":"ZKR Estate — Home","w":44,"h":44},{"t":"Back to siteBack to site","w":44,"h":44},{"t":"EN — Language: English","w":82,"h":44},{"t":"Switch to dark theme","w":44,"h":44},{"t":"My profile","w":44,"h":44}]
+PASS 320 detail page reserves sticky bar height :: {"paddingBottom":144,"barH":121,"barW":320}
+PASS 320 detail footer not covered at page end (bar hidden) :: {"barPresent":false,"lastBottom":568,"vh":568,"overlap":0}
+PASS 320 filter sheet buttons >= 44 and all visible without scrolling :: [{"t":"Close","w":44,"h":44,"visible":true},{"t":"All","w":91,"h":44,"visible":true},{"t":"Buy","w":91,"h":44,"visible":true},{"t":"Rent","w":91,"h":44,"visible":true},{"t":"Reset","w":278,"h":44,"visible":true},{"t":"Apply","w":278,"h":44,"visible":true}]
