@@ -1,0 +1,182 @@
+{
+  "passed": 22,
+  "total": 22,
+  "results": [
+    {
+      "name": "migrations applied to disposable rehearsal schema",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "name": "local seed still works for disposable database",
+      "pass": true,
+      "detail": "exit 0"
+    },
+    {
+      "name": "seeded baseline: 3 demo roles and 9 properties owned by demo agent",
+      "pass": true,
+      "detail": {
+        "users": 3,
+        "properties": 9
+      }
+    },
+    {
+      "name": "replacement accounts created with intended roles",
+      "pass": true,
+      "detail": {
+        "admin": "ADMIN",
+        "agent": "AGENT",
+        "user": "USER"
+      }
+    },
+    {
+      "name": "dry-run lists 9 properties owned by demo agent and a valid replacement agent",
+      "pass": true,
+      "detail": {
+        "count": 9,
+        "targetRole": "AGENT",
+        "ids": [
+          "seed-property-1",
+          "seed-property-2",
+          "seed-property-3",
+          "seed-property-4",
+          "seed-property-5",
+          "seed-property-6",
+          "seed-property-7",
+          "seed-property-8",
+          "seed-property-9"
+        ]
+      }
+    },
+    {
+      "name": "transaction transferred exactly 9 properties",
+      "pass": true,
+      "detail": {
+        "affected": 9
+      }
+    },
+    {
+      "name": "all 9 properties remain and every other field is unchanged",
+      "pass": true,
+      "detail": {
+        "total": 9,
+        "newAgentOwned": 9,
+        "demoOwned": 0
+      }
+    },
+    {
+      "name": "deleted the 3 demo accounts after transfer",
+      "pass": true,
+      "detail": {
+        "deleted": 3
+      }
+    },
+    {
+      "name": "properties intact after demo account deletion",
+      "pass": true,
+      "detail": {
+        "total": 9
+      }
+    },
+    {
+      "name": "rehearsal production server starts with rotated AUTH_SECRET",
+      "pass": true,
+      "detail": "health ok"
+    },
+    {
+      "name": "pre-rotation JWT (old secret) is rejected after rotation",
+      "pass": true,
+      "detail": {
+        "session": "null",
+        "adminStatus": 307
+      }
+    },
+    {
+      "name": "demo ADMIN account can no longer authenticate",
+      "pass": true,
+      "detail": {
+        "loginOk": false,
+        "session": "null"
+      }
+    },
+    {
+      "name": "demo AGENT account can no longer authenticate",
+      "pass": true,
+      "detail": {
+        "loginOk": false,
+        "session": "null"
+      }
+    },
+    {
+      "name": "demo USER account can no longer authenticate",
+      "pass": true,
+      "detail": {
+        "loginOk": false,
+        "session": "null"
+      }
+    },
+    {
+      "name": "replacement ADMIN signs in and receives ADMIN role",
+      "pass": true,
+      "detail": {
+        "role": "ADMIN"
+      }
+    },
+    {
+      "name": "replacement AGENT signs in and receives AGENT role",
+      "pass": true,
+      "detail": {
+        "role": "AGENT"
+      }
+    },
+    {
+      "name": "replacement USER signs in and receives USER role",
+      "pass": true,
+      "detail": {
+        "role": "USER"
+      }
+    },
+    {
+      "name": "replacement ADMIN has admin page and admin API access",
+      "pass": true,
+      "detail": {
+        "adminPage": 200,
+        "adminUsers": 200,
+        "adminSettings": 200
+      }
+    },
+    {
+      "name": "replacement AGENT is blocked from admin areas and APIs",
+      "pass": true,
+      "detail": {
+        "admin": 307,
+        "users": 401,
+        "settings": 401,
+        "dashboard": 200
+      }
+    },
+    {
+      "name": "replacement USER cannot access admin or create listings",
+      "pass": true,
+      "detail": {
+        "admin": 307,
+        "users": 401,
+        "favorites": 200,
+        "createProperty": 401
+      }
+    },
+    {
+      "name": "all 9 public listings remain accessible and owned by replacement agent",
+      "pass": true,
+      "detail": {
+        "count": 9,
+        "ownerCount": 1
+      }
+    },
+    {
+      "name": "homepage still renders public listings",
+      "pass": true,
+      "detail": "status 200"
+    }
+  ]
+}

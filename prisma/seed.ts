@@ -1,13 +1,16 @@
 import { PrismaClient, Role, PropertyStatus } from "@prisma/client";
-import bcrypt from "bcryptjs";
+import { assertDemoSeedAllowed } from "./seed-guard";
+import { hashPassword } from "../src/lib/password";
 
 const prisma = new PrismaClient();
 
 async function main() {
+  // Block production and Vercel environments before any database access.
+  assertDemoSeedAllowed();
   console.log("🌱 Starting seed...");
 
-  // Demo accounts for local development only. Never run this seed in production.
-  const hashedPassword = await bcrypt.hash("password123", 10);
+  // Demo accounts for local development and disposable test databases only.
+  const hashedPassword = await hashPassword("password123");
 
   // =====================
   // ADMIN
