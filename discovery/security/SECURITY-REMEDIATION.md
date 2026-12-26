@@ -2,6 +2,8 @@
 
 Date: 2026-12-26
 Branch: `security/production-demo-account-remediation` (from `main` @ `dd73417aa14b0af58b824982033cb07ca1205723`)
+Pull request: **#13** — https://github.com/Zakariaa-Adli/ZKR-Estate/pull/13 (open; do not merge until production owner actions are complete and verified)
+Code commits: `81c020c` (seed guard and security tests), `fa5941b` (documentation and owner runbook); this report's evidence files are in `discovery/security/evidence/`.
 Production: `https://zkr-estate.vercel.app` (still deployed at `dd73417`; no production data or secrets were changed by this branch)
 
 ## 1. Status summary
@@ -120,7 +122,7 @@ Result: **22/22 checks passed**.
 - Replacement USER was redirected from `/admin`, got 401 from `/api/users` and property creation, and loaded `/api/favorites` 200.
 - Public `/api/properties` returned all 9 listings, owned only by the replacement agent; homepage still rendered "Current selection".
 
-Rehearsal limitation: synthetic local addresses were used only in the disposable schema; they are not production identities. Production still needs real owner-approved accounts.
+Rehearsal limitation: synthetic local addresses were used only in the disposable schema; they are not production identities. Production still needs real owner-approved accounts. Evidence files: `discovery/security/evidence/rehearsal-results.json`, `discovery/security/evidence/csp-enforcement-probe.json`, `discovery/security/evidence/verification-summary.txt`.
 
 ## 5. Database backup and transfer evidence
 
