@@ -57,7 +57,7 @@ export default async function AdminHelpPage() {
               key={faq.q}
               className="group border-b border-line py-4 [&_summary::-webkit-details-marker]:hidden"
             >
-              <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-fg">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-fg">
                 {faq.q}
                 <span
                   aria-hidden="true"

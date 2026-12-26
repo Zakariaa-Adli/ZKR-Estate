@@ -47,7 +47,7 @@ export function PropertyCard({
               alt=""
               fill
               priority={priority}
-              sizes="(max-width: 479px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 50vw, 400px"
+              sizes="(max-width: 479px) 100vw, (max-width: 1279px) 50vw, 420px"
               className="object-cover transition-transform duration-media ease-standard group-hover:scale-[1.03] motion-safe-transform"
             />
           </Link>
@@ -63,7 +63,7 @@ export function PropertyCard({
           </Link>
         )}
 
-        <div className="pointer-events-none absolute start-3 top-3 z-10 flex flex-wrap gap-1.5">
+        <div className="pointer-events-none absolute start-3 top-3 z-10 flex max-w-[calc(100%-4.5rem)] flex-wrap gap-1.5">
           <Badge tone={status.tone} className="shadow-xs">
             {statusLabel}
           </Badge>
@@ -96,7 +96,7 @@ export function PropertyCard({
         <h3 className="mt-1.5 font-display text-[1.25rem] font-semibold leading-snug tracking-[-0.005em] text-fg sm:text-[1.3125rem]">
           <Link
             href={`/properties/${property.id}`}
-            className="line-clamp-2 rounded-xs decoration-1 underline-offset-4 group-hover:underline"
+            className="line-clamp-2 rounded-xs py-2.5 -my-2.5 decoration-1 underline-offset-4 group-hover:underline"
           >
             {title}
           </Link>

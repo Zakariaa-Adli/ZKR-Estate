@@ -202,7 +202,7 @@ function ChartCard({
         onClick={() => setShowData((value) => !value)}
         aria-expanded={showData}
         aria-controls={`data-${variant}`}
-        className="mt-3 inline-flex min-h-10 items-center text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
+        className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
       >
         {showData
           ? t("Hide data", "Masquer les données", "إخفاء البيانات", "Ocultar datos")

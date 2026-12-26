@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Calendar,
   CheckCircle2,
@@ -60,6 +60,7 @@ export function AgentCard({
   const router = useRouter();
   const pathname = usePathname();
 
+  const [footerVisible, setFooterVisible] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [messageError, setMessageError] = useState<string | null>(null);
@@ -79,6 +80,19 @@ export function AgentCard({
     initialFavorite: isFavorite,
     isAuthenticated: Boolean(user)
   });
+
+  // Hide the fixed action bar while the page footer is in view so the footer
+  // is never covered by it at the end of the page.
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => setFooterVisible(Boolean(entries[0]?.isIntersecting)),
+      { threshold: 0 }
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   const requireLogin = () => {
     router.push(`/login?callbackUrl=${encodeURIComponent(pathname || `/properties/${propertyId}`)}`);
@@ -246,15 +260,15 @@ export function AgentCard({
           <div className="mt-4 space-y-2 text-sm">
             <a
               href={`mailto:${agent.email}`}
-              className="flex items-start gap-2 rounded-sm text-fg underline-offset-4 hover:underline"
+              className="flex min-h-11 items-center gap-2 rounded-sm text-fg underline-offset-4 hover:underline"
             >
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+              <Mail className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
               <span className="min-w-0 break-all">{agent.email}</span>
             </a>
             {agent.phone ? (
               <a
                 href={`tel:${agent.phone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-2 rounded-sm text-fg underline-offset-4 hover:underline"
+                className="flex min-h-11 items-center gap-2 rounded-sm text-fg underline-offset-4 hover:underline"
               >
                 <Phone className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                 <bdi dir="ltr">{agent.phone}</bdi>
@@ -296,6 +310,7 @@ export function AgentCard({
       </div>
 
       {/* Mobile sticky action bar */}
+      {footerVisible ? null : (
       <div className="stack-safe fixed inset-x-0 bottom-0 z-30 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line bg-surface px-4 pt-3 lg:hidden">
         <p className="tabular min-w-0 flex-1 font-display text-lg font-semibold leading-tight text-terra-deep dark:text-terra">
           <bdi dir="ltr" className="whitespace-nowrap">{priceParts.amount}</bdi>
@@ -328,6 +343,7 @@ export function AgentCard({
           {t("Request a viewing", "Demander une visite", "طلب زيارة", "Solicitar una visita")}
         </Button>
       </div>
+      )}
 
       <Modal
         open={contactOpen}

@@ -146,7 +146,7 @@ export default function AdminSettingsPage() {
             required
           />
 
-          <div className="flex items-start justify-between gap-4 rounded-md border border-line bg-subtle px-4 py-3">
+          <div className="flex items-center justify-between gap-4 rounded-md border border-line bg-subtle px-4 py-3">
             <div className="min-w-0">
               <p id="maintenance-label" className="text-sm font-semibold text-fg">
                 {t("Maintenance mode", "Mode maintenance", "وضع الصيانة", "Modo mantenimiento")}
@@ -163,18 +163,23 @@ export default function AdminSettingsPage() {
               onClick={() =>
                 setSettings({ ...settings, maintenanceMode: !settings.maintenanceMode })
               }
-              className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-fast ${
-                settings.maintenanceMode ? "bg-terra" : "bg-control"
-              }`}
+              className="relative inline-flex h-11 w-12 shrink-0 items-center justify-center rounded-sm"
             >
               <span
                 aria-hidden="true"
-                className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
-                  settings.maintenanceMode
-                    ? "translate-x-5 rtl:-translate-x-5"
-                    : "translate-x-0.5 rtl:-translate-x-0.5"
+                className={`relative h-6 w-11 rounded-full transition-colors duration-fast ${
+                  settings.maintenanceMode ? "bg-terra" : "bg-control"
                 }`}
-              />
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
+                    settings.maintenanceMode
+                      ? "translate-x-5 rtl:-translate-x-5"
+                      : "translate-x-0.5 rtl:-translate-x-0.5"
+                  }`}
+                />
+              </span>
             </button>
           </div>
 

@@ -129,7 +129,7 @@ export default function AdminPropertiesPage() {
         <div className="min-w-0">
           <Link
             href={`/properties/${row.id}`}
-            className="font-semibold text-fg underline-offset-4 hover:underline"
+            className="inline-block py-3 -my-3 font-semibold text-fg underline-offset-4 hover:underline"
           >
             {row.title}
           </Link>
@@ -206,7 +206,7 @@ export default function AdminPropertiesPage() {
             onChange={(event) => setSearch(event.target.value)}
           />
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:flex sm:shrink-0">
+        <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:shrink-0">
           <Select
             aria-label={t("Filter by status", "Filtrer par statut", "تصفية حسب الحالة", "Filtrar por estado")}
             value={statusFilter}

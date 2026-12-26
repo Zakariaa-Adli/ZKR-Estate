@@ -104,14 +104,14 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-page pb-28 lg:pb-16">
+    <div className="min-h-screen bg-page pb-[calc(9rem_+_env(safe-area-inset-bottom))] sm:pb-[calc(5.5rem_+_env(safe-area-inset-bottom))] lg:pb-16">
       <div className="container-app py-6 md:py-10">
         <nav aria-label={t("Breadcrumb", "Fil d'Ariane", "مسار التنقل", "Migas de pan")} className="mb-4">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
             <li>
               <Link
                 href="/"
-                className="inline-flex min-h-9 items-center underline-offset-4 hover:text-fg hover:underline"
+                className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-fg hover:underline"
               >
                 {t("Home", "Accueil", "الرئيسية", "Inicio")}
               </Link>
@@ -120,7 +120,7 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
             <li>
               <Link
                 href="/properties"
-                className="inline-flex min-h-9 items-center underline-offset-4 hover:text-fg hover:underline"
+                className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-fg hover:underline"
               >
                 {t("Properties", "Biens", "العقارات", "Inmuebles")}
               </Link>
@@ -129,7 +129,7 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
             <li>
               <Link
                 href={`/properties?city=${encodeURIComponent(property.city)}`}
-                className="inline-flex min-h-9 items-center underline-offset-4 hover:text-fg hover:underline"
+                className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-fg hover:underline"
               >
                 {property.city}
               </Link>
@@ -155,7 +155,7 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
               {formatDate(property.createdAt, locale, false)}
             </span>
           </div>
-          <h1 className="mt-3 font-display text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.015em] text-fg md:text-[3rem]">
+          <h1 className="mt-3 font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.015em] text-fg xs:text-[2.25rem] md:text-[3rem]">
             {property.title}
           </h1>
           <p className="mt-2 flex items-center gap-1.5 text-base text-muted">

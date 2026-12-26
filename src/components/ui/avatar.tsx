@@ -24,7 +24,7 @@ export function Avatar({ name, src, size = 40, className }: AvatarProps) {
   return (
     <span
       aria-hidden="true"
-      style={{ ...dimension, fontSize: Math.max(11, Math.round(size * 0.34)) }}
+      style={{ ...dimension, fontSize: Math.max(12, Math.round(size * 0.34)) }}
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-full bg-zellige-subtle font-semibold text-zellige-dark",
         className

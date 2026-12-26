@@ -36,7 +36,7 @@ export function LanguageSwitch({
   const menuId = useId();
   const labelId = useId();
   const current = LOCALE_META[locale];
-  const triggerLabel = `${t("Language", "Langue", "اللغة", "Idioma")}: ${current.label} (${current.short})`;
+  const triggerLabel = `${current.short} — ${t("Language", "Langue", "اللغة", "Idioma")}: ${current.label}`;
 
   useEffect(() => {
     if (!open) return;

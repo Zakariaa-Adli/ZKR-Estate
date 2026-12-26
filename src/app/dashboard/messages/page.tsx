@@ -239,7 +239,7 @@ export default function MessagesPage() {
                           </span>
                           <time
                             dateTime={new Date(conversation.last.createdAt).toISOString()}
-                            className="shrink-0 text-[11px] text-muted"
+                            className="shrink-0 text-xs text-muted"
                           >
                             {formatDate(conversation.last.createdAt, locale, false)}
                           </time>
@@ -310,7 +310,7 @@ export default function MessagesPage() {
                           <time
                             dateTime={new Date(message.createdAt).toISOString()}
                             className={cn(
-                              "mt-1.5 block text-[11px]",
+                              "mt-1.5 block text-xs",
                               mine ? "text-on-ink-muted" : "text-muted"
                             )}
                           >

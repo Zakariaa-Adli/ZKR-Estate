@@ -47,7 +47,7 @@ export function BrandLogo({
     <Link
       href={href}
       aria-label={label}
-      className="inline-flex shrink-0 items-center gap-2.5 rounded-sm"
+      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2.5 rounded-sm"
     >
       <LogoMark size={size} />
       <span
