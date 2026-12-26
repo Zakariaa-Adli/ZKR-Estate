@@ -39,17 +39,18 @@ export default async function AuthLayout({
       />
 
       <header className="relative z-10">
-        <div className="mx-auto flex h-14 w-full max-w-content items-center justify-between gap-1 px-3 sm:h-16 sm:gap-3 sm:px-6 md:h-[72px] lg:px-8">
+        <div className="mx-auto flex h-14 w-full max-w-content items-center justify-between gap-1 px-2.5 xs:gap-2 sm:h-16 sm:gap-3 sm:px-6 md:h-[72px] lg:px-8">
           <BrandLogo
             href="/"
             label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")}
             size={34}
+            textClassName="hidden xs:inline"
           />
-          <div className="flex items-center gap-0.5 sm:gap-1.5">
+          <div className="flex shrink-0 items-center gap-0 sm:gap-1.5">
             <Link
               href="/"
               aria-label={t("Back to site", "Retour au site", "العودة إلى الموقع", "Volver al sitio")}
-              className="inline-flex h-11 items-center gap-1.5 rounded-sm px-2.5 text-sm font-medium text-on-ink-muted transition-colors duration-fast hover:text-on-ink sm:px-3"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-sm px-2 text-sm font-medium text-on-ink-muted transition-colors duration-fast hover:text-on-ink sm:px-3"
             >
               <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               <span className="hidden sm:inline">

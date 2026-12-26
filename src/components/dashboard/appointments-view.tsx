@@ -223,7 +223,7 @@ export function AppointmentsView({ mode }: { mode: "personal" | "admin" }) {
                     <h2 className="font-display text-lg font-semibold leading-snug text-fg">
                       <Link
                         href={`/properties/${appointment.property.id}`}
-                        className="underline-offset-4 hover:underline"
+                        className="inline-block py-2.5 -my-2.5 underline-offset-4 hover:underline"
                       >
                         {appointment.property.title}
                       </Link>

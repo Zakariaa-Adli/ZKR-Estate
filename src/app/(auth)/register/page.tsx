@@ -199,7 +199,7 @@ export default function RegisterPage() {
         {t("Already have an account?", "Déjà un compte ?", "لديك حساب بالفعل؟", "¿Ya tienes una cuenta?")}{" "}
         <Link
           href="/login"
-          className="inline-flex min-h-11 items-center font-semibold text-zellige underline underline-offset-4 hover:text-fg dark:text-zellige-light"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center font-semibold text-zellige underline underline-offset-4 hover:text-fg dark:text-zellige-light"
         >
           {t("Sign in", "Se connecter", "تسجيل الدخول", "Iniciar sesión")}
         </Link>

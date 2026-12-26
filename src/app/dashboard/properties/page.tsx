@@ -243,7 +243,7 @@ export default function MyPropertiesPage() {
         <div className="min-w-0">
           <Link
             href={`/properties/${row.id}`}
-            className="font-semibold text-fg underline-offset-4 hover:underline"
+            className="inline-block py-3 -my-3 font-semibold text-fg underline-offset-4 hover:underline"
           >
             {row.title}
           </Link>
@@ -491,7 +491,7 @@ export default function MyPropertiesPage() {
               {...register("price", { valueAsNumber: true })}
             />
           </div>
-          <div className="grid grid-cols-3 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             <Input
               label={t("Bedrooms", "Chambres", "الغرف", "Dormitorios")}
               type="number"
@@ -514,17 +514,19 @@ export default function MyPropertiesPage() {
               required
               {...register("bathrooms", { valueAsNumber: true })}
             />
-            <Input
-              label={t("Surface area (m²)", "Surface (m²)", "المساحة (م²)", "Superficie (m²)")}
-              type="number"
-              dir="ltr"
-              inputMode="numeric"
-              min={0}
-              step={1}
-              error={errors.area ? errorMap.area : undefined}
-              required
-              {...register("area", { valueAsNumber: true })}
-            />
+            <div className="col-span-2 sm:col-span-1">
+              <Input
+                label={t("Surface area (m²)", "Surface (m²)", "المساحة (م²)", "Superficie (m²)")}
+                type="number"
+                dir="ltr"
+                inputMode="numeric"
+                min={0}
+                step={1}
+                error={errors.area ? errorMap.area : undefined}
+                required
+                {...register("area", { valueAsNumber: true })}
+              />
+            </div>
           </div>
           <Textarea
             label={t("Description", "Description", "الوصف", "Descripción")}

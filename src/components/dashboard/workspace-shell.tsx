@@ -163,7 +163,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
         ) : null}
       </nav>
 
-      <div className="border-t border-white/10 px-3 py-3">
+      <div className="border-t border-white/10 px-3 pt-3 pb-[calc(0.75rem_+_env(safe-area-inset-bottom))]">
         <div className="flex items-center gap-3 rounded-sm px-1 py-1.5 lg:px-2">
           <Avatar
             name={user.name}
@@ -204,12 +204,12 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
 
       <aside className="sticky top-0 hidden h-dvh shrink-0 flex-col bg-ink-atl text-on-ink md:flex md:w-[76px] lg:w-[248px]">
         <div className="flex h-16 items-center justify-center border-b border-white/10 px-3 lg:justify-start lg:px-5">
-          <span className="lg:hidden">
-            <BrandLogo href="/" label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")} size={34} />
-          </span>
-          <span className="hidden lg:inline-flex">
-            <BrandLogo href="/" label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")} size={34} />
-          </span>
+          <BrandLogo
+            href="/"
+            label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")}
+            size={34}
+            textClassName="hidden lg:inline"
+          />
         </div>
         {renderNav()}
       </aside>
@@ -247,7 +247,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 flex h-16 items-center gap-1 border-b border-line bg-page px-2 sm:gap-2 sm:px-6">
+        <header className="sticky top-0 z-10 flex h-16 items-center gap-0.5 border-b border-line bg-page px-1 sm:gap-2 sm:px-6">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
@@ -266,10 +266,10 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
             />
           </span>
 
-          <div className="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+          <div className="ms-auto flex shrink-0 items-center gap-0 sm:gap-1">
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center gap-2 rounded-sm px-2.5 text-sm font-medium text-muted hover:bg-subtle hover:text-fg"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-sm px-2.5 text-sm font-medium text-muted hover:bg-subtle hover:text-fg"
             >
               <Home className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">{t("Back to site", "Retour au site", "العودة إلى الموقع", "Volver al sitio")}</span>

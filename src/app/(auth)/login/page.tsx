@@ -158,7 +158,7 @@ export default function LoginPage() {
         {t("No account yet?", "Pas encore de compte ?", "ليس لديك حساب بعد؟", "¿Aún no tienes cuenta?")}{" "}
         <Link
           href="/register"
-          className="inline-flex min-h-11 items-center font-semibold text-zellige underline underline-offset-4 hover:text-fg dark:text-zellige-light"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center font-semibold text-zellige underline underline-offset-4 hover:text-fg dark:text-zellige-light"
         >
           {t("Create an account", "Créer un compte", "إنشاء حساب", "Crear una cuenta")}
         </Link>
