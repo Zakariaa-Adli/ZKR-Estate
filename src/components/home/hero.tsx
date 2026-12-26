@@ -37,7 +37,7 @@ export function Hero({ t, user }: HeroProps) {
         className="-z-10 absolute inset-0 bg-[linear-gradient(180deg,rgba(13,31,34,0.62)_0%,rgba(13,31,34,0.54)_45%,rgba(13,31,34,0.86)_100%)]"
       />
 
-      <div className="container-app pb-12 pt-12 sm:pb-14 sm:pt-14 md:pb-16 md:pt-16 lg:pb-20 lg:pt-20">
+      <div className="container-app pb-10 pt-10 sm:pb-14 sm:pt-14 md:pb-16 md:pt-16 lg:pb-20 lg:pt-20">
         <div className="mx-auto max-w-4xl text-center">
           <p className="flex items-center justify-center gap-2 text-[13px] font-semibold text-zellige-light sm:text-sm">
             <ZelligeStar className="text-zellige-light" />
@@ -46,7 +46,7 @@ export function Hero({ t, user }: HeroProps) {
 
           <h1
             id="hero-heading"
-            className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.1] tracking-[-0.015em] text-on-ink xs:text-[2.625rem] sm:text-[3.25rem] sm:leading-[1.05] lg:text-[4rem] xl:text-[4.5rem]"
+            className="mt-4 text-balance font-display text-[2rem] font-semibold leading-[1.08] tracking-[-0.015em] text-on-ink xs:mt-5 xs:text-[2.25rem] sm:text-[3.25rem] sm:leading-[1.05] lg:text-[4rem] xl:text-[4.5rem]"
           >
             <span className="block">
               {t("Find a place you'll love to", "Trouvez un lieu que vous aimerez", "اعثر على مكان تحب", "Encuentra un lugar que te encante")}
@@ -56,11 +56,11 @@ export function Hero({ t, user }: HeroProps) {
             </span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-on-ink/90 sm:mt-6 sm:text-[18px] lg:text-[19px]">
+          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-on-ink/90 xs:mt-5 xs:text-base sm:mt-6 sm:text-[18px] lg:text-[19px]">
             {t("Discover thousands of properties for sale and rent. Connect directly with verified agents and book viewings in minutes.", "Découvrez des milliers de biens à vendre ou à louer. Contactez directement des agents vérifiés et réservez vos visites en quelques minutes.", "اكتشف آلاف العقارات للبيع والكراء. تواصل مباشرة مع وكلاء موثوقين واحجز زياراتك في دقائق.", "Descubre miles de inmuebles en venta y alquiler. Contacta directamente con agentes verificados y reserva visitas en minutos.")}
           </p>
 
-          <div className="mx-auto mt-6 flex w-full max-w-xs flex-col items-stretch gap-3 sm:mt-7 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
+          <div className="mx-auto mt-5 flex w-full max-w-xs flex-col items-stretch gap-3 sm:mt-7 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
             <Link
               href="/properties"
               className={buttonStyles(
@@ -85,7 +85,7 @@ export function Hero({ t, user }: HeroProps) {
           </div>
         </div>
 
-        <div className="mx-auto mt-8 max-w-5xl text-start sm:mt-10 lg:mt-11">
+        <div className="mx-auto mt-7 max-w-5xl text-start sm:mt-10 lg:mt-11">
           <p className="mb-2.5 flex items-center gap-2 text-[13px] font-semibold text-on-ink/90">
             <ZelligeStar className="text-zellige-light" />
             {t("Property search", "Recherche de biens", "البحث عن العقارات", "Búsqueda de inmuebles")}

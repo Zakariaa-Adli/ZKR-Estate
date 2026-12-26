@@ -65,7 +65,7 @@ function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
                 aria-pressed={selected}
                 onClick={() => set("status", option.value)}
                 className={cn(
-                  "min-h-10 rounded-xs px-2 text-[13px] font-semibold transition-colors duration-fast",
+                  "min-h-11 rounded-xs px-2 text-[13px] font-semibold transition-colors duration-fast",
                   selected
                     ? "bg-surface text-fg shadow-xs"
                     : "text-muted hover:text-fg"
@@ -105,7 +105,7 @@ function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
         ]}
       />
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 xs:grid-cols-2">
         <Input
           label={t("Min budget (MAD)", "Budget min (MAD)", "الميزانية الدنيا (MAD)", "Presupuesto mín. (MAD)")}
           type="number"
@@ -135,7 +135,7 @@ function FilterFields({ values, onChange, rangeError, t }: FilterFieldsProps) {
         </p>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 xs:grid-cols-2">
         <Select
           label={t("Bedrooms", "Chambres", "الغرف", "Dormitorios")}
           value={values.bedrooms}
@@ -178,6 +178,7 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
   const [values, setValues] = useState<FilterValues>(initial);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [rangeError, setRangeError] = useState<string | null>(null);
+  const sheetFormId = useId();
 
   const activeCount = [
     values.city.trim(),
@@ -258,7 +259,7 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-sm px-2 text-xs font-semibold text-zellige hover:bg-subtle dark:text-zellige-light"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-sm px-2 text-xs font-semibold text-zellige hover:bg-subtle dark:text-zellige-light"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("Reset", "Réinitialiser", "إعادة تعيين", "Restablecer")}
@@ -299,22 +300,24 @@ export function PropertyFilters({ initial }: PropertyFiltersProps) {
           onClose={() => setSheetOpen(false)}
           title={t("Filter properties", "Filtrer les biens", "تصفية العقارات", "Filtrar inmuebles")}
           size="md"
+          footer={
+            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+              <Button type="button" variant="secondary" onClick={reset}>
+                {t("Reset", "Réinitialiser", "إعادة تعيين", "Restablecer")}
+              </Button>
+              <Button type="submit" form={sheetFormId} className="sm:min-w-40">
+                {t("Apply", "Appliquer", "تطبيق", "Aplicar")}
+              </Button>
+            </div>
+          }
         >
-          <form onSubmit={apply} noValidate>
+          <form id={sheetFormId} onSubmit={apply} noValidate>
             <FilterFields
               values={values}
               onChange={setValues}
               rangeError={rangeError}
               t={t}
             />
-            <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
-              <Button type="button" variant="secondary" onClick={reset}>
-                {t("Reset", "Réinitialiser", "إعادة تعيين", "Restablecer")}
-              </Button>
-              <Button type="submit" className="sm:min-w-40">
-                {t("Apply", "Appliquer", "تطبيق", "Aplicar")}
-              </Button>
-            </div>
           </form>
         </Modal>
       </div>

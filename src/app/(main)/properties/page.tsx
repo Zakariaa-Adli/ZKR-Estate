@@ -224,7 +224,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
             <li>
               <Link
                 href="/"
-                className="inline-flex min-h-9 items-center underline-offset-4 hover:text-fg hover:underline"
+                className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-fg hover:underline"
               >
                 {t("Home", "Accueil", "الرئيسية", "Inicio")}
               </Link>
@@ -288,7 +288,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
                     key={chip.key}
                     href={chip.href}
                     aria-label={`${t("Remove filter", "Retirer le filtre", "إزالة عامل التصفية", "Quitar filtro")} ${chip.label}`}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-line bg-surface px-2.5 text-xs font-medium text-fg transition-colors duration-fast hover:border-control hover:bg-subtle"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-line bg-surface px-2.5 text-xs font-medium text-fg transition-colors duration-fast hover:border-control hover:bg-subtle"
                   >
                     {chip.label}
                     <X className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
@@ -296,7 +296,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
                 ))}
                 <Link
                   href="/properties"
-                  className="inline-flex min-h-10 items-center px-2 text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
+                  className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-zellige underline underline-offset-4 dark:text-zellige-light"
                 >
                   {t("Clear all", "Tout effacer", "مسح الكل", "Borrar todo")}
                 </Link>
@@ -332,14 +332,14 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
                 }
               />
             ) : (
-              <div className="grid gap-x-5 gap-y-9 min-[420px]:grid-cols-2 xl:grid-cols-3 xl:gap-x-6 xl:gap-y-10">
+              <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3 xl:gap-x-6 xl:gap-y-10">
                 {properties.map((property, index) => (
                   <PropertyCard
                     key={property.id}
                     property={property}
                     isAuthenticated={Boolean(user)}
                     isFavorite={favoriteIds.has(property.id)}
-                    priority={index < 3}
+                    priority={index === 0}
                   />
                 ))}
               </div>

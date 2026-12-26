@@ -61,7 +61,7 @@ export function HeroSearch() {
           <div
             role="group"
             aria-labelledby={`${listId}-transaction`}
-            className="inline-flex h-12 w-full items-center rounded-sm border border-line bg-white/55 p-1 dark:bg-subtle sm:w-auto"
+            className="inline-flex h-12 w-full items-center rounded-sm border border-line bg-white/55 p-0.5 dark:bg-subtle sm:w-auto"
           >
             {(
               [
@@ -77,7 +77,7 @@ export function HeroSearch() {
                   aria-pressed={selected}
                   onClick={() => setStatus(option.value)}
                   className={cn(
-                    "min-h-10 flex-1 rounded-xs px-5 text-sm transition-colors duration-fast sm:flex-none",
+                    "min-h-11 flex-1 rounded-xs px-5 text-sm transition-colors duration-fast sm:flex-none",
                     selected
                       ? "bg-fg font-semibold text-page shadow-xs"
                       : "font-medium text-muted hover:text-fg"
@@ -168,11 +168,11 @@ export function HeroSearch() {
               value={maxPrice}
               onChange={(event) => setMaxPrice(event.target.value)}
               aria-describedby={`${listId}-budget-unit`}
-              className="field-control h-12 pl-3 pr-16 text-start text-base md:h-12 md:text-sm bg-white/90 dark:bg-surface"
+              className="field-control h-12 pl-3 pr-11 text-start text-base md:h-12 md:text-sm sm:pr-16 bg-white/90 dark:bg-surface"
             />
             <span
               id={`${listId}-budget-unit`}
-              className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-xs font-semibold text-muted"
+              className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold text-muted sm:pr-3.5"
             >
               MAD
             </span>
