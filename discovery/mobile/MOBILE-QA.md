@@ -2,6 +2,7 @@
 
 Date: 2026-12-26
 Branch: `fix/mobile-responsive-experience` (base `main` @ `f4bd542`)
+Pull request: **#12** — https://github.com/Zakariaa-Adli/ZKR-Estate/pull/12 (open for owner review; not merged)
 Scope: frontend mobile responsiveness across the full product, all four languages, light and dark themes, without changing backend behavior, schema, auth logic, API contracts or the production deployment.
 Production was inspected read-only only. Nothing was changed on production (accounts, data, credentials, `AUTH_SECRET`, deployment settings).
 
@@ -24,7 +25,7 @@ Related documents in this folder:
 | `19ff972` | Improve global mobile touch targets, overlays and navigation |
 | `2f056ee` | Refine mobile hero, property search, listings and detail |
 | `7cd332e` | Improve auth, workspace and dashboard mobile layouts |
-| (this document's commit) | Add mobile audit, QA evidence and screenshots |
+| `6b225ad` | Add mobile audit, QA evidence and screenshots |
 
 User-owned files present before this task (`public/logo/zkr.jpg`, `AGENTS.md`, `discovery/m7/_inspect/`, local `.env`) were not staged or modified.
 
