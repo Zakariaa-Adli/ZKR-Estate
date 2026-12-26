@@ -64,6 +64,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={{ showToast }}>
       {children}
       <div
+        role="region"
         aria-label={t("Notifications", "Notifications", "الإشعارات", "Notificaciones")}
         className="pointer-events-none fixed inset-x-4 top-4 z-[60] flex flex-col gap-2 sm:inset-x-auto sm:bottom-6 sm:end-6 sm:top-auto sm:w-full sm:max-w-sm"
       >

@@ -39,22 +39,22 @@ export function Footer() {
           </h2>
           <ul className="mt-3 space-y-1 text-sm text-on-ink-muted">
             <li>
-              <Link href="/" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+              <Link href="/" className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-on-ink hover:underline">
                 {t("Home", "Accueil", "الرئيسية", "Inicio")}
               </Link>
             </li>
             <li>
-              <Link href="/properties" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+              <Link href="/properties" className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-on-ink hover:underline">
                 {t("All properties", "Tous les biens", "كل العقارات", "Todos los inmuebles")}
               </Link>
             </li>
             <li>
-              <Link href="/properties?status=FOR_SALE" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+              <Link href="/properties?status=FOR_SALE" className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-on-ink hover:underline">
                 {t("Buy", "Acheter", "شراء", "Comprar")}
               </Link>
             </li>
             <li>
-              <Link href="/properties?status=FOR_RENT" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+              <Link href="/properties?status=FOR_RENT" className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-on-ink hover:underline">
                 {t("Rent", "Louer", "كراء", "Alquilar")}
               </Link>
             </li>
@@ -67,17 +67,17 @@ export function Footer() {
           </h2>
           <ul className="mt-3 space-y-1 text-sm text-on-ink-muted">
             <li>
-              <Link href="/login" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+              <Link href="/login" className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-on-ink hover:underline">
                 {t("Sign in", "Connexion", "تسجيل الدخول", "Iniciar sesión")}
               </Link>
             </li>
             <li>
-              <Link href="/register" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+              <Link href="/register" className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-on-ink hover:underline">
                 {t("Create an account", "Créer un compte", "إنشاء حساب", "Crear una cuenta")}
               </Link>
             </li>
             <li>
-              <Link href="/dashboard" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-on-ink hover:underline">
+              <Link href="/dashboard" className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-on-ink hover:underline">
                 {t("Dashboard", "Tableau de bord", "لوحة التحكم", "Panel")}
               </Link>
             </li>
@@ -92,7 +92,7 @@ export function Footer() {
             <li>
               <a
                 href={CONTACT_PHONE_HREF}
-                className="inline-flex min-h-10 items-center gap-2 underline-offset-4 hover:text-on-ink hover:underline"
+                className="inline-flex min-h-11 min-w-11 items-center gap-2 underline-offset-4 hover:text-on-ink hover:underline"
               >
                 <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <bdi dir="ltr">{CONTACT_PHONE_DISPLAY}</bdi>
@@ -101,7 +101,7 @@ export function Footer() {
             <li>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex min-h-10 items-center gap-2 break-all underline-offset-4 hover:text-on-ink hover:underline"
+                className="inline-flex min-h-11 min-w-11 items-center gap-2 break-all underline-offset-4 hover:text-on-ink hover:underline"
               >
                 <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {CONTACT_EMAIL}

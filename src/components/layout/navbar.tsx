@@ -143,7 +143,7 @@ export function Navbar({ user }: NavbarProps) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label={t("Search for a property", "Rechercher un bien", "البحث عن عقار", "Buscar un inmueble")}
+              aria-label={`${t("Search", "Rechercher", "بحث", "Buscar")} — ${t("Search for a property", "Rechercher un bien", "البحث عن عقار", "Buscar un inmueble")}`}
               className="hidden h-11 items-center gap-2 rounded-sm border border-white/20 px-3 text-sm text-on-ink-muted transition-colors duration-fast hover:border-white/40 hover:text-on-ink md:inline-flex"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
@@ -230,7 +230,7 @@ export function Navbar({ user }: NavbarProps) {
                 </Link>
                 <Link
                   href="/register"
-                  className="inline-flex min-h-10 items-center rounded-sm bg-terra px-3.5 text-sm font-semibold text-white hover:bg-terra-hover"
+                  className="inline-flex min-h-11 items-center rounded-sm bg-terra px-3.5 text-sm font-semibold text-white hover:bg-terra-hover"
                 >
                   {t("Create an account", "Créer un compte", "إنشاء حساب", "Crear una cuenta")}
                 </Link>
@@ -310,7 +310,7 @@ export function Navbar({ user }: NavbarProps) {
               <button
                 type="button"
                 onClick={(event) => submitSearch(event)}
-                className="inline-flex min-h-9 items-center rounded-sm bg-terra px-3 text-xs font-semibold text-white hover:bg-terra-hover"
+                className="inline-flex min-h-11 shrink-0 items-center rounded-sm bg-terra px-4 text-xs font-semibold text-white hover:bg-terra-hover"
               >
                 {t("Search", "Rechercher", "بحث", "Buscar")}
               </button>
@@ -332,7 +332,7 @@ export function Navbar({ user }: NavbarProps) {
             aria-modal="true"
             aria-label={t("Navigation menu", "Menu de navigation", "قائمة التنقل", "Menú de navegación")}
             tabIndex={-1}
-            className="absolute inset-y-0 start-0 flex w-[min(320px,88vw)] flex-col overflow-y-auto bg-surface p-4 text-fg shadow-md"
+            className="stack-safe absolute inset-y-0 start-0 flex w-[min(320px,88vw)] flex-col overflow-y-auto overscroll-contain bg-surface p-4 text-fg shadow-md"
           >
             <div className="flex items-center justify-between gap-2">
               <BrandLogo
