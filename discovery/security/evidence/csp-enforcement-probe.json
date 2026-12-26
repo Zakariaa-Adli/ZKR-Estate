@@ -1,0 +1,187 @@
+{
+  "allPass": false,
+  "results": [
+    {
+      "label": "390-home",
+      "path": "/",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "390-properties",
+      "path": "/properties",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "390-detail",
+      "path": "/properties/seed-property-9",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "390-login",
+      "path": "/login",
+      "status": 200,
+      "csp": [
+        "script-src blocked eval"
+      ],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "390-register",
+      "path": "/register",
+      "status": 200,
+      "csp": [
+        "script-src blocked eval"
+      ],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-home",
+      "path": "/",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-properties",
+      "path": "/properties",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-detail",
+      "path": "/properties/seed-property-9",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-login",
+      "path": "/login",
+      "status": 200,
+      "csp": [
+        "script-src blocked eval"
+      ],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-register",
+      "path": "/register",
+      "status": 200,
+      "csp": [
+        "script-src blocked eval"
+      ],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "390-home-interactions",
+      "path": "/",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-home-controls",
+      "path": "/",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "390-login-ui",
+      "path": "/login",
+      "status": 200,
+      "csp": [
+        "script-src blocked eval"
+      ],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "390-dashboard",
+      "path": "/dashboard",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "390-dashboard-properties",
+      "path": "/dashboard/properties",
+      "status": 200,
+      "csp": [
+        "script-src blocked eval"
+      ],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "390-properties-filter",
+      "path": "/properties",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-admin-login",
+      "path": "/login",
+      "status": 200,
+      "csp": [
+        "script-src blocked eval"
+      ],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-admin",
+      "path": "/admin",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-admin-properties",
+      "path": "/admin/properties",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-admin-settings",
+      "path": "/admin/settings",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    },
+    {
+      "label": "1440-admin-users",
+      "path": "/admin/users",
+      "status": 200,
+      "csp": [],
+      "errors": [],
+      "overflow": 0
+    }
+  ]
+}

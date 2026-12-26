@@ -229,12 +229,14 @@ Or point `DATABASE_URL` at your own PostgreSQL instance.
 ```bash
 npx prisma generate
 npm run db:migrate      # applies the SQL migrations in prisma/migrations
-npm run db:seed         # demo accounts + 9 sample properties
+npm run db:seed         # demo accounts + 9 sample properties (local/test only)
 ```
+
+`npm run db:seed` refuses to run when `NODE_ENV=production` or any Vercel environment (`VERCEL_ENV` / `VERCEL`) is detected. It is only for local development and disposable test databases. Never point it at production.
 
 For a quick throwaway database, `npm run db:push` syncs the schema directly instead of running migrations.
 
-**Local demo accounts** (created only by the seed script — never run this seed in production):
+**Local demo accounts** (created only by the seed script for local development and disposable test databases):
 
 | Role | Email | Password |
 | --- | --- | --- |
@@ -310,7 +312,7 @@ Verified on the stacked evolution branches on 2026-12-25 (baseline `main` `d0f40
 - Passwords are hashed with bcrypt; Zod validates inputs; role checks run on server pages and API handlers.
 - Login, registration, favorites and appointment endpoints are rate-limited in PostgreSQL (fails open on database errors by design).
 - Security headers are set in `next.config.mjs`; the Content-Security-Policy is currently **report-only** (`Content-Security-Policy-Report-Only`) with `'unsafe-inline'` scripts/styles, so it observes but does not block. Enforcing it requires nonce/hash work in a staging deployment.
-- The seed script creates demo accounts with a shared password (`password123`) for **local development only**. Never run it against a public database. The live demo currently shows sample listings; the owner should confirm that no default demo accounts remain active on the deployment.
+- The seed script creates local demo accounts with a shared password for **local development and disposable test databases only**. It now blocks `NODE_ENV=production` and every Vercel environment before any database access. Deleting the seeded agent would cascade-delete its listings, so production account replacement must transfer property ownership first. Production demo-account removal and `AUTH_SECRET` rotation are tracked as owner actions in [`discovery/security/SECURITY-REMEDIATION.md`](discovery/security/SECURITY-REMEDIATION.md).
 - Known limitations and follow-ups are tracked in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md), [`discovery/m6/README.md`](discovery/m6/README.md) and [`discovery/m5/ISSUE-REVIEW.md`](discovery/m5/ISSUE-REVIEW.md).
 
 ---
