@@ -27,7 +27,16 @@ export const PASSWORD_ALGORITHM = "argon2id";
  * These parameters can be adjusted if latency requirements change.
  */
 export async function hashPassword(password: string): Promise<string> {
-  return argonHash(password);
+  // Explicitly select Argon2id with OWASP-recommended minimum parameters.
+  // memoryCost: 19456 KiB (19 MiB), timeCost: 2 passes, parallelism: 1.
+  // Algorithm.Argon2id === 2 in @node-rs/argon2. Passed explicitly so the
+  // selected variant is visible in source rather than relying on the default.
+  return argonHash(password, {
+    algorithm: 2,
+    memoryCost: 19456,
+    timeCost: 2,
+    parallelism: 1
+  });
 }
 
 /**
