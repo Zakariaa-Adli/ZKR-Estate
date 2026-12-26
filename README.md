@@ -48,7 +48,7 @@ It ships as one Next.js application with:
 - a Prisma/PostgreSQL data layer with migrations, seeding, validation and rate limiting;
 - four languages — **English (default)**, **French**, **Arabic (RTL)** and **Spanish** — with localized formatting for prices, dates and numbers.
 
-A **live demo** runs on Vercel at [zkr-estate.vercel.app](https://zkr-estate.vercel.app). It serves the English default with French, Arabic (RTL) and Spanish available from the language switch. The live site currently tracks the deployed `main` branch; the language switcher and hero search redesign are proposed in the stacked evolution pull requests listed under [Evolution reports](#evolution-reports). Run the project locally with the steps below for a fresh seeded database.
+A **live demo** runs on Vercel at [zkr-estate.vercel.app](https://zkr-estate.vercel.app). It serves the English default with French, Arabic (RTL) and Spanish available from the language switch. The live site tracks `main`; the 2026 evolution (compact language switcher, hero search redesign, visual QA, TypeScript hardening) was merged through pull requests #5–#10 and deployed from `main` (`f4bd542`, 2026-12-25). Release verification, known limitations and one open production security action (seeded demo accounts) are recorded in [`discovery/release/FINAL-RELEASE-REPORT.md`](discovery/release/FINAL-RELEASE-REPORT.md). Run the project locally with the steps below for a fresh seeded database.
 
 ---
 
@@ -176,7 +176,7 @@ No email verification or password-reset flow, no transactional email delivery, n
 - `src/types/` — shared domain contracts (`Role`, `PropertyWithAgent`, `SessionUser`, …) and `next-auth.d.ts`, which augments Auth.js `Session`, `User` and `JWT` with `id`, `role` and `avatar` so route handlers and the proxy need no casts.
 - `prisma/` — schema, SQL migrations and deterministic seed data (demo users, 9 properties).
 - `tests/` & `e2e/` — Vitest unit tests and HTTP E2E tests.
-- `discovery/` — milestone QA reports, captures and design decisions, including `discovery/evolution/` (design research, design review, visual QA), `discovery/typescript/` (migration inventory and report) and `discovery/final-evolution/` (phase 0 baseline and per-phase evidence).
+- `discovery/` — milestone QA reports, captures and design decisions, including `discovery/evolution/` (design research, design review, visual QA), `discovery/typescript/` (migration inventory and report), `discovery/final-evolution/` (phase 0 baseline and per-phase evidence) and `discovery/release/` (PR review, production QA captures, Lighthouse and final release report).
 
 ---
 
@@ -286,7 +286,7 @@ The app expects `DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST` and `NEXT_PUBLI
 
 ## Quality & testing
 
-Verified on the stacked evolution branches on 2026-12-25 (baseline `main` `d0f409c`); the earlier M7 independent audit of `main` at `3627cdd` is in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md) and the phase baseline in [`discovery/final-evolution/PHASE-0-VERIFICATION.md`](discovery/final-evolution/PHASE-0-VERIFICATION.md).
+Verified on merged `main` (`f4bd542`) on 2026-12-25 (baseline `d0f409c`); the earlier M7 independent audit of `main` at `3627cdd` is in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md) and the phase baseline in [`discovery/final-evolution/PHASE-0-VERIFICATION.md`](discovery/final-evolution/PHASE-0-VERIFICATION.md). Release-phase results are in [`discovery/release/FINAL-RELEASE-REPORT.md`](discovery/release/FINAL-RELEASE-REPORT.md).
 
 | Check | Result |
 | --- | --- |
@@ -300,24 +300,24 @@ Verified on the stacked evolution branches on 2026-12-25 (baseline `main` `d0f40
 | Language switcher browser QA | 44/44 checks pass (`discovery/final-evolution/phase-1/`) — 4 languages, keyboard navigation, ARIA state, RTL persistence, desktop/mobile placement |
 | Hero search browser QA | 45/45 checks pass (`discovery/final-evolution/phase-2/`) — Buy/Rent, city, 8 property types, bedrooms, MAD budget, query params, API integration, light blur vs dark solid |
 | Visual QA matrix | 21/21 checks pass (`discovery/final-evolution/phase-3/qa-checks.json`): 120 light and 48 dark page/locale/viewport combinations, plus dashboard, admin, login, register, results and detail flows; no horizontal overflow |
-| GitHub Actions CI | Workflow `.github/workflows/ci.yml` runs on every pull request and push to `main` (`verify` + `e2e` jobs); historical `main` runs for M6/M7 passed. Results for the current evolution pull requests are recorded in the pull request checks. |
-| Production (historical read-only smoke, 2026-12-24) | `https://zkr-estate.vercel.app` on then-deployed `main`: HTTP 200 on `/`, `/properties`, `/login`, `/register`; `/api/health` returns `{"status":"ok"}`; `/api/properties` lists 9 public listings; English default and Arabic `dir="rtl"` with Lalezar 400; favicon, Apple icon and Open Graph image return 200; footer shows `zakariaaadli@gmail.com`. The live site was **not** re-deployed or re-verified for the evolution changes. |
+| GitHub Actions CI | Workflow `.github/workflows/ci.yml` runs on every pull request and push to `main` (`verify` + `e2e` jobs). All six PR runs and all six post-merge `main` runs (ending with `51735123559`) passed. |
+| Production verification (2026-12-25) | `https://zkr-estate.vercel.app` on merged `main` `f4bd542`: HTTP 200 on `/`, `/properties`, `/login`, `/register`, `/api/health`, `/api/properties`, a real property detail route, `/icon.png`, `/apple-icon.png`, `/opengraph-image.png`; `/api/properties` returns 9 public listings with no password fields; protected APIs return 401 and `/dashboard`, `/admin` redirect to `/login`; English/French/Arabic/Spanish metadata and RTL correct; footer contact `zakariaaadli@gmail.com`; Chromium production QA 53/53 (`discovery/release/captures/production-qa-results.json`, 18 captures). Vercel preview URLs are auth-protected and were not opened directly. A **critical** open finding (seeded demo accounts still active in production) is documented in the release report. |
 
-**What is not verified:** production was checked with read-only requests only, before the evolution changes; no authenticated production session, production write path, production database contents, admin settings or Vercel configuration was inspected or changed, and no production security or penetration audit was performed. Automated E2E tests are HTTP-level; visual and DOM checks were done in headless Chromium only. Safari, Firefox, Edge, screen readers, Lighthouse/Core Web Vitals and real-device testing were not run.
+**What is not verified:** production was checked read-only on 2026-12-25; no production content was edited and no admin settings or Vercel configuration were changed. The production database was not inspected directly: demo-account presence was tested through one sign-in attempt per seeded account and is documented in the release report. Automated E2E tests are HTTP-level; visual and DOM checks were done in headless Chromium only. Firefox, Safari/WebKit, Edge, screen readers, paid/field Core Web Vitals and real-device testing were not run; Lighthouse lab results and Lighthouse accessibility findings are in `discovery/release/PERFORMANCE-ACCESSIBILITY.md`.
 
 ### Security notes
 
 - Passwords are hashed with bcrypt; Zod validates inputs; role checks run on server pages and API handlers.
 - Login, registration, favorites and appointment endpoints are rate-limited in PostgreSQL (fails open on database errors by design).
 - Security headers are set in `next.config.mjs`; the Content-Security-Policy is currently **report-only** (`Content-Security-Policy-Report-Only`) with `'unsafe-inline'` scripts/styles, so it observes but does not block. Enforcing it requires nonce/hash work in a staging deployment.
-- The seed script creates demo accounts with a shared password (`password123`) for **local development only**. Never run it against a public database. The live demo currently shows sample listings; the owner should confirm that no default demo accounts remain active on the deployment.
+- The seed script creates demo accounts for **local development only**. Never run it against a public database. The release check confirmed that these demo accounts are still active on the production deployment; this is a critical open owner action (remediation and secret-rotation steps are in the release report).
 - Known limitations and follow-ups are tracked in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md), [`discovery/m6/README.md`](discovery/m6/README.md) and [`discovery/m5/ISSUE-REVIEW.md`](discovery/m5/ISSUE-REVIEW.md).
 
 ---
 
 ## Evolution reports
 
-This 2026 product evolution is delivered as a stacked series of pull requests (each based on the previous phase branch; none merged by the automation).
+This 2026 product evolution was delivered as a stacked series of pull requests and merged into `main` in order (#5 → #6 → #7 → #8 → #9 → #10) with merge commits on 2026-12-25. Branch names are preserved. Release verification evidence is in [`discovery/release/`](discovery/release/).
 
 | Phase | Branch | Pull request | Reports and evidence |
 | --- | --- | --- | --- |
