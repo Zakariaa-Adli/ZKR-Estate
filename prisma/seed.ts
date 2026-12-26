@@ -1,5 +1,5 @@
 import { PrismaClient, Role, PropertyStatus } from "@prisma/client";
-import bcrypt from "bcryptjs";
+import { hashPassword } from "../src/lib/password";
 
 const prisma = new PrismaClient();
 
@@ -7,7 +7,7 @@ async function main() {
   console.log("🌱 Starting seed...");
 
   // Demo accounts for local development only. Never run this seed in production.
-  const hashedPassword = await bcrypt.hash("password123", 10);
+  const hashedPassword = await hashPassword("password123");
 
   // =====================
   // ADMIN

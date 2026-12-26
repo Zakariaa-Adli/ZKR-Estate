@@ -116,7 +116,7 @@ Real captures of the current ZKR Estate application (captured 2026-12-25 from th
 | **Agent** | Everything above plus property management (create, edit, delete) and listing performance on the overview. |
 | **Admin** | Platform overview, users, agents, all properties, messages, appointments, analytics, help and site settings. |
 
-- Credentials authentication with Auth.js (NextAuth v5 beta), Prisma adapter and bcrypt password hashing.
+- Credentials authentication with Auth.js (NextAuth v5 beta), Prisma adapter and Argon2id password hashing (with transparent bcrypt-to-Argon2id rehash-on-success for legacy hashes).
 - Route protection by middleware for `/dashboard` and `/admin`, with role checks in pages and API routes.
 - Session claims (role, name, avatar, email) refresh from the database at most every 30 seconds.
 
@@ -143,7 +143,7 @@ No email verification or password-reset flow, no transactional email delivery, n
 | **Typography** | Fraunces (Latin display), Inter (Latin UI), Lalezar (Arabic display), IBM Plex Sans Arabic (Arabic UI) — all SIL OFL |
 | **Backend** | Next.js Route Handlers under `src/app/api`, server actions for logout, Zod **4** validation, custom database-backed rate limiter |
 | **Database** | PostgreSQL **16** with Prisma ORM **5.18** (migrations, seed script) |
-| **Authentication** | Auth.js (NextAuth) **v5 beta** credentials provider, JWT sessions, bcryptjs |
+| **Authentication** | Auth.js (NextAuth) **v5 beta** credentials provider, JWT sessions, Argon2id password hashing (bcryptjs retained only to verify legacy hashes during migration) |
 | **State & forms** | Zustand **4.5**, React Hook Form **7.9** with `@hookform/resolvers`, custom toast provider |
 | **UI** | Lucide React icons, custom component library (`Button`, `Input`, `Modal`, `Badge`, `Alert`, …) |
 | **Testing** | Vitest **5.1** unit tests (30) and HTTP-level E2E suite (36) against a real PostgreSQL database |
@@ -162,7 +162,7 @@ No email verification or password-reset flow, no transactional email delivery, n
 - **Browser** sends every request through **Next.js middleware** (`src/proxy.ts`), which redirects unauthenticated users away from `/dashboard` and `/admin`, blocks non-admin access to `/admin`, and sends signed-in users away from `/login` and `/register`.
 - **App Router** server components read data directly through **Prisma**; interactive views call the **API Route Handlers** (`/api/auth`, `/api/properties`, `/api/properties/[id]`, `/api/users`, `/api/users/[id]`, `/api/favorites`, `/api/appointments`, `/api/messages`, `/api/admin/settings`, `/api/health`).
 - **Server Actions** are used only for signing out (`src/actions/logout.ts`).
-- **Auth.js v5** runs credentials authentication with bcrypt and JWT sessions; role checks also run inside each page and route handler. **Zod** validates input and PostgreSQL-backed **rate limits** protect login, registration, messages, favorites and appointments.
+- **Auth.js v5** runs credentials authentication with Argon2id password hashing and JWT sessions; role checks also run inside each page and route handler. **Zod** validates input and PostgreSQL-backed **rate limits** protect login, registration, messages, favorites and appointments.
 
 **Key modules**
 
@@ -307,12 +307,27 @@ Verified on the stacked evolution branches on 2026-12-25 (baseline `main` `d0f40
 
 ### Security notes
 
-- Passwords are hashed with bcrypt; Zod validates inputs; role checks run on server pages and API handlers.
+- Passwords are hashed with Argon2id (see [Password hashing](#password-hashing) below); legacy bcrypt hashes are verified and transparently rehashed to Argon2id on the next successful login. Zod validates inputs; role checks run on server pages and API handlers.
 - Login, registration, favorites and appointment endpoints are rate-limited in PostgreSQL (fails open on database errors by design).
 - Security headers are set in `next.config.mjs`; the Content-Security-Policy is currently **report-only** (`Content-Security-Policy-Report-Only`) with `'unsafe-inline'` scripts/styles, so it observes but does not block. Enforcing it requires nonce/hash work in a staging deployment.
 - The seed script creates demo accounts with a shared password (`password123`) for **local development only**. Never run it against a public database. The live demo currently shows sample listings; the owner should confirm that no default demo accounts remain active on the deployment.
 - Known limitations and follow-ups are tracked in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md), [`discovery/m6/README.md`](discovery/m6/README.md) and [`discovery/m5/ISSUE-REVIEW.md`](discovery/m5/ISSUE-REVIEW.md).
 
+#### Password hashing
+
+This project uses **Argon2id** as the password hashing algorithm.
+
+- **Algorithm**: Argon2id is the recommended modern password hashing algorithm. It defeats GPU cracking attacks through memory-hardening, ensures side-channel resistance, and provides configurable parameters for time cost, memory cost, and parallelism.
+- **Parameters**: memory cost 19456 KiB, time cost 2 passes, parallelism 2. These values balance security with acceptable latency for login and registration flows. Parameters are defined in `src/lib/password.ts` and can be adjusted if latency requirements change.
+- **Hash format**: `$argon2id$v=19$m=19456,t=2,p=1$<base64>salt<base64>` . Newly created hashes use this format.
+
+- **Migration from legacy bcrypt**: Existing users who created accounts before this change have bcrypt hashes (starting with `$2a$`, `$2b$`, or `$2y$`). On their **next successful login**, the project automatically rehashes their password to Argon2id (via the `verifyPassword` function in `src/lib/password.ts`). This migration happens transparently — the user does not need to reset their password, and existing sessions remain valid.
+
+- **Verification**: `verifyPassword(password, storedHash)` returns `{ valid, needsRehash }`. If `needsRehash` is true, the caller updates the stored hash with a freshly generated Argon2id hash.
+
+- **Plaintext never stored**: Passwords are hashed before any database write. The project never stores, logs, or exposes plaintext passwords. Hashes are excluded from all API responses (see `select` clauses in API route handlers, e.g. `select: { id: true, name: true, email: true, avatar: true, phone: true, role: true }` to avoid leaking hashes).
+
+- **Security configuration**: Argon2id parameters in `src/lib/password.ts`; migration strategy in `src/lib/auth.ts` (`authorize` callback). See `src/lib/password.ts` for the complete implementation details.
 ---
 
 ## Evolution reports
