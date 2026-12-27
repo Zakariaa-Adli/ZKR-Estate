@@ -1,0 +1,275 @@
+{
+  "base": "https://zkr-estate.vercel.app",
+  "label": "production",
+  "date": "2026-12-25T09:21:50.674Z",
+  "total": 53,
+  "failed": 0,
+  "failedNames": [],
+  "results": [
+    {
+      "name": "home 1440 EN: title + h1",
+      "pass": true,
+      "detail": "{\"title\":\"ZKR Estate — Real estate in Morocco\",\"lang\":\"en\",\"dir\":\"ltr\",\"h1\":\"Find a place you'll love tocall home\",\"panel\":true,\"backdrop\":\"blur(20px) saturate(1.15)\",\"bg\":\"rgba(249, 250, 251, 0.78)\",\"heroImg\":true,\"logoOk\":true,\"overflow\":0}"
+    },
+    {
+      "name": "hero search panel + hero image + logo load",
+      "pass": true,
+      "detail": "{\"title\":\"ZKR Estate — Real estate in Morocco\",\"lang\":\"en\",\"dir\":\"ltr\",\"h1\":\"Find a place you'll love tocall home\",\"panel\":true,\"backdrop\":\"blur(20px) saturate(1.15)\",\"bg\":\"rgba(249, 250, 251, 0.78)\",\"heroImg\":true,\"logoOk\":true,\"overflow\":0}"
+    },
+    {
+      "name": "light panel has backdrop blur",
+      "pass": true,
+      "detail": "blur(20px) saturate(1.15)"
+    },
+    {
+      "name": "light panel translucent (alpha < 1)",
+      "pass": true,
+      "detail": "rgba(249, 250, 251, 0.78)"
+    },
+    {
+      "name": "home 1440 no horizontal overflow",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "language menu opens and lists 4 native languages together",
+      "pass": true,
+      "detail": "[\"AEnglish\",\"ÉFrançais\",\"عالعربية\",\"ÑEspañol\"]"
+    },
+    {
+      "name": "language menu active state is checked",
+      "pass": true,
+      "detail": "[\"true\",\"false\",\"false\",\"false\"]"
+    },
+    {
+      "name": "language menu inside viewport",
+      "pass": true,
+      "detail": "{\"left\":782.421875,\"right\":1022.421875,\"top\":66,\"bottom\":286}"
+    },
+    {
+      "name": "Escape closes menu and returns focus",
+      "pass": true,
+      "detail": "{\"closed\":true,\"focusTrigger\":true}"
+    },
+    {
+      "name": "ArrowDown opens menu and focuses an item",
+      "pass": true,
+      "detail": "{\"open\":true,\"focusedRole\":\"menuitemradio\"}"
+    },
+    {
+      "name": "Français selection sets lang=fr dir=ltr",
+      "pass": true,
+      "detail": "{\"lang\":\"fr\",\"dir\":\"ltr\",\"title\":\"ZKR Estate — Immobilier au Maroc\"}"
+    },
+    {
+      "name": "Arabic sets lang=ar dir=rtl, RTL panel, Arabic display font, no overflow",
+      "pass": true,
+      "detail": "{\"lang\":\"ar\",\"dir\":\"rtl\",\"title\":\"ZKR Estate — عقارات في المغرب\",\"overflow\":0,\"panelDir\":\"rtl\",\"font\":\"Lalezar, \\\"Lalezar Fallback\\\", Fraunces, \\\"Fraunces Fallback\\\", ui-serif, Georgia, serif\"}"
+    },
+    {
+      "name": "Arabic persists across reload (cookie + html)",
+      "pass": true,
+      "detail": "{\"lang\":\"ar\",\"dir\":\"rtl\",\"cookie\":true}"
+    },
+    {
+      "name": "Español selection sets lang=es dir=ltr",
+      "pass": true,
+      "detail": "{\"lang\":\"es\",\"dir\":\"ltr\",\"title\":\"ZKR Estate — Inmobiliaria en Marruecos\"}"
+    },
+    {
+      "name": "English selection restores lang=en dir=ltr",
+      "pass": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\"}"
+    },
+    {
+      "name": "public desktop flow: no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home 1024 FR: lang=fr, no overflow, panel visible",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "home 390 EN: no overflow",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "mobile drawer opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile drawer language menu opens inside viewport",
+      "pass": true,
+      "detail": "{\"open\":true,\"left\":16,\"right\":256,\"top\":201,\"bottom\":421,\"vw\":390,\"vh\":844,\"items\":4}"
+    },
+    {
+      "name": "mobile flow: no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home 390 AR RTL: no overflow",
+      "pass": true,
+      "detail": "overflow=0 {\"lang\":\"ar\",\"dir\":\"rtl\"}"
+    },
+    {
+      "name": "home 320 AR RTL: no overflow",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "stored dark: html has dark class before/at load",
+      "pass": true,
+      "detail": "{\"dark\":true,\"light\":false,\"backdrop\":\"none\",\"bg\":\"rgb(19, 41, 45)\",\"bodyBg\":\"rgb(13, 31, 34)\",\"classLog\":[\"add:dark\",\"remove:light,dark\",\"add:dark\"]}"
+    },
+    {
+      "name": "dark panel has NO backdrop blur",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "dark panel background is solid (alpha 1)",
+      "pass": true,
+      "detail": "rgb(19, 41, 45)"
+    },
+    {
+      "name": "dark theme: no light class added during load (no flash)",
+      "pass": true,
+      "detail": "[\"add:dark\",\"remove:light,dark\",\"add:dark\"]"
+    },
+    {
+      "name": "theme toggle switches dark -> light",
+      "pass": true,
+      "detail": "{\"dark\":false,\"stored\":\"light\"}"
+    },
+    {
+      "name": "light theme persists across reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dark theme persists across reload (no light flash)",
+      "pass": true,
+      "detail": "{\"dark\":true,\"stored\":\"dark\",\"bodyBg\":\"rgb(13, 31, 34)\"}"
+    },
+    {
+      "name": "dark mode flow: no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hero search has Buy/Rent segmented control",
+      "pass": true,
+      "detail": "[\"Buy\",\"Rent\"]"
+    },
+    {
+      "name": "hero search has all 8 property types + All types",
+      "pass": true,
+      "detail": "[\"All types\",\"Apartment\",\"House\",\"Condo\",\"Villa\",\"Penthouse\",\"Loft\",\"Studio\",\"Land\"]"
+    },
+    {
+      "name": "bedrooms Any/1+/2+/3+/4+/5+",
+      "pass": true,
+      "detail": "[\"\",\"1\",\"2\",\"3\",\"4\",\"5\"]"
+    },
+    {
+      "name": "MAD budget field present",
+      "pass": true,
+      "detail": "MAD missing"
+    },
+    {
+      "name": "search submission encodes status/city/type/bedrooms/maxPrice",
+      "pass": true,
+      "detail": "{\"status\":\"FOR_RENT\",\"city\":\"Tangier\",\"type\":\"Studio\",\"bedrooms\":\"1\",\"maxPrice\":\"1000000\"}"
+    },
+    {
+      "name": "filtered search returns the matching listing with no overflow",
+      "pass": true,
+      "detail": "{\"h1\":\"Properties in Morocco\",\"cards\":2,\"hasMatch\":true,\"overflow\":0}"
+    },
+    {
+      "name": "empty result state renders without overflow",
+      "pass": true,
+      "detail": "skip to content\nzkr estate\nhome\nproperties\nbuy\nrent\nsearch\nctrl k\nen\nsign in\ncreate an account\nhome\n/\nproperties\nproperties in morocco\n\n0 properties found\n\nfilters\nreset\n\ntransaction\n\nall\nbuy\nrent\ncit"
+    },
+    {
+      "name": "search flow: no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "production API returns a property id",
+      "pass": true,
+      "detail": "cmr2eug12000kqfnnzi2l2jz3"
+    },
+    {
+      "name": "property detail renders title, price and agent",
+      "pass": true,
+      "detail": "{\"h1\":\"Modern Urban Studio Plus\",\"imgs\":3,\"overflow\":0}"
+    },
+    {
+      "name": "login page renders with no overflow",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"email\":true,\"password\":true,\"imgs\":2}"
+    },
+    {
+      "name": "detail/auth flow: no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "register 390 AR RTL: renders with no overflow",
+      "pass": true,
+      "detail": "{\"lang\":\"ar\",\"dir\":\"rtl\",\"overflow\":0,\"inputs\":4}"
+    },
+    {
+      "name": "register AR flow: no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "protected routes redirect anonymous users to /login",
+      "pass": true,
+      "detail": "/login?callbackUrl=%2Fdashboard | /login?callbackUrl=%2Fadmin"
+    },
+    {
+      "name": "demo user signs in and user dashboard renders",
+      "pass": true,
+      "detail": "{\"landedOn\":\"/dashboard\",\"url\":\"/dashboard\",\"h1\":\"Hello, Normal\",\"overflow\":0,\"langTrigger\":true,\"errorText\":\"\"}"
+    },
+    {
+      "name": "user dashboard: no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "demo agent signs in and agent dashboard renders",
+      "pass": true,
+      "detail": "{\"landedOn\":\"/dashboard\",\"url\":\"/dashboard\",\"h1\":\"Hello, Zakaria\",\"overflow\":0,\"errorText\":\"\"}"
+    },
+    {
+      "name": "agent dashboard: no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "demo admin signs in and admin overview renders",
+      "pass": true,
+      "detail": "{\"landedOn\":\"/dashboard\",\"url\":\"/admin\",\"h1\":\"Overview\",\"overflow\":0,\"errorText\":\"\"}"
+    },
+    {
+      "name": "admin in Arabic RTL + dark mode renders",
+      "pass": true,
+      "detail": "{\"lang\":\"ar\",\"dir\":\"rtl\",\"dark\":true,\"overflow\":0}"
+    },
+    {
+      "name": "admin dashboard: no console errors",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
