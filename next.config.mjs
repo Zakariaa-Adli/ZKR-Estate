@@ -1,9 +1,12 @@
 /** @type {import('next').NextConfig} */
 
-// Report-only Content Security Policy. It does not block anything yet; it
-// records violations in the browser console so the policy can be tightened
-// before it is enforced. 'unsafe-inline' is still needed by Next.js inline
-// hydration scripts and the inline theme script. Auth.js flows are same-origin.
+// Report-only Content Security Policy. It records violations in the browser
+// console so the policy can be tightened before it is enforced. 'unsafe-inline'
+// is still needed by Next.js inline hydration scripts and the inline theme
+// script. Keeping it report-only is deliberate: enforcing this policy as-is
+// triggers a `script-src blocked eval` violation on /login and /register from
+// the client form stack, so safe enforcement needs nonce/hash work and removal
+// of eval-based validation first. Auth.js flows are same-origin.
 const isDev = process.env.NODE_ENV !== "production";
 const contentSecurityPolicy = [
   "default-src 'self'",

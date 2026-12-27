@@ -1,0 +1,49 @@
+ZKR Estate — security branch local verification summary
+
+Base: main dd73417aa14b0af58b824982033cb07ca1205723
+Branch: security/production-demo-account-remediation
+
+Local production build, disposable embedded PostgreSQL 16 (127.0.0.1:55432). No production data, credentials, or secrets were used or changed.
+
+npm run typecheck
+  exit 0, 0 errors
+
+npm run lint
+  exit 0, 0 errors, 9 pre-existing warnings
+
+npm test
+  Test Files  5 passed (5)
+  Tests       35 passed (35)
+
+npm run test:e2e (E2E_BASE_URL=http://127.0.0.1:3000)
+  Test Files  3 passed (3)
+  Tests       39 passed (39)
+
+npm run build
+  exit 0 (Next.js 16.5 production build)
+
+npx prisma validate
+  Schema valid
+
+npm run db:migrate:status
+  3 migrations found; database schema is up to date
+
+npx prisma migrate diff --from-url $DATABASE_URL --to-schema-datamodel prisma/schema.prisma --exit-code
+  exit 0, "No difference detected."
+
+Seed guard CLI
+  NODE_ENV=production npm run db:seed -> exit 1, "DemoSeedBlockedError: Refusing to run the demo seed (NODE_ENV=production)..."
+  VERCEL_ENV=production npm run db:seed -> exit 1 (guard test covers VERCEL_ENV=production/preview/development and VERCEL=1)
+
+CSP enforcement probe (local production build, 21 browser sections)
+  Result: NOT enforced. The current policy produced "script-src blocked eval" violations on /login, /register, and /dashboard/properties (7 of 21 sections). Kept Content-Security-Policy-Report-Only. Details: csp-enforcement-probe.json.
+
+Local remediation rehearsal (disposable schema security_rehearsal, dropped after run)
+  Result: 22/22 passed. Details: rehearsal-results.json.
+  - 9 properties moved in a transaction; all other fields identical before/after transfer and after demo deletion.
+  - 3 demo roles deleted and all three logins rejected.
+  - Pre-rotation JWT rejected; replacement ADMIN/AGENT/USER logins and role boundaries passed.
+  - 9 public listings remained accessible under the replacement agent.
+  No passwords, secrets, tokens, or production addresses are stored in the evidence files.
+
+Production status at the time of this branch: unchanged (deployment dd73417; production remediation pending owner action).
