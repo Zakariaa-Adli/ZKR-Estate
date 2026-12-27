@@ -52,9 +52,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       )
     };
   }
+  const description = property.description.slice(0, 155);
+  const cover = property.images.find(Boolean);
   return {
     title: `${property.title} — ${property.city} | ZKR Estate`,
-    description: property.description.slice(0, 155)
+    description,
+    openGraph: {
+      title: `${property.title} — ${property.city}`,
+      description,
+      images: cover ? [{ url: cover, alt: property.title }] : undefined
+    }
   };
 }
 
