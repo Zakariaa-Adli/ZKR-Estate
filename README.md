@@ -48,7 +48,19 @@ It ships as one Next.js application with:
 - a Prisma/PostgreSQL data layer with migrations, seeding, validation and rate limiting;
 - four languages — **English (default)**, **French**, **Arabic (RTL)** and **Spanish** — with localized formatting for prices, dates and numbers.
 
-A **live demo** runs on Vercel at [zkr-estate.vercel.app](https://zkr-estate.vercel.app). It serves the English default with French, Arabic (RTL) and Spanish available from the language switch. The live site currently tracks the deployed `main` branch; the language switcher and hero search redesign are proposed in the stacked evolution pull requests listed under [Evolution reports](#evolution-reports). Run the project locally with the steps below for a fresh seeded database.
+A **live demo** runs on Vercel at [zkr-estate.vercel.app](https://zkr-estate.vercel.app). It serves the English default with French, Arabic (RTL) and Spanish available from the language switch. The live site tracks the deployed `main` branch, including the language switcher and two-tier hero search. Run the project locally with the steps below for a fresh seeded database.
+
+### Try the live demo
+
+The public demo runs on a seeded dataset with three role-based demo accounts. These accounts are intentionally kept for the portfolio demo and share the demo password `password123`.
+
+| Role | Email | Password | What you can see |
+| --- | --- | --- | --- |
+| Admin | `admin@zkrestate.com` | `password123` | Admin overview, users, properties, messages, appointments and analytics |
+| Agent | `agent@zkrestate.com` | `password123` | Agent workspace and listing management (create, edit, delete) |
+| User | `user@zkrestate.com` | `password123` | User dashboard, favorites, appointments, messages and profile |
+
+Use these dedicated demo accounts only. Registration on the public demo creates a new `USER` account and is rate limited.
 
 ---
 
@@ -146,7 +158,7 @@ No email verification or password-reset flow, no transactional email delivery, n
 | **Authentication** | Auth.js (NextAuth) **v5 beta** credentials provider, JWT sessions, Argon2id password hashing (bcryptjs retained only to verify legacy hashes during migration) |
 | **State & forms** | Zustand **4.5**, React Hook Form **7.9** with `@hookform/resolvers`, custom toast provider |
 | **UI** | Lucide React icons, custom component library (`Button`, `Input`, `Modal`, `Badge`, `Alert`, …) |
-| **Testing** | Vitest **5.1** unit tests (30) and HTTP-level E2E suite (36) against a real PostgreSQL database |
+| **Testing** | Vitest **5.1** unit tests (42) and HTTP-level E2E suite (39) against a real PostgreSQL database |
 | **CI** | GitHub Actions workflow `.github/workflows/ci.yml` — typecheck, lint, unit, build, migrations check, seed, E2E |
 | **Deployment** | Deployed on **Vercel** at [zkr-estate.vercel.app](https://zkr-estate.vercel.app) with a PostgreSQL database; no deployment configuration file is committed to the repository. Any Node 22 host with PostgreSQL 16 can run `npm run build && npm run start`. |
 | **Tooling** | ESLint 9 (`eslint-config-next`), `tsx`, Prisma Studio, Docker Compose for local Postgres |
@@ -288,14 +300,14 @@ The app expects `DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST` and `NEXT_PUBLI
 
 ## Quality & testing
 
-Verified on the stacked evolution branches on 2026-12-25 (baseline `main` `d0f409c`); the earlier M7 independent audit of `main` at `3627cdd` is in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md) and the phase baseline in [`discovery/final-evolution/PHASE-0-VERIFICATION.md`](discovery/final-evolution/PHASE-0-VERIFICATION.md).
+Verified on the portfolio/security branches on 2026-12-27 (based on `main` `dd73417` plus the security integration in PR #14); the earlier M7 independent audit of `main` at `3627cdd` is in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md) and the phase baseline in [`discovery/final-evolution/PHASE-0-VERIFICATION.md`](discovery/final-evolution/PHASE-0-VERIFICATION.md).
 
 | Check | Result |
 | --- | --- |
 | `npm run typecheck` | Pass — 0 errors with `strict`, `noUncheckedIndexedAccess` and `allowJs: false` |
 | `npm run lint` | 0 errors (9 pre-existing warnings) |
-| `npm test` | 30/30 unit tests pass across 4 files (auth helpers, validations, rate limiting, four-language i18n coverage and formatting) |
-| `npm run test:e2e` | 36/36 HTTP E2E tests pass across 2 files (M0 platform/auth + M4 product QA and locale checks) against local PostgreSQL 16 and a production build |
+| `npm test` | 42/42 unit tests pass across 6 files (password hashing, seed guard, auth helpers, validations, rate limiting, four-language i18n coverage and formatting) |
+| `npm run test:e2e` | 39/39 HTTP E2E tests pass across 3 files (M0 platform/auth, M4 product QA and locale checks, and security/seed-safety checks) against local PostgreSQL 16 and a production build |
 | `npm run build` | Pass (Next.js 16.5 production build) |
 | `prisma validate`, `migrate status`, `migrate diff` | Schema valid; 3 migrations applied; no drift between migrations and schema |
 | `npm audit` / `npm audit --omit=dev` | 0 vulnerabilities |
@@ -312,7 +324,7 @@ Verified on the stacked evolution branches on 2026-12-25 (baseline `main` `d0f40
 - Passwords are hashed with Argon2id (see [Password hashing](#password-hashing) below); legacy bcrypt hashes are verified and transparently rehashed to Argon2id on the next successful login. Zod validates inputs; role checks run on server pages and API handlers.
 - Login, registration, favorites and appointment endpoints are rate-limited in PostgreSQL (fails open on database errors by design).
 - Security headers are set in `next.config.mjs`; the Content-Security-Policy is currently **report-only** (`Content-Security-Policy-Report-Only`) with `'unsafe-inline'` scripts/styles, so it observes but does not block. Enforcing it requires nonce/hash work in a staging deployment.
-- The seed script creates local demo accounts with a shared password for **local development and disposable test databases only**. It now blocks `NODE_ENV=production` and every Vercel environment before any database access. Deleting the seeded agent would cascade-delete its listings, so production account replacement must transfer property ownership first. Production demo-account removal and `AUTH_SECRET` rotation are tracked as owner actions in [`discovery/security/SECURITY-REMEDIATION.md`](discovery/security/SECURITY-REMEDIATION.md).
+- Demo accounts are intentionally kept for the public portfolio demo; their credentials are documented under [Try the live demo](#try-the-live-demo). Passwords are stored as Argon2id hashes. The seed script refuses to run when `NODE_ENV=production` or any Vercel environment is detected, so it can only populate local and disposable test databases. Never run it against production. `Property.agentId` uses `onDelete: Cascade`, so deleting the demo agent would delete its listings. The earlier production-hardening review and owner runbook in [`discovery/security/SECURITY-REMEDIATION.md`](discovery/security/SECURITY-REMEDIATION.md) is retained as historical security evidence; this portfolio release does not perform production account or secret changes.
 - Known limitations and follow-ups are tracked in [`discovery/m7/FINAL-AUDIT.md`](discovery/m7/FINAL-AUDIT.md), [`discovery/m6/README.md`](discovery/m6/README.md) and [`discovery/m5/ISSUE-REVIEW.md`](discovery/m5/ISSUE-REVIEW.md).
 
 #### Password hashing
@@ -320,8 +332,8 @@ Verified on the stacked evolution branches on 2026-12-25 (baseline `main` `d0f40
 This project uses **Argon2id** as the password hashing algorithm.
 
 - **Algorithm**: Argon2id is the recommended modern password hashing algorithm. It defeats GPU cracking attacks through memory-hardening, ensures side-channel resistance, and provides configurable parameters for time cost, memory cost, and parallelism.
-- **Parameters**: memory cost 19456 KiB, time cost 2 passes, parallelism 2. These values balance security with acceptable latency for login and registration flows. Parameters are defined in `src/lib/password.ts` and can be adjusted if latency requirements change.
-- **Hash format**: `$argon2id$v=19$m=19456,t=2,p=1$<base64>salt<base64>` . Newly created hashes use this format.
+- **Parameters**: memory cost 19456 KiB (19 MiB), time cost 2 passes, parallelism 1. These values follow OWASP's recommended minimum for Argon2id and keep latency acceptable for login and registration. Parameters are defined in `src/lib/password.ts` and can be adjusted if latency requirements change.
+- **Hash format**: `$argon2id$v=19$m=19456,t=2,p=1$<salt>$<hash>`. Newly created hashes use this format.
 
 - **Migration from legacy bcrypt**: Existing users who created accounts before this change have bcrypt hashes (starting with `$2a$`, `$2b$`, or `$2y$`). On their **next successful login**, the project automatically rehashes their password to Argon2id (via the `verifyPassword` function in `src/lib/password.ts`). This migration happens transparently — the user does not need to reset their password, and existing sessions remain valid.
 
@@ -334,7 +346,7 @@ This project uses **Argon2id** as the password hashing algorithm.
 
 ## Evolution reports
 
-This 2026 product evolution is delivered as a stacked series of pull requests (each based on the previous phase branch; none merged by the automation).
+This 2026 product evolution was delivered as a stacked series of pull requests; all were merged into `main`.
 
 | Phase | Branch | Pull request | Reports and evidence |
 | --- | --- | --- | --- |
