@@ -5,11 +5,11 @@ import bcrypt from "bcryptjs";
  * Password hashing algorithm used in this project: Argon2id.
  *
  * Argon2id is the recommended modern password hashing algorithm. It provides
- * resistance against GPU cracking attacks, side-channel attacks, and memory-
- * hardening ensures no shortcuts are available. The parameters chosen (memory
- * 192 MiB, time 2 passes, parallelism 2) balance security with acceptable
- * latency for registration and login flows. Existing bcrypt hashes are
- * supported via a rehash-on-success migration strategy.
+ * resistance against GPU cracking attacks and side-channel attacks through
+ * memory-hardening. The parameters chosen (memory 19 MiB, time 2 passes,
+ * parallelism 1) follow OWASP's recommended minimum for Argon2id and keep
+ * login latency acceptable. Existing bcrypt hashes are supported via a
+ * rehash-on-success migration strategy.
  *
  * Reference: Password Hashing Competition winner; OWASP recommendations.
  */
@@ -22,9 +22,10 @@ export const PASSWORD_ALGORITHM = "argon2id";
  * @param password - The plaintext password to hash.
  * @returns A promise that resolves to an Argon2id hash string.
  *
- * The hash format is: $argon2id$v=19$m=19456,t=2,p=1$<base64>$<base64>
- * Parameters (m=19456,t=2,p=1) provide 19456 KiB memory, 2 passes, 2 parallelism.
- * These parameters can be adjusted if latency requirements change.
+ * The hash format is: $argon2id$v=19$m=19456,t=2,p=1$<salt>$<hash>
+ * Parameters (m=19456,t=2,p=1) provide 19456 KiB (19 MiB) memory, 2 passes,
+ * and 1 degree of parallelism. These parameters can be adjusted if latency
+ * requirements change.
  */
 export async function hashPassword(password: string): Promise<string> {
   // Explicitly select Argon2id with OWASP-recommended minimum parameters.

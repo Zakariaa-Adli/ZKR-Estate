@@ -1,5 +1,7 @@
 # ZKR Estate — Production Demo-Account Security Remediation
 
+> **Portfolio update (2026-12-27):** The owner chose to keep the seeded demo accounts for the public portfolio demo. The production account-removal, property-transfer and `AUTH_SECRET` rotation steps below are therefore **not planned** for this portfolio release. The verified code safeguards remain in force: Argon2id password hashing, legacy bcrypt verification, and the production seed guard. No production database or secret was changed by the portfolio work.
+
 Date: 2026-12-26
 Branch: `security/production-demo-account-remediation` (from `main` @ `dd73417aa14b0af58b824982033cb07ca1205723`)
 Pull request: **#13** — https://github.com/Zakariaa-Adli/ZKR-Estate/pull/13 (open; do not merge until production owner actions are complete and verified)
