@@ -16,6 +16,7 @@ interface PropertyCardProps {
   isFavorite?: boolean;
   isAuthenticated?: boolean;
   priority?: boolean;
+  index?: number;
   onFavoriteChange?: (propertyId: string, favorited: boolean) => void;
 }
 
@@ -24,6 +25,7 @@ export function PropertyCard({
   isFavorite = false,
   isAuthenticated = false,
   priority = false,
+  index = 0,
   onFavoriteChange
 }: PropertyCardProps) {
   const { locale, t } = useLocale();
@@ -33,7 +35,10 @@ export function PropertyCard({
   const title = property.title;
 
   return (
-    <article className="group flex h-full flex-col">
+    <article
+      className="motion-card group flex h-full flex-col"
+      style={{ "--card-delay": `${Math.min(index, 8) * 55}ms` } as React.CSSProperties}
+    >
       <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-subtle">
         {cover ? (
           <Link
@@ -48,7 +53,7 @@ export function PropertyCard({
               fill
               priority={priority}
               sizes="(max-width: 479px) 100vw, (max-width: 1279px) 50vw, 420px"
-              className="object-cover transition-transform duration-media ease-standard group-hover:scale-[1.03] motion-safe-transform"
+              className="media-zoom motion-safe-transform object-cover"
             />
           </Link>
         ) : (

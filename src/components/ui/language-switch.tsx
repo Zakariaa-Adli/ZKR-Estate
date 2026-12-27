@@ -28,7 +28,7 @@ export function LanguageSwitch({
   align = "end",
   className
 }: LanguageSwitchProps) {
-  const { locale, setLocale, t } = useLocale();
+  const { locale, setLocale, t, dir } = useLocale();
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -37,6 +37,11 @@ export function LanguageSwitch({
   const labelId = useId();
   const current = LOCALE_META[locale];
   const triggerLabel = `${current.short} — ${t("Language", "Langue", "اللغة", "Idioma")}: ${current.label}`;
+  const originBlock = placement === "top" ? "bottom" : "top";
+  const originInline =
+    align === "start"
+      ? dir === "rtl" ? "right" : "left"
+      : dir === "rtl" ? "left" : "right";
 
   useEffect(() => {
     if (!open) return;
@@ -147,8 +152,9 @@ export function LanguageSwitch({
           id={menuId}
           role="menu"
           aria-labelledby={labelId}
+          style={{ transformOrigin: `${originBlock} ${originInline}` }}
           className={cn(
-            "absolute z-50 w-60 rounded-md border border-line bg-surface p-1.5 text-fg shadow-md",
+            "motion-popover absolute z-50 w-60 rounded-md border border-line bg-surface p-1.5 text-fg shadow-md",
             placement === "top" ? "bottom-full mb-2" : "top-full mt-2",
             align === "start" ? "start-0" : "end-0"
           )}

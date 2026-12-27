@@ -189,7 +189,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
           aria-modal="true"
           aria-label={t("Photo gallery", "Galerie photos", "معرض الصور", "Galería de fotos")}
           tabIndex={-1}
-          className="fixed inset-0 z-50 flex flex-col bg-[rgba(11,20,24,0.95)] text-on-ink"
+          className="motion-overlay fixed inset-0 z-50 flex flex-col bg-[rgba(11,20,24,0.95)] text-on-ink"
         >
           <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
             <p className="tabular text-sm font-semibold">

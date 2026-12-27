@@ -191,7 +191,7 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
               ))}
             </dl>
 
-            <section className="mt-9" aria-labelledby="description-heading">
+            <section className="reveal mt-9" aria-labelledby="description-heading">
               <div className="mb-3 flex items-center gap-2">
                 <ZelligeStar />
                 <span className="h-px w-6 bg-line" aria-hidden="true" />

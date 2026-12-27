@@ -64,7 +64,7 @@ export default async function HomePage() {
       <FeaturedProperties />
 
       <section
-        className="section border-y border-line bg-surface"
+        className="section reveal border-y border-line bg-surface"
         aria-labelledby="cities-heading"
       >
         <div className="container-app">
@@ -121,7 +121,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section bg-page" aria-labelledby="capabilities-heading">
+      <section className="section reveal bg-page" aria-labelledby="capabilities-heading">
         <div className="container-app">
           <div className="grid gap-7 border-t border-fg/80 pt-5 md:grid-cols-12 md:gap-8 lg:gap-12">
             <div className="md:col-span-5">

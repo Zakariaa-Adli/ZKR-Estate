@@ -119,6 +119,7 @@ Real captures of the current ZKR Estate application (captured 2026-12-25 from th
 - **Authentication pages** — branded sign-in and registration.
 - **Language selector** — one compact header trigger (globe, current code, chevron) opens a polished popover with all four languages in native names, each with a typographic glyph tile (A / É / ع / Ñ), the active language check-marked and a polite live announcement. Full keyboard support (arrow keys, Home/End, Escape, focus return), `aria-haspopup="menu"`/`role="menuitemradio"` semantics, WAI-ARIA menu-button pattern, and a top-placed placement inside the mobile drawer.
 - **Four languages** — English (default), Français, العربية and Español. Language choice persists (cookie) and updates `<html lang dir>`, title, meta description, navigation and content.
+- **Motion** — a small CSS-first motion system (hero entrance, subtle hero parallax, scroll reveals, staggered cards, dialog/drawer/menu transitions and press feedback) using transform and opacity only. It has no animation dependency and respects `prefers-reduced-motion`.
 
 ### Accounts & roles
 

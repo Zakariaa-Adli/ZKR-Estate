@@ -47,7 +47,7 @@ export function Modal({
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
       <div
-        className="absolute inset-0 bg-[rgba(11,20,24,0.6)]"
+        className="motion-overlay absolute inset-0 bg-[rgba(11,20,24,0.6)]"
         aria-hidden="true"
         onClick={onClose}
       />
@@ -59,7 +59,7 @@ export function Modal({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          "relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-lg border border-line bg-surface text-fg shadow-md sm:rounded-lg",
+          "motion-dialog relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-lg border border-line bg-surface text-fg shadow-md sm:rounded-lg",
           sizeClasses[size],
           className
         )}

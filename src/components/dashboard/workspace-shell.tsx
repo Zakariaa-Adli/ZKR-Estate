@@ -217,7 +217,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 md:hidden">
           <div
-            className="absolute inset-0 bg-[rgba(11,20,24,0.6)]"
+            className="motion-overlay absolute inset-0 bg-[rgba(11,20,24,0.6)]"
             aria-hidden="true"
             onClick={() => setMobileOpen(false)}
           />
@@ -227,7 +227,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
             aria-modal="true"
             aria-label={t("Navigation menu", "Menu de navigation", "قائمة التنقل", "Menú de navegación")}
             tabIndex={-1}
-            className="absolute inset-y-0 start-0 flex w-[min(300px,86vw)] flex-col bg-ink-atl text-on-ink shadow-md"
+            className="drawer-panel absolute inset-y-0 start-0 flex w-[min(300px,86vw)] flex-col bg-ink-atl text-on-ink shadow-md"
           >
             <div className="flex h-16 items-center justify-between gap-2 border-b border-white/10 px-4">
               <BrandLogo href="/" label={t("ZKR Estate — Home", "ZKR Estate — Accueil", "ZKR Estate — الرئيسية", "ZKR Estate — Inicio")} size={34} />
