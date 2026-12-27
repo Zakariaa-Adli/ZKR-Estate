@@ -36,6 +36,8 @@ export function Navbar({ user }: NavbarProps) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const profileRef = useRef<HTMLDivElement>(null);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
+  const profileTriggerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
 
@@ -66,6 +68,52 @@ export function Navbar({ user }: NavbarProps) {
     setMobileOpen(false);
     setSearchOpen(false);
     setProfileOpen(false);
+  };
+
+  const focusProfileItem = (mode: "first" | "last") => {
+    const items = profileMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]');
+    if (!items || items.length === 0) return;
+    const target = mode === "first" ? items[0] : items[items.length - 1];
+    target?.focus();
+  };
+
+  const openProfileMenu = (focus: "first" | "last" | null) => {
+    setProfileOpen(true);
+    if (focus) {
+      window.setTimeout(() => focusProfileItem(focus), 0);
+    }
+  };
+
+  const onProfileKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setProfileOpen(false);
+      profileTriggerRef.current?.focus();
+      return;
+    }
+    if (event.key === "Tab") {
+      setProfileOpen(false);
+      return;
+    }
+    const items = Array.from(
+      profileMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
+    );
+    if (items.length === 0) return;
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+    let nextIndex: number | null = null;
+    if (event.key === "ArrowDown") {
+      nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % items.length;
+    } else if (event.key === "ArrowUp") {
+      nextIndex = currentIndex <= 0 ? items.length - 1 : currentIndex - 1;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = items.length - 1;
+    }
+    if (nextIndex !== null) {
+      event.preventDefault();
+      items[nextIndex]?.focus();
+    }
   };
 
   const handleLogout = async () => {
@@ -171,10 +219,21 @@ export function Navbar({ user }: NavbarProps) {
             {user ? (
               <div className="relative hidden md:block" ref={profileRef}>
                 <button
+                  ref={profileTriggerRef}
                   type="button"
-                  onClick={() => setProfileOpen((open) => !open)}
+                  onClick={() => (profileOpen ? setProfileOpen(false) : openProfileMenu("first"))}
+                  onKeyDown={(event) => {
+                    if (event.key === "ArrowDown") {
+                      event.preventDefault();
+                      openProfileMenu("first");
+                    } else if (event.key === "ArrowUp") {
+                      event.preventDefault();
+                      openProfileMenu("last");
+                    }
+                  }}
                   aria-haspopup="menu"
                   aria-expanded={profileOpen}
+                  aria-controls={profileOpen ? "account-menu" : undefined}
                   className="inline-flex h-11 items-center gap-2 rounded-sm px-1.5 text-sm font-semibold text-on-ink hover:bg-white/10"
                 >
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-zellige text-xs font-bold text-white">
@@ -184,8 +243,11 @@ export function Navbar({ user }: NavbarProps) {
                 </button>
                 {profileOpen ? (
                   <div
+                    ref={profileMenuRef}
+                    id="account-menu"
                     role="menu"
                     aria-label={t("Account menu", "Menu du compte", "قائمة الحساب", "Menú de la cuenta")}
+                    onKeyDown={onProfileKeyDown}
                     className="absolute end-0 z-50 mt-2 w-64 rounded-md border border-line bg-surface p-1.5 text-fg shadow-md"
                   >
                     <div className="border-b border-line px-3 py-2">
@@ -292,7 +354,7 @@ export function Navbar({ user }: NavbarProps) {
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder={t("City, title or property type…", "Ville, titre ou type de bien…", "مدينة، عنوان أو نوع العقار…", "Ciudad, título o tipo de inmueble…")}
-                className="h-14 min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-muted focus:outline-none"
+                className="h-14 min-w-0 flex-1 rounded-sm bg-transparent px-1 text-base text-fg placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zellige"
               />
               <button
                 type="button"
