@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-27",
+  "base": "http://127.0.0.1:3000",
+  "total": 27,
+  "passed": 27,
+  "failed": 0,
+  "results": [
+    {
+      "name": "desktop-no-horizontal-overflow",
+      "pass": true
+    },
+    {
+      "name": "hero-entrance-animation",
+      "pass": true,
+      "detail": "animationName=motion-enter-up, opacity=1"
+    },
+    {
+      "name": "hero-parallax-timeline",
+      "pass": true,
+      "detail": "animationName=motion-hero-parallax"
+    },
+    {
+      "name": "cards-present",
+      "pass": true,
+      "detail": "count=6"
+    },
+    {
+      "name": "card-stagger-animation",
+      "pass": true,
+      "detail": "animationName=motion-card-in, delay=0s"
+    },
+    {
+      "name": "card-visible-after-scroll",
+      "pass": true,
+      "detail": "{\"opacity\":\"1\",\"animations\":[\"motion-card-in:finished:420\"]}"
+    },
+    {
+      "name": "card-hover-zoom",
+      "pass": true,
+      "detail": "transform=matrix(1.035, 0, 0, 1.035, 0, 0)"
+    },
+    {
+      "name": "section-reveal-visible",
+      "pass": true,
+      "detail": "opacity=1"
+    },
+    {
+      "name": "language-menu-popover",
+      "pass": true,
+      "detail": "animationName=motion-pop-in, origin=240px 0px"
+    },
+    {
+      "name": "arabic-rtl-locale",
+      "pass": true,
+      "detail": "{\"lang\":\"ar\",\"dir\":\"rtl\",\"overflow\":true}"
+    },
+    {
+      "name": "rtl-menu-origin-mirrored",
+      "pass": true,
+      "detail": "origin=0px 0px"
+    },
+    {
+      "name": "search-dialog-animation",
+      "pass": true,
+      "detail": "animationName=motion-dialog-in"
+    },
+    {
+      "name": "demo-user-login",
+      "pass": true,
+      "detail": "http://127.0.0.1:3000/dashboard"
+    },
+    {
+      "name": "account-menu-arrowdown-opens",
+      "pass": true,
+      "detail": "focusRole=menuitem"
+    },
+    {
+      "name": "account-menu-arrowdown-moves",
+      "pass": true,
+      "detail": "focusText=الملف الشخصي"
+    },
+    {
+      "name": "account-menu-escape-returns-focus",
+      "pass": true,
+      "detail": "{\"expanded\":\"false\",\"popup\":\"menu\"}"
+    },
+    {
+      "name": "mobile-390-no-horizontal-overflow",
+      "pass": true
+    },
+    {
+      "name": "mobile-drawer-animation",
+      "pass": true,
+      "detail": "animationName=motion-drawer-ltr"
+    },
+    {
+      "name": "mobile-drawer-no-overflow",
+      "pass": true
+    },
+    {
+      "name": "reduced-motion-disables-animations",
+      "pass": true,
+      "detail": "{\"h1Anim\":\"none\",\"h1Opacity\":\"1\",\"imgAnim\":\"none\",\"cardAnim\":\"none\"}"
+    },
+    {
+      "name": "locale-en",
+      "pass": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"title\":\"ZKR Estate — Real estate in Morocco\",\"overflow\":true}"
+    },
+    {
+      "name": "locale-fr",
+      "pass": true,
+      "detail": "{\"lang\":\"fr\",\"dir\":\"ltr\",\"title\":\"ZKR Estate — Immobilier au Maroc\",\"overflow\":true}"
+    },
+    {
+      "name": "locale-ar",
+      "pass": true,
+      "detail": "{\"lang\":\"ar\",\"dir\":\"rtl\",\"title\":\"ZKR Estate — عقارات في المغرب\",\"overflow\":true}"
+    },
+    {
+      "name": "locale-es",
+      "pass": true,
+      "detail": "{\"lang\":\"es\",\"dir\":\"ltr\",\"title\":\"ZKR Estate — Inmobiliaria en Marruecos\",\"overflow\":true}"
+    },
+    {
+      "name": "property-detail-200",
+      "pass": true,
+      "detail": "{\"overflow\":true,\"ogImage\":\"http://127.0.0.1:3000/properties/property1.jpg\",\"title\":\"Skyline Luxury Penthouse — Casablanca | ZKR Estate\",\"revealAnim\":\"motion-reveal-up\"}"
+    },
+    {
+      "name": "missing-property-404",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "no-console-errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

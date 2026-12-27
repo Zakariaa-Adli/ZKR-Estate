@@ -340,6 +340,7 @@ export default async function PropertiesPage({ searchParams }: PageProps) {
                     isAuthenticated={Boolean(user)}
                     isFavorite={favoriteIds.has(property.id)}
                     priority={index === 0}
+                    index={index}
                   />
                 ))}
               </div>

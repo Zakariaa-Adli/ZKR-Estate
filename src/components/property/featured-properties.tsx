@@ -85,12 +85,13 @@ export async function FeaturedProperties() {
           </div>
         ) : (
           <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3 xl:gap-x-6 xl:gap-y-10">
-            {properties.map((property) => (
+            {properties.map((property, index) => (
               <PropertyCard
                 key={property.id}
                 property={property}
                 isAuthenticated={Boolean(user)}
                 isFavorite={favoriteIds.has(property.id)}
+                index={index}
               />
             ))}
           </div>

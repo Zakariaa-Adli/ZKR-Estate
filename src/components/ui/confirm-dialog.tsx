@@ -42,7 +42,7 @@ export function ConfirmDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
       <div
-        className="absolute inset-0 bg-[rgba(11,20,24,0.6)]"
+        className="motion-overlay absolute inset-0 bg-[rgba(11,20,24,0.6)]"
         aria-hidden="true"
         onClick={() => {
           if (!loading) onCancel();
@@ -55,7 +55,7 @@ export function ConfirmDialog({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className="relative z-10 w-full rounded-t-lg border border-line bg-surface p-5 text-fg shadow-md sm:max-w-[420px] sm:rounded-lg sm:p-6"
+        className="motion-dialog relative z-10 w-full rounded-t-lg border border-line bg-surface p-5 text-fg shadow-md sm:max-w-[420px] sm:rounded-lg sm:p-6"
       >
         <div
           className={cn(

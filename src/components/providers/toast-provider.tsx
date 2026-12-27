@@ -75,7 +75,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               key={toast.id}
               role={toast.variant === "error" ? "alert" : "status"}
               className={cn(
-                "pointer-events-auto flex items-start gap-3 rounded-md border bg-surface p-4 text-fg shadow-md",
+                "motion-card pointer-events-auto flex items-start gap-3 rounded-md border bg-surface p-4 text-fg shadow-md",
                 classes
               )}
             >

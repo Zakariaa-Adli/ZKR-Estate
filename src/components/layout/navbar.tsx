@@ -30,7 +30,7 @@ export function Navbar({ user }: NavbarProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { t } = useLocale();
+  const { t, dir } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -248,7 +248,8 @@ export function Navbar({ user }: NavbarProps) {
                     role="menu"
                     aria-label={t("Account menu", "Menu du compte", "قائمة الحساب", "Menú de la cuenta")}
                     onKeyDown={onProfileKeyDown}
-                    className="absolute end-0 z-50 mt-2 w-64 rounded-md border border-line bg-surface p-1.5 text-fg shadow-md"
+                    style={{ transformOrigin: dir === "rtl" ? "top left" : "top right" }}
+                    className="motion-popover absolute end-0 z-50 mt-2 w-64 rounded-md border border-line bg-surface p-1.5 text-fg shadow-md"
                   >
                     <div className="border-b border-line px-3 py-2">
                       <p className="truncate text-sm font-semibold">{user.name}</p>
@@ -332,7 +333,7 @@ export function Navbar({ user }: NavbarProps) {
       {searchOpen ? (
         <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-20 sm:pt-28">
           <div
-            className="absolute inset-0 bg-[rgba(11,20,24,0.6)]"
+            className="motion-overlay absolute inset-0 bg-[rgba(11,20,24,0.6)]"
             aria-hidden="true"
             onClick={() => setSearchOpen(false)}
           />
@@ -342,7 +343,7 @@ export function Navbar({ user }: NavbarProps) {
             aria-modal="true"
             aria-label={t("Global search", "Recherche globale", "البحث الشامل", "Búsqueda global")}
             tabIndex={-1}
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-lg border border-line bg-surface text-fg shadow-md"
+            className="motion-dialog relative z-10 w-full max-w-xl overflow-hidden rounded-lg border border-line bg-surface text-fg shadow-md"
           >
             <form onSubmit={submitSearch} className="flex items-center gap-3 border-b border-line px-4">
               <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
@@ -384,7 +385,7 @@ export function Navbar({ user }: NavbarProps) {
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-[rgba(11,20,24,0.6)]"
+            className="motion-overlay absolute inset-0 bg-[rgba(11,20,24,0.6)]"
             aria-hidden="true"
             onClick={() => setMobileOpen(false)}
           />
@@ -394,7 +395,7 @@ export function Navbar({ user }: NavbarProps) {
             aria-modal="true"
             aria-label={t("Navigation menu", "Menu de navigation", "قائمة التنقل", "Menú de navegación")}
             tabIndex={-1}
-            className="stack-safe absolute inset-y-0 start-0 flex w-[min(320px,88vw)] flex-col overflow-y-auto overscroll-contain bg-surface p-4 text-fg shadow-md"
+            className="drawer-panel stack-safe absolute inset-y-0 start-0 flex w-[min(320px,88vw)] flex-col overflow-y-auto overscroll-contain bg-surface p-4 text-fg shadow-md"
           >
             <div className="flex items-center justify-between gap-2">
               <BrandLogo

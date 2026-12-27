@@ -117,6 +117,10 @@ const config: Config = {
         fast: "120ms",
         base: "180ms",
         media: "240ms"
+      },
+      transitionTimingFunction: {
+        standard: "cubic-bezier(0.23, 1, 0.32, 1)",
+        drawer: "cubic-bezier(0.32, 0.72, 0, 1)"
       }
     }
   },
