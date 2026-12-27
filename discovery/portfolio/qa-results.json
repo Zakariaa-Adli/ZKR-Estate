@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-27",
+  "base": "http://127.0.0.1:3000",
+  "total": 50,
+  "passed": 50,
+  "failed": 0,
+  "results": [
+    {
+      "name": "desktop-1440 /",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "desktop-1440 /properties",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "desktop-1440 /properties/seed-property-1",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "desktop-1440 /login",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "desktop-1440 /register",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "tablet-768 /",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "tablet-768 /properties",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "tablet-768 /properties/seed-property-1",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "tablet-768 /login",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "tablet-768 /register",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile-390 /",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile-390 /properties",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile-390 /properties/seed-property-1",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile-390 /login",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile-390 /register",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile-360 /",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile-360 /properties",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile-360 /properties/seed-property-1",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile-360 /login",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile-360 /register",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "a11y /",
+      "pass": true,
+      "detail": "{\"unnamedButtons\":[],\"unnamedLinks\":[],\"unlabeledFields\":[],\"missingAlt\":[]}"
+    },
+    {
+      "name": "a11y /properties",
+      "pass": true,
+      "detail": "{\"unnamedButtons\":[],\"unnamedLinks\":[],\"unlabeledFields\":[],\"missingAlt\":[]}"
+    },
+    {
+      "name": "a11y /properties/seed-property-1",
+      "pass": true,
+      "detail": "{\"unnamedButtons\":[],\"unnamedLinks\":[],\"unlabeledFields\":[],\"missingAlt\":[]}"
+    },
+    {
+      "name": "a11y /login",
+      "pass": true,
+      "detail": "{\"unnamedButtons\":[],\"unnamedLinks\":[],\"unlabeledFields\":[],\"missingAlt\":[]}"
+    },
+    {
+      "name": "a11y /register",
+      "pass": true,
+      "detail": "{\"unnamedButtons\":[],\"unnamedLinks\":[],\"unlabeledFields\":[],\"missingAlt\":[]}"
+    },
+    {
+      "name": "language-en",
+      "pass": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"heading\":\"Find a place you'll love tocall home\",\"overflow\":true}"
+    },
+    {
+      "name": "language-fr",
+      "pass": true,
+      "detail": "{\"lang\":\"fr\",\"dir\":\"ltr\",\"heading\":\"Trouvez un lieu que vous aimerezappeler maison\",\"overflow\":true}"
+    },
+    {
+      "name": "language-ar",
+      "pass": true,
+      "detail": "{\"lang\":\"ar\",\"dir\":\"rtl\",\"heading\":\"اعثر على مكان تحبأن تسميه وطنًا\",\"overflow\":true}"
+    },
+    {
+      "name": "language-es",
+      "pass": true,
+      "detail": "{\"lang\":\"es\",\"dir\":\"ltr\",\"heading\":\"Encuentra un lugar que te encantea la que llamarás hogar\",\"overflow\":true}"
+    },
+    {
+      "name": "hero-search-journey",
+      "pass": true,
+      "detail": "url=status=FOR_SALE&city=Casablanca cards=3 status=\"3 properties found\""
+    },
+    {
+      "name": "property-filter-journey",
+      "pass": true,
+      "detail": "cards=2"
+    },
+    {
+      "name": "property-empty-state",
+      "pass": true,
+      "detail": "title=\"No property matches your search.\""
+    },
+    {
+      "name": "property-gallery-lightbox",
+      "pass": true,
+      "detail": "open=true closed=true"
+    },
+    {
+      "name": "property-404",
+      "pass": true,
+      "detail": "status=404 heading=\"Page not found\""
+    },
+    {
+      "name": "unknown-route-404",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "demo-login-ADMIN",
+      "pass": true,
+      "detail": "http://127.0.0.1:3000/dashboard"
+    },
+    {
+      "name": "role-ADMIN-admin-boundary",
+      "pass": true,
+      "detail": "status=200 url=http://127.0.0.1:3000/admin"
+    },
+    {
+      "name": "role-ADMIN-properties-boundary",
+      "pass": true,
+      "detail": "status=200 url=http://127.0.0.1:3000/dashboard/properties"
+    },
+    {
+      "name": "role-ADMIN-no-overflow",
+      "pass": true
+    },
+    {
+      "name": "role-ADMIN-no-hash-leak",
+      "pass": true
+    },
+    {
+      "name": "demo-login-AGENT",
+      "pass": true,
+      "detail": "http://127.0.0.1:3000/dashboard"
+    },
+    {
+      "name": "role-AGENT-admin-boundary",
+      "pass": true,
+      "detail": "status=200 url=http://127.0.0.1:3000/dashboard"
+    },
+    {
+      "name": "role-AGENT-properties-boundary",
+      "pass": true,
+      "detail": "status=200 url=http://127.0.0.1:3000/dashboard/properties"
+    },
+    {
+      "name": "role-AGENT-no-overflow",
+      "pass": true
+    },
+    {
+      "name": "role-AGENT-no-hash-leak",
+      "pass": true
+    },
+    {
+      "name": "demo-login-USER",
+      "pass": true,
+      "detail": "http://127.0.0.1:3000/dashboard"
+    },
+    {
+      "name": "role-USER-admin-boundary",
+      "pass": true,
+      "detail": "status=200 url=http://127.0.0.1:3000/dashboard"
+    },
+    {
+      "name": "role-USER-properties-boundary",
+      "pass": true,
+      "detail": "status=200 url=http://127.0.0.1:3000/dashboard/properties"
+    },
+    {
+      "name": "role-USER-no-overflow",
+      "pass": true
+    },
+    {
+      "name": "role-USER-no-hash-leak",
+      "pass": true
+    }
+  ]
+}
