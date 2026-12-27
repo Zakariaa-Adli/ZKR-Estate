@@ -1,7 +1,7 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@auth/prisma-adapter";
-import bcrypt from "bcryptjs";
+import { hashPassword, verifyPassword } from "./password";
 import { prisma } from "./prisma";
 import { loginSchema } from "./validations";
 
@@ -35,8 +35,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         if (!user) return null;
 
-        const isValid = await bcrypt.compare(password, user.password);
-        if (!isValid) return null;
+        const result = await verifyPassword(password, user.password);
+        if (!result.valid) return null;
+
+        // Rehash legacy bcrypt hashes to Argon2id on successful login.
+        // This migrates existing users transparently without resetting passwords.
+        if (result.needsRehash) {
+          try {
+            const newHash = await hashPassword(password);
+            await prisma.user.update({
+              where: { id: user.id },
+              data: { password: newHash }
+            });
+          } catch {
+            // Do not block login if the rehash update fails.
+          }
+        }
 
         return {
           id: user.id,

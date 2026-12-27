@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { Prisma } from "@prisma/client";
-import bcrypt from "bcryptjs";
 import prisma from "@/lib/prisma";
+import { hashPassword } from "@/lib/password";
 import type { Role } from "@/types";
 import { registerSchema } from "@/lib/validations";
 import { auth } from "@/lib/auth";
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const hashed = await bcrypt.hash(password, 10);
+    const hashed = await hashPassword(password);
     const user = await prisma.user.create({
       data: {
         name,
